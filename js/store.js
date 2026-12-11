@@ -11,6 +11,7 @@
   function defaultState() {
     return {
       version: 1,
+      rosterVersion: (LD.ROSTER_ADDITIONS || []).length, // 已補上幾批後來加入的人
       title: LD.DEFAULT_TITLE,
       participants: defaultParticipants(),
       nextId: LD.DEFAULT_NAMES.length + 1,
@@ -22,12 +23,39 @@
     };
   }
 
+  var newcomers = []; // 這次開啟時自動補進名單的人
+
+  /**
+   * 舊版存下來的名單，補上後來加入的人（LD.ROSTER_ADDITIONS），編號接在最後面。
+   * 已經有同名的人就不重複加；名單若已換成別的活動（舊預設的人剩不到一半）就不補。
+   */
+  function addNewcomers(s, from) {
+    var batches = LD.ROSTER_ADDITIONS || [];
+    var added = [];
+    for (var b = Math.max(0, from); b < batches.length; b++) {
+      var later = [].concat.apply([], batches.slice(b));
+      var older = LD.DEFAULT_NAMES.filter(function (n) { return later.indexOf(n) < 0; });
+      var has = {};
+      s.participants.forEach(function (p) { has[p.name] = true; });
+      var kept = older.filter(function (n) { return has[n]; }).length;
+      if (kept * 2 < older.length) continue;
+      batches[b].forEach(function (n) {
+        if (has[n]) return;
+        has[n] = true;
+        s.participants.push({ id: s.nextId++, name: n });
+        added.push(n);
+      });
+    }
+    return added;
+  }
+
   /** 讀進來的資料逐欄檢查，壞掉的欄位用預設值補上 */
   function sanitize(raw) {
     var d = defaultState();
     if (!raw || typeof raw !== 'object') return d;
     var s = {
       version: 1,
+      rosterVersion: d.rosterVersion,
       title: typeof raw.title === 'string' && raw.title.trim() && (LD.OLD_DEFAULT_TITLES || []).indexOf(raw.title) < 0
         ? raw.title
         : d.title,
@@ -52,6 +80,9 @@
     };
     var maxId = s.participants.reduce(function (m, p) { return Math.max(m, p.id); }, 0);
     if (s.nextId <= maxId) s.nextId = maxId + 1;
+    if (Array.isArray(raw.participants)) {
+      newcomers = addNewcomers(s, typeof raw.rosterVersion === 'number' ? raw.rosterVersion : 0);
+    }
     return s;
   }
 
@@ -67,6 +98,7 @@
 
   var state = load();
   var timer = 0;
+  if (newcomers.length) saveNow();
 
   function saveNow() {
     clearTimeout(timer);
@@ -92,6 +124,7 @@
 
   LD.store = {
     get state() { return state; },
+    newcomers: newcomers,
     save: save,
     saveNow: saveNow,
     backup: backup,

@@ -1467,6 +1467,10 @@
     photos.on(afterPhotoChange);
     photos.preloadAll(S().participants);
     photos.probe(S().participants.map((p) => p.name));
+    // 這台電腦存過的舊名單自動補上新加入的人：提示一下，方便確認
+    if (store.newcomers.length) {
+      toast(`名單已自動加入 ${store.newcomers.length} 位：${store.newcomers.join('、')}`, { label: '查看名單', fn: openPeople });
+    }
     requestAnimationFrame(() => { layoutReels(); buildMarquee(); });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
