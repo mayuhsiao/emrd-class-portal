@@ -14,8 +14,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap">
   <link rel="preload" as="image" href="assets/portal/logo-wall-poster.webp" media="(min-aspect-ratio: 801/1000)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/portal/logo-wall-poster-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="stylesheet" href="css/portal.css">
-  <link rel="stylesheet" href="css/bgm.css">
+  <!-- ?v=：改了 css/js 就換一個新值，瀏覽器才不會拿快取裡的舊檔配新的網頁 -->
+  <link rel="stylesheet" href="css/portal.css?v=20261219">
+  <link rel="stylesheet" href="css/bgm.css?v=20261219">
+  <link rel="stylesheet" href="css/speech.css?v=20261219">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -34,7 +36,8 @@
       <a href="#companies">同學企業</a>
       <a href="#links">班級網站</a>
       <button class="nav-music off" type="button" data-bgm-toggle aria-pressed="false" title="背景音樂：YouTube 歌單（需要網路）"><span class="nav-eq" aria-hidden="true"><i></i><i></i><i></i></span>背景音樂</button>
-      <button class="nav-full" id="navFull" type="button" aria-pressed="false" aria-label="全螢幕" title="全螢幕（F）"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-enter" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="ico-exit" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>全螢幕</span></button>
+      <button class="nav-full" id="navFull" type="button" aria-pressed="false" title="全螢幕（F）">全螢幕</button>
+      <button class="nav-cta" type="button" data-speech-open title="師長致詞背景牆（S）">師長致詞</button>
       <a class="nav-cta" href="lucky-draw.html?mode=exchange">交換禮物</a>
       <a class="nav-cta gold" href="lucky-draw.html?mode=prize">幸運抽獎</a>
     </nav>
@@ -259,9 +262,37 @@
     <button type="button" class="lb-nav next" id="lbNext" aria-label="下一張"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </dialog>
 
-  <script src="js/data.js"></script>
-  <script src="js/portal-data.js"></script>
-  <script src="js/portal.js"></script>
-  <script src="js/bgm.js" data-page="portal" data-pos="1,0" data-top="88"></script>
+  <!-- ===== 師長致詞背景牆（js/speech.js）：導覽列「師長致詞」、S 鍵或網址 #speech 開啟 ===== -->
+  <section class="speech" id="speechWall" hidden tabindex="-1" aria-label="師長致詞背景牆">
+    <canvas class="speech-canvas" aria-hidden="true"></canvas>
+    <div class="speech-veil" aria-hidden="true"></div>
+    <div class="speech-copy">
+      <div class="speech-brand">
+        <img class="speech-badge" src="assets/emrd-logo.png" alt="NTUST EMRD" width="84" height="84">
+        <i aria-hidden="true"></i>
+        <img class="speech-ntust" src="assets/portal/ntust-standard-white.png" alt="國立臺灣科技大學 National Taiwan University of Science and Technology" width="1400" height="221">
+      </div>
+      <p class="speech-kicker"><span>EMRD 2026 聖誕派對</span></p>
+      <h2 class="speech-title">師長致詞</h2>
+      <p class="speech-en">Faculty Remarks</p>
+      <span class="speech-rule" aria-hidden="true"></span>
+      <p class="speech-lede"><span>國立臺灣科技大學</span> <span>研發碩士在職專班</span> × <span>半導體研發碩士在職專班</span><b>114・115 級</b></p>
+    </div>
+    <div class="speech-bar">
+      <button class="speech-btn" type="button" data-speech="close" title="回首頁（S 或 Esc）">← 回首頁</button>
+      <div class="speech-tools">
+        <button class="speech-btn" type="button" data-speech="music" aria-pressed="false" hidden>背景音樂</button>
+        <button class="speech-btn" type="button" data-speech="full" aria-pressed="false" title="全螢幕（F）">全螢幕</button>
+        <a class="speech-btn" href="lucky-draw.html?mode=exchange">交換禮物</a>
+        <a class="speech-btn gold" href="lucky-draw.html?mode=prize">幸運抽獎</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/data.js?v=20261219"></script>
+  <script src="js/portal-data.js?v=20261219"></script>
+  <script src="js/portal.js?v=20261219"></script>
+  <script src="js/bgm.js?v=20261219" data-page="portal" data-pos="1,0" data-top="88"></script>
+  <script src="js/speech.js?v=20261219"></script>
 </body>
 </html>

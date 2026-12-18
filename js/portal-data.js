@@ -1025,6 +1025,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c17.webp",
+   "thumb": "assets/portal/gallery/c17_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.11.07"
+  },
+  {
    "full": "assets/portal/gallery/g35.webp",
    "thumb": "assets/portal/gallery/g35_t.webp",
    "w": 760,
@@ -1041,6 +1050,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c18.webp",
+   "thumb": "assets/portal/gallery/c18_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g37.webp",
@@ -1061,6 +1079,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c19.webp",
+   "thumb": "assets/portal/gallery/c19_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.11.14"
+  },
+  {
    "full": "assets/portal/gallery/g39.webp",
    "thumb": "assets/portal/gallery/g39_t.webp",
    "w": 760,
@@ -1077,6 +1104,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c20.webp",
+   "thumb": "assets/portal/gallery/c20_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g41.webp",
@@ -1097,6 +1133,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c21.webp",
+   "thumb": "assets/portal/gallery/c21_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.09.12"
+  },
+  {
    "full": "assets/portal/gallery/g43.webp",
    "thumb": "assets/portal/gallery/g43_t.webp",
    "w": 760,
@@ -1113,6 +1158,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c22.webp",
+   "thumb": "assets/portal/gallery/c22_t.webp",
+   "w": 428,
+   "h": 760,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g45.webp",
@@ -1133,6 +1187,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c23.webp",
+   "thumb": "assets/portal/gallery/c23_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座：創業之路",
+   "date": "2026.09.19"
+  },
+  {
    "full": "assets/portal/gallery/g47.webp",
    "thumb": "assets/portal/gallery/g47_t.webp",
    "w": 760,
@@ -1149,6 +1212,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c24.webp",
+   "thumb": "assets/portal/gallery/c24_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g49.webp",
@@ -1169,6 +1241,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c25.webp",
+   "thumb": "assets/portal/gallery/c25_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.11.07"
+  },
+  {
    "full": "assets/portal/gallery/g51.webp",
    "thumb": "assets/portal/gallery/g51_t.webp",
    "w": 760,
@@ -1187,6 +1268,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c26.webp",
+   "thumb": "assets/portal/gallery/c26_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
+  },
+  {
    "full": "assets/portal/gallery/g53.webp",
    "thumb": "assets/portal/gallery/g53_t.webp",
    "w": 507,
@@ -1203,6 +1293,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c27.webp",
+   "thumb": "assets/portal/gallery/c27_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.11.14"
   }
  ],
  "galleryFirst": 18

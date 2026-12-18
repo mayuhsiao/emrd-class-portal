@@ -119,7 +119,7 @@
 .nav-eq i:nth-child(2) { height: 100%; }
 .nav-eq i:nth-child(3) { height: 70%; }
 .bgm-live .nav-eq i { animation: bgm-eq .8s ease-in-out infinite alternate; }
-@media (max-width: 1000px) {
+@media (max-width: 1180px) { /* 和 portal.css 的選單按鈕同一個寬度 */
   .nav-music { padding: 13px 0; border-bottom: 1px solid var(--line, rgba(160, 190, 255, .16)); }
 }
 @media (max-width: 440px) {

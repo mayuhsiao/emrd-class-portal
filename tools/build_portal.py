@@ -119,7 +119,8 @@ GALLERY = [
 GALLERY_FIRST = 18  # 一開始顯示幾張
 
 # 課堂相簿（EMRD相簿 資料夾）：LINE 下載的照片沒有拍攝日期，標題與日期寫在這裡。
-# 幾乎一樣的連拍只留一張。依序穿插在上面的花絮之間（每兩張插一張），前面幾張會出現在一開始的畫面。
+# 27 張全部放進來，依序穿插在上面的花絮之間（每兩張插一張），前面幾張會出現在一開始的畫面。
+# 第 17 張以後是和前面很像的連拍，排在後面、彼此隔開，才不會兩張幾乎一樣的擠在一起。
 SPEAK = '技術長講座'
 CLASS_ALBUM = [
     (line_album(REPORT, 13), '期末報告', '2026.12.17'),
@@ -138,6 +139,17 @@ CLASS_ALBUM = [
     (line_album(REPORT, 2), '期末報告', '2026.12.17'),
     (line_album('管理一上課照片', 1), '管理一', ''),
     (line_album(TALK, 4), SPEAK, '2026.11.14'),
+    (line_album('20261107技術長講座', 1), SPEAK, '2026.11.07'),
+    (line_album(REPORT, 6), '期末報告', '2026.12.17'),
+    (line_album(TALK, 1), SPEAK, '2026.11.14'),
+    (line_album(REPORT, 20), '期末報告', '2026.12.17'),
+    (line_album('20260912 技術長講座', 1), SPEAK, '2026.09.12'),
+    (line_album(REPORT, 12), '期末報告', '2026.12.17'),
+    (line_album('20260919-技術長講座(創業之路)', 2), f'{SPEAK}：創業之路', '2026.09.19'),
+    (line_album(REPORT, 15), '期末報告', '2026.12.17'),
+    (line_album('20261107技術長講座', 3), SPEAK, '2026.11.07'),
+    (line_album(REPORT, 17), '期末報告', '2026.12.17'),
+    (line_album(TALK, 2), SPEAK, '2026.11.14'),
 ]
 
 LOGO_FILE = {'CL Technology': 'cltech', 'JMEM TEK': 'jmem', 'Print2Finishing': 'print2', 'WT Microelectronics': 'wt'}

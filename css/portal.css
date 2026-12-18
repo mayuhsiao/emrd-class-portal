@@ -167,19 +167,14 @@ h2 {
 .nav-links a:not(.nav-cta):hover::after { transform: scaleX(1); }
 .nav-cta {
   padding: 7px 18px !important; border: 1px solid rgba(255, 255, 255, .42); border-radius: 3px;
+  background: none; letter-spacing: inherit; white-space: nowrap; cursor: pointer;
   transition: background-color .3s, border-color .3s, color .3s;
 }
 .nav-cta + .nav-cta { margin-left: calc(10px - clamp(16px, 2.2vw, 34px)); }
 .nav-cta.gold { border-color: var(--gold); color: var(--gold-hi); }
-/* 全螢幕（投影用，F 鍵也可以） */
-.nav-full {
-  display: inline-flex; align-items: center; gap: 7px; padding: 6px 0;
-  border: 0; background: none; letter-spacing: inherit; white-space: nowrap; cursor: pointer; transition: color .3s;
-}
+/* 全螢幕（投影用，F 鍵也可以）：和其他項目一樣只寫字，全螢幕時變金色 */
+.nav-full { padding: 6px 0; border: 0; background: none; letter-spacing: inherit; white-space: nowrap; cursor: pointer; transition: color .3s; }
 .nav-full[hidden] { display: none; }
-.nav-full svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.nav-full .ico-exit, .nav-full.is-on .ico-enter { display: none; }
-.nav-full.is-on .ico-exit { display: inline; }
 .nav-full:hover, .nav-full.is-on { color: var(--gold-hi); }
 .nav-cta:hover, .nav-cta.gold:hover { background: var(--gold); border-color: var(--gold); color: #1b1304; }
 .nav-toggle { display: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
@@ -680,13 +675,14 @@ h2 {
   .card-art svg { max-height: 300px; }
   .card-foot { margin-top: 0; }
 }
-@media (min-width: 1001px) and (max-width: 1240px) {
-  /* 導覽列項目多：縮小間距、全螢幕只留圖示，臺科大 Logo 才不會被擠小 */
-  .nav-links { gap: 16px; }
+@media (min-width: 1181px) and (max-width: 1340px) {
+  /* 導覽列項目多：縮小間距與字距，臺科大 Logo 才不會被擠小 */
+  .nav-links { gap: 16px; letter-spacing: .05em; }
+  .nav-cta { padding: 7px 14px !important; }
   .nav-cta + .nav-cta { margin-left: -6px; }
-  .nav-full span { display: none; }
 }
-@media (max-width: 1000px) {
+@media (max-width: 1180px) {
+  /* 再窄就放不下（例如 1024×768 的投影機）：改成右上角的選單按鈕 */
   .nav-toggle { display: block; flex: none; }
   .nav-links {
     position: absolute; top: 100%; left: 0; right: 0;
@@ -697,10 +693,13 @@ h2 {
   }
   .nav.is-open .nav-links { visibility: visible; opacity: 1; transform: none; }
   .nav-links a, .nav-full { padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .nav-full { text-align: left; }
   .nav-links a:not(.nav-cta)::after { display: none; }
   .nav-cta { margin-top: 14px; padding: 12px 18px !important; text-align: center; border-bottom-color: rgba(255, 255, 255, .42); }
   .nav-cta + .nav-cta { margin-left: 0; margin-top: 10px; }
   .nav-cta.gold { border-bottom-color: var(--gold); }
+}
+@media (max-width: 1000px) {
   .hero-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; row-gap: 0; align-content: center; }
   .hero-ticks { grid-column: 1 / -1; grid-row: 2; }
   .hero { --bar-h: 106px; }

@@ -1,0 +1,128 @@
+/* =========================================================
+ * 師長致詞背景牆（js/speech.js）：蓋住整個入口頁的全螢幕畫面
+ * ========================================================= */
+html.speech-on, html.speech-on body { overflow: hidden; }
+html.speech-on { scrollbar-gutter: auto; } /* 入口頁平常保留捲軸的位置；背景牆要蓋滿整個畫面 */
+html.speech-on body > :not(.speech) { visibility: hidden; } /* 底下的頁面不用畫 */
+
+.speech {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center;
+  overflow: hidden; background: #030817; color: var(--text, #edf2ff);
+  outline: none; -webkit-user-select: none; user-select: none;
+}
+.speech[hidden] { display: none; }
+.speech.is-idle, .speech.is-idle * { cursor: none; } /* 投影時不要看到滑鼠 */
+.speech-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.speech-veil {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 30% at 50% 55%, rgba(3, 8, 23, .6), rgba(3, 8, 23, 0) 76%),
+    linear-gradient(180deg, rgba(3, 8, 23, .5), rgba(3, 8, 23, 0) 26%, rgba(3, 8, 23, 0) 78%, rgba(3, 8, 23, .55));
+}
+
+/* ---------- 文字 ---------- */
+.speech-copy {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  max-width: 100%; padding: 7vh 5vw 5vh; text-align: center;
+}
+.speech-brand { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 30px); margin-bottom: clamp(26px, 6.6vh, 84px); }
+.speech-badge {
+  flex: none; width: clamp(44px, 7.4vh, 84px); height: auto; padding: 2px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 8px 30px rgba(0, 0, 0, .45);
+}
+.speech-brand i { flex: none; width: 1px; height: clamp(38px, 6.8vh, 78px); background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .6), transparent); }
+.speech-ntust { width: auto; max-width: 62vw; height: clamp(34px, 7.6vh, 88px); object-fit: contain; filter: drop-shadow(0 4px 18px rgba(0, 0, 0, .5)); }
+
+.speech-kicker {
+  display: flex; align-items: center; gap: clamp(12px, 1.4vw, 22px); margin: 0;
+  font-size: clamp(14px, 2.5vh, 28px); font-weight: 500; letter-spacing: .3em; color: var(--gold, #e8c67a);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .8);
+}
+.speech-kicker span { margin-right: -.3em; } /* 字距最後多出來的空白，讓左右的線對稱 */
+.speech-kicker::before, .speech-kicker::after {
+  content: ''; width: clamp(30px, 5vw, 96px); height: 1px; background: linear-gradient(90deg, rgba(232, 198, 122, 0), var(--gold, #e8c67a));
+}
+.speech-kicker::after { transform: scaleX(-1); }
+
+.speech-title {
+  margin: clamp(6px, 1.8vh, 22px) 0 0; padding-left: .14em; white-space: nowrap;
+  font-family: var(--serif, serif); font-weight: 900; font-size: clamp(56px, min(11.5vw, 21vh), 240px);
+  line-height: 1.1; letter-spacing: .14em; color: #f3d28a;
+  background-image:
+    linear-gradient(105deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, .9) 50%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, #fff8e4 0%, #f8dd9c 36%, #e7b964 68%, #b88a40 100%);
+  background-size: 260% 100%, 100% 100%; background-position: 130% 0, 0 0; background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 26px rgba(0, 0, 0, .6)) drop-shadow(0 0 36px rgba(232, 198, 122, .22));
+}
+.speech-en {
+  margin: clamp(4px, 1.2vh, 14px) 0 0; padding-left: .5em;
+  font-family: var(--mono, monospace); font-size: clamp(12px, 2vh, 22px); letter-spacing: .5em; text-transform: uppercase;
+  color: #a6c6ff; text-shadow: 0 2px 12px rgba(0, 0, 0, .85);
+}
+.speech-rule {
+  position: relative; display: block; width: clamp(150px, 24vw, 440px); height: 1px; margin: clamp(16px, 4vh, 46px) 0;
+  background: linear-gradient(90deg, rgba(232, 198, 122, 0), rgba(232, 198, 122, .85), rgba(232, 198, 122, 0));
+}
+.speech-rule::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px;
+  background: var(--gold, #e8c67a); transform: translate(-50%, -50%) rotate(45deg); box-shadow: 0 0 12px var(--gold, #e8c67a);
+}
+.speech-lede {
+  margin: 0; padding-left: .12em; font-size: clamp(13px, 2.5vh, 27px); letter-spacing: .12em; line-height: 1.7;
+  color: rgba(237, 242, 255, .88); text-wrap: balance;
+}
+.speech-lede span { white-space: nowrap; } /* 窄螢幕換行時不要把「在職專班」拆開 */
+.speech-lede b { margin-left: .9em; font-weight: inherit; color: var(--gold-hi, #ffe7ae); white-space: nowrap; }
+
+/* 進場：由下往上淡入；標題偶爾閃過一道光 */
+.speech-copy > * { opacity: 0; transform: translateY(22px); transition: opacity 1s ease, transform 1.3s cubic-bezier(.2, .7, .2, 1); }
+.speech.is-in .speech-copy > * { opacity: 1; transform: none; }
+.speech.is-in .speech-copy > :nth-child(2) { transition-delay: .18s; }
+.speech.is-in .speech-copy > :nth-child(3) { transition-delay: .32s; }
+.speech.is-in .speech-copy > :nth-child(4) { transition-delay: .5s; }
+.speech.is-in .speech-copy > :nth-child(5) { transition-delay: .62s; }
+.speech.is-in .speech-copy > :nth-child(6) { transition-delay: .74s; }
+@media (prefers-reduced-motion: no-preference) {
+  .speech.is-in .speech-title { animation: speech-shine 9s ease-in-out 1.8s infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .speech-copy > * { transform: none; }
+}
+@keyframes speech-shine {
+  0% { background-position: 130% 0, 0 0; }
+  26%, 100% { background-position: -30% 0, 0 0; }
+}
+
+/* ---------- 控制列：滑鼠一動就出現，停 2.6 秒後隱藏 ---------- */
+.speech-bar {
+  position: absolute; inset: 0 0 auto; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: clamp(12px, 2.2vh, 22px) clamp(14px, 2.6vw, 40px) clamp(28px, 5vh, 48px);
+  background: linear-gradient(180deg, rgba(3, 8, 23, .85), rgba(3, 8, 23, 0));
+  transition: opacity .6s, transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.speech.is-idle .speech-bar { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+.speech.is-idle .speech-bar:has(:focus-visible) { opacity: 1; transform: none; pointer-events: auto; } /* 用鍵盤 Tab 操作時不隱藏 */
+.speech-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.speech-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, .34); border-radius: 3px; background: rgba(5, 10, 24, .55);
+  color: var(--text, #edf2ff); font: inherit; font-size: 15px; letter-spacing: .08em; white-space: nowrap;
+  cursor: pointer; transition: background-color .3s, border-color .3s, color .3s;
+}
+.speech-btn[hidden] { display: none; }
+.speech-btn:hover, .speech-btn.is-on, .speech-btn.gold { border-color: var(--gold, #e8c67a); color: var(--gold-hi, #ffe7ae); }
+.speech-btn.gold:hover { background: var(--gold, #e8c67a); color: #1b1304; }
+
+@media (max-width: 720px) {
+  .speech-bar { flex-wrap: wrap; }
+  .speech-btn { padding: 7px 12px; font-size: 14px; }
+  .speech-kicker { gap: 10px; font-size: clamp(12px, 3.8vw, 18px); letter-spacing: .16em; white-space: nowrap; }
+  .speech-kicker span { margin-right: -.16em; }
+  .speech-kicker::before, .speech-kicker::after { width: 22px; }
+  .speech-en { letter-spacing: .32em; padding-left: .32em; }
+  .speech-lede { font-size: clamp(13px, 3.8vw, 18px); letter-spacing: .06em; }
+  .speech-lede b { display: block; margin: .3em 0 0; }
+}

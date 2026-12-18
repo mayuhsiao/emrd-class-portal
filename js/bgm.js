@@ -68,6 +68,7 @@
   let fadeTimer = 0;
   let fadeToken = 0;
   let checkTimer = 0;
+  let adProbe = null; // 上次檢查時播放器的時間：「還沒開始」但時間在走 = 正在播廣告
   let gestureArmed = false;
   let lastInside = 0; // 最近一次點進 YouTube 播放器的時間
   let switchUntil = 0; // 換歌中：YouTube 會先送一個「暫停」，這段時間內不當真
@@ -497,6 +498,7 @@
   /* ---------- 瀏覽器擋自動播放：等使用者點一下或按任何鍵 ---------- */
   function armCheck(ms) {
     clearTimeout(checkTimer);
+    if (!ms) adProbe = null;
     checkTimer = setTimeout(checkStart, ms || 4000);
   }
   function checkStart() {
@@ -506,6 +508,19 @@
     if (s === ST.PLAYING) {
       try { if (player.isMuted()) player.unMute(); } catch (e) { /* 略過 */ }
       return;
+    }
+    // YouTube 先播廣告時，播放器一直說「還沒開始」，時間卻在走：等廣告播完，不要叫人點、也不要改成從頭播
+    if (s === ST.UNSTARTED) {
+      let t = 0;
+      try { t = player.getCurrentTime() || 0; } catch (e) { /* 略過 */ }
+      const prev = adProbe;
+      adProbe = t;
+      if (prev === null) { armCheck(1000); return; } // 一秒後再看一次時間有沒有在走
+      if (t > 0 && Math.abs(t - prev) > 0.2) {
+        hideMsg('resume');
+        armCheck(2000);
+        return;
+      }
     }
     const L = loadInfo;
     if (L && L.offset > 0 && !L.fellBack && !L.blocked) { // 從中間開始播，卻一直播不起來

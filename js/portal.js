@@ -14,6 +14,8 @@
   const LD = window.LD || {};
   const CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CLASS_SITE = 'https://emrd115.netlify.app/';
+  // 師長致詞背景牆（js/speech.js）蓋住整頁時：輪播與影片暫停，方向鍵不換照片
+  const covered = () => document.documentElement.classList.contains('speech-on');
 
   /* ---------- 導覽列 ---------- */
   function initNav() {
@@ -173,7 +175,7 @@
     }
 
     function syncPause() {
-      const paused = userPaused || offscreen || document.hidden;
+      const paused = userPaused || offscreen || document.hidden || covered();
       hero.classList.toggle('is-paused', paused);
       hero.classList.toggle('user-paused', userPaused);
       playBtn.setAttribute('aria-label', userPaused ? '播放輪播' : '暫停輪播');
@@ -278,7 +280,7 @@
       syncPause();
     });
     document.addEventListener('keydown', (e) => {
-      if (offscreen || $('dialog[open]')) return;
+      if (offscreen || covered() || $('dialog[open]')) return;
       if (e.key === 'ArrowLeft') show(cur - 1);
       else if (e.key === 'ArrowRight') show(cur + 1);
     });
@@ -296,6 +298,7 @@
       syncPause();
     }, { threshold: 0.2 }).observe(hero);
     document.addEventListener('visibilitychange', syncPause);
+    document.addEventListener('speech:change', syncPause);
     window.addEventListener('resize', checkClash);
     TALL.addEventListener('change', () => { // 手機轉向：換成另一個方向的影片
       items.forEach((it, i) => {
@@ -487,7 +490,7 @@
     const sync = () => {
       film.classList.toggle('user-paused', userPaused);
       toggle.setAttribute('aria-label', userPaused ? '播放影片' : '暫停影片');
-      if (inView && !userPaused && !document.hidden) video.play().catch(() => {});
+      if (inView && !userPaused && !document.hidden && !covered()) video.play().catch(() => {});
       else video.pause();
     };
     toggle.addEventListener('click', () => {
@@ -499,6 +502,7 @@
       sync();
     }, { threshold: 0.12 }).observe(film);
     document.addEventListener('visibilitychange', sync);
+    document.addEventListener('speech:change', sync);
 
     let queued = false;
     const update = () => {
