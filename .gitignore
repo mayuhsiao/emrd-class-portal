@@ -1,5 +1,7 @@
 # 原始素材（約 320 MB，含同學名單與未修圖的照片）
 素材/
+# 班上 LINE 相簿的原始照片（網站用的是 tools/build_portal.py 調色、柔焦後的輸出）
+EMRD相簿/
 
 # Claude Code 本機設定
 .claude/

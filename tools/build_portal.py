@@ -3,8 +3,8 @@
 （輪播開頭的 Logo 牆動畫另由 tools/logo_film/render.mjs 算圖）
 
 用法（在專案根目錄）：python tools/build_portal.py
-新增照片：放進「素材」資料夾後，把檔名關鍵字加到下方 HERO 或 GALLERY。
-素材原圖不會被更動；輸出都在 assets/portal 與 assets/video。
+新增照片：放進「素材」或「EMRD相簿」資料夾後，把檔名關鍵字加到下方 HERO、GALLERY 或 CLASS_ALBUM。
+原圖不會被更動；輸出都在 assets/portal 與 assets/video。
 """
 import csv
 import json
@@ -22,6 +22,7 @@ from photo_grade import load, grade, crop_frac, extend_bottom, soft_focus  # noq
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '素材')
+ALBUM = os.path.join(ROOT, 'EMRD相簿')  # 從班上 LINE 相簿存下來的課堂照片
 OUT = os.path.join(ROOT, 'assets', 'portal')
 EVENT = '校友會 · 文山農場'
 
@@ -31,6 +32,15 @@ EVENT = '校友會 · 文山農場'
 # key 可加資料夾（例如 校友會/IMG_3270），避免不同資料夾有同名檔案。
 FARM = '文山農場'
 NTUST = '臺科大'
+
+
+def line_album(name, n):
+    """EMRD相簿 裡 LINE 相簿下載的照片：LINE_ALBUM_<相簿名稱>_261218_<編號>.jpg"""
+    return f'EMRD相簿/LINE_ALBUM_{name}_261218_{n}'
+
+
+TALK = '20261114技術長講座'
+REPORT = '20261217期未報告'  # 相簿名稱原本就打成「期未」
 HERO = [
     dict(chapter='企業', film='logo-wall', title='EMRD 同學任職企業', meta='61 家企業 · 114–115 級', sec=14, ox=50, oy=30),
 
@@ -46,11 +56,14 @@ HERO = [
 
     dict(chapter='課堂', name='class-01', key='上課畫面/IMG_3582', scene='indoor', cx=.50, cy=.634, w=.97, ox=52, oy=40, title='課堂合影', meta=f'{NTUST} · 2026.10.17'),
     dict(chapter='課堂', name='class-02', key='上課畫面/彭文彥老師', scene='indoor', cx=.50, cy=.472, w=1.00, ox=30, oy=34, title='彭文彥老師', meta=f'{NTUST} · 2026.11.19'),
+    dict(chapter='課堂', name='class-09', key=line_album(REPORT, 13), scene='indoor', cx=.50, cy=.50, w=1.00, ox=34, oy=34, title='投資競賽期末報告', meta=f'{NTUST} · 2026.12.17'),
     dict(chapter='課堂', name='class-03', key='上課畫面/IMG_3083', scene='indoor', cx=.50, cy=.535, w=1.00, ox=30, oy=38, title='課堂講授', meta=f'{NTUST} · 2026.09.12'),
     dict(chapter='課堂', name='class-04', key='上課畫面/IMG_3080', scene='indoor', cx=.535, cy=.629, w=.93, ox=54, oy=40, title='課堂合影', meta=f'{NTUST} · 2026.09.12'),
     dict(chapter='課堂', name='class-05', key='上課畫面/IMG_3589', scene='indoor', cx=.50, cy=.625, w=1.00, ox=72, oy=42, title='財務管理課堂', meta=f'{NTUST} · 2026.10.17'),
+    dict(chapter='課堂', name='class-08', key=line_album(TALK, 3), scene='indoor', cx=.50, cy=.645, w=.94, ox=50, oy=42, title='技術長講座', meta=f'{NTUST} · 2026.11.14'),
     dict(chapter='課堂', name='class-06', key='上課畫面/IMG_3082', scene='indoor', cx=.50, cy=.585, w=1.00, ox=42, oy=38, title='專注聽講', meta=f'{NTUST} · 2026.09.12'),
     dict(chapter='課堂', name='class-07', key='IMG_3131', scene='indoor', cx=.52, cy=.56, w=.98, ox=60, oy=42, title='課堂時光', meta=f'{NTUST} · 2026.09.17', seed=10),
+    dict(chapter='課堂', name='class-10', key=line_album(REPORT, 21), scene='indoor', cx=.50, cy=.50, w=1.00, ox=40, oy=38, title='期末報告', meta=f'{NTUST} · 2026.12.17'),
 
     dict(chapter='文山農場', name='farm-01', key='2026-10-20_0020', scene='outdoor', cx=.50, cy=.42, w=1.00, ox=62, oy=55, title='文山農場林蔭道', meta=f'{FARM} · 2026.10.18', q=76, seed=2),
     dict(chapter='文山農場', name='farm-02', key='2026-10-20_0032', scene='outdoor', cx=.42, cy=.36, w=.84, ox=66, oy=38, title='相見歡', meta=f'{FARM} · 2026.10.18', seed=3),
@@ -77,6 +90,9 @@ SOFT_AREAS = {
     )],
     '上課畫面/IMG_3083': [([(.3140, .2670), (.6085, .2815), (.6080, .5745), (.3152, .5855)], None)],
     '上課畫面/IMG_3082': [([(.4132, .3495), (.6898, .3520), (.6873, .6238), (.4120, .6197)], None)],
+    # 期末報告封面的組員名單；另一張前排筆電開著信箱
+    line_album(REPORT, 11): [([(.500, .586), (.905, .603), (.905, .668), (.500, .656)], None)],
+    line_album(REPORT, 2): [([(.508, .862), (.617, .862), (.617, 1.0), (.508, 1.0)], None)],
 }
 
 # 背景已虛化的草地合照：用淡藍漸層取代天空遮罩，避免山稜出現硬邊
@@ -102,6 +118,28 @@ GALLERY = [
 ]
 GALLERY_FIRST = 18  # 一開始顯示幾張
 
+# 課堂相簿（EMRD相簿 資料夾）：LINE 下載的照片沒有拍攝日期，標題與日期寫在這裡。
+# 幾乎一樣的連拍只留一張。依序穿插在上面的花絮之間（每兩張插一張），前面幾張會出現在一開始的畫面。
+SPEAK = '技術長講座'
+CLASS_ALBUM = [
+    (line_album(REPORT, 13), '期末報告', '2026.12.17'),
+    (line_album(TALK, 3), SPEAK, '2026.11.14'),
+    (line_album(REPORT, 21), '期末報告', '2026.12.17'),
+    (line_album('管理一上課照片', 2), '管理一', ''),
+    (line_album('20260919-技術長講座(創業之路)', 1), f'{SPEAK}：創業之路', '2026.09.19'),
+    (line_album(REPORT, 16), '期末報告', '2026.12.17'),
+    (line_album('專利課上課照片', 1), '專利課', ''),
+    (line_album(REPORT, 10), '期末報告', '2026.12.17'),
+    (line_album('20261107技術長講座', 2), SPEAK, '2026.11.07'),
+    (line_album(REPORT, 11), '期末報告', '2026.12.17'),
+    (line_album('專利課上課照片', 2), '專利課', ''),
+    (line_album(REPORT, 5), '期末報告', '2026.12.17'),
+    (line_album('20260912 技術長講座', 2), SPEAK, '2026.09.12'),
+    (line_album(REPORT, 2), '期末報告', '2026.12.17'),
+    (line_album('管理一上課照片', 1), '管理一', ''),
+    (line_album(TALK, 4), SPEAK, '2026.11.14'),
+]
+
 LOGO_FILE = {'CL Technology': 'cltech', 'JMEM TEK': 'jmem', 'Print2Finishing': 'print2', 'WT Microelectronics': 'wt'}
 
 
@@ -111,7 +149,8 @@ def walk_files(root):
             yield os.path.join(d, f)
 
 
-PHOTOS = [p for p in walk_files(SRC) if p.lower().endswith(('.jpg', '.jpeg', '.heic', '.png')) and 'LOGO' not in p.upper()]
+PHOTOS = [p for root in (SRC, ALBUM) for p in walk_files(root)
+          if p.lower().endswith(('.jpg', '.jpeg', '.heic', '.png')) and 'LOGO' not in p.upper()]
 
 
 def find_photo(key):
@@ -178,26 +217,45 @@ def build_hero():
     return data
 
 
+def gallery_shot(key, scene, name, seed):
+    """調色後輸出放大圖（name.webp）與縮圖（name_t.webp）。"""
+    out = ensure(os.path.join(OUT, 'gallery'))
+    path = find_photo(key)
+    im = load(path)
+    if key in SOFT_AREAS:
+        im = soft_focus(im, SOFT_AREAS[key])
+    im.thumbnail((2000, 2000), Image.LANCZOS)
+    arr = grade(np.asarray(im), scene=scene, sky='grad' if key in SOFT_SKY else None, seed=seed)
+    graded = Image.fromarray(arr)
+    full, thumb = f'{name}.webp', f'{name}_t.webp'
+    graded.save(os.path.join(out, full), 'WEBP', quality=82, method=6)
+    small = graded.copy()
+    small.thumbnail((760, 760), Image.LANCZOS)
+    small.save(os.path.join(out, thumb), 'WEBP', quality=74, method=6)
+    return path, dict(full=f'assets/portal/gallery/{full}', thumb=f'assets/portal/gallery/{thumb}', w=small.width, h=small.height)
+
+
 def build_gallery():
-    out, data = ensure(os.path.join(OUT, 'gallery')), []
+    data = []
     for i, (key, scene) in enumerate(GALLERY, 1):
-        path = find_photo(key)
+        path, item = gallery_shot(key, scene, f'g{i:02d}', 100 + i)
         date = shot_date(Image.open(path))
-        im = load(path)
-        im.thumbnail((2000, 2000), Image.LANCZOS)
-        arr = grade(np.asarray(im), scene=scene, sky='grad' if key in SOFT_SKY else None, seed=100 + i)
-        graded = Image.fromarray(arr)
-        full, thumb = f'g{i:02d}.webp', f'g{i:02d}_t.webp'
-        graded.save(os.path.join(out, full), 'WEBP', quality=82, method=6)
-        small = graded.copy()
-        small.thumbnail((760, 760), Image.LANCZOS)
-        small.save(os.path.join(out, thumb), 'WEBP', quality=74, method=6)
         kind = 'class' if scene == 'indoor' else 'event'
-        data.append(dict(full=f'assets/portal/gallery/{full}', thumb=f'assets/portal/gallery/{thumb}',
-                         w=small.width, h=small.height, kind=kind,
-                         cap=('課堂時光' if kind == 'class' else EVENT), date=date))
-        print('gallery', full, os.path.basename(path), date, flush=True)
-    return data
+        item.update(kind=kind, cap=('課堂時光' if kind == 'class' else EVENT), date=date)
+        data.append(item)
+        print('gallery', item['full'], os.path.basename(path), date, flush=True)
+    album = []
+    for i, (key, cap, date) in enumerate(CLASS_ALBUM, 1):
+        path, item = gallery_shot(key, 'indoor', f'c{i:02d}', 300 + i)
+        item.update(kind='class', cap=cap, date=date)
+        album.append(item)
+        print('album', item['full'], os.path.basename(path), cap, date, flush=True)
+    merged = []  # 每兩張花絮後面插一張課堂相簿
+    for i, item in enumerate(data, 1):
+        merged.append(item)
+        if i % 2 == 0 and album:
+            merged.append(album.pop(0))
+    return merged + album
 
 
 def build_logos():

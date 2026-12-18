@@ -15,6 +15,7 @@
   <link rel="preload" as="image" href="assets/portal/logo-wall-poster.webp" media="(min-aspect-ratio: 801/1000)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/portal/logo-wall-poster-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
   <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/bgm.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -32,6 +33,8 @@
       <a href="#moments">活動花絮</a>
       <a href="#companies">同學企業</a>
       <a href="#links">班級網站</a>
+      <button class="nav-music off" type="button" data-bgm-toggle aria-pressed="false" title="背景音樂：YouTube 歌單（需要網路）"><span class="nav-eq" aria-hidden="true"><i></i><i></i><i></i></span>背景音樂</button>
+      <button class="nav-full" id="navFull" type="button" aria-pressed="false" aria-label="全螢幕" title="全螢幕（F）"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-enter" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="ico-exit" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>全螢幕</span></button>
       <a class="nav-cta" href="lucky-draw.html?mode=exchange">交換禮物</a>
       <a class="nav-cta gold" href="lucky-draw.html?mode=prize">幸運抽獎</a>
     </nav>
@@ -259,5 +262,6 @@
   <script src="js/data.js"></script>
   <script src="js/portal-data.js"></script>
   <script src="js/portal.js"></script>
+  <script src="js/bgm.js" data-page="portal" data-pos="1,0" data-top="88"></script>
 </body>
 </html>

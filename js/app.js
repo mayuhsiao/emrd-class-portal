@@ -276,7 +276,7 @@
     reels.forEach((r, i) => r.start(i * 0.07));
     snd.whoosh();
     snd.rollStart(0.38);
-    snd.duck(true);
+    duckMusic(true);
     fx.setBoost(1);
     updateUI();
   }
@@ -365,7 +365,7 @@
   function abortRound(reason) {
     snd.rollStop();
     snd.error();
-    snd.duck(false);
+    duckMusic(false);
     fx.setBoost(0);
     phase = 'idle';
     document.body.classList.remove('is-spinning', 'is-busy');
@@ -449,7 +449,7 @@
     if (isMany(pending) && 'speechSynthesis' in window) window.speechSynthesis.cancel(); // 一次播報多組時，換下一輪就不再唸
     phase = 'idle';
     pending = null;
-    snd.duck(false);
+    duckMusic(false);
     prepareStage(photosDirty);
     if (photosDirty) {
       photosDirty = false;
@@ -1189,7 +1189,13 @@
   function primeMusic() {
     if (musicPrimed) return;
     musicPrimed = true;
-    if (S().settings.bgm) snd.setMusic(true);
+    if (S().settings.bgm && !(LD.bgm && LD.bgm.isActive())) snd.setMusic(true); // YouTube 歌單在播就不開內建音樂
+  }
+
+  // 抽獎時把音樂調小：內建音樂和 YouTube 歌單（js/bgm.js）一起
+  function duckMusic(v) {
+    snd.duck(v);
+    if (LD.bgm) LD.bgm.duck(v);
   }
 
   function beginTitleEdit() {
@@ -1297,7 +1303,19 @@
       store.save();
       applySettings();
       snd.setMusic(st.bgm);
-      toast(st.bgm ? (st.sound ? '🎵 背景音樂已開啟' : '🎵 背景音樂已開啟（目前音效為靜音）') : '🎵 背景音樂已關閉');
+      const ytOff = st.bgm && LD.bgm && LD.bgm.isActive();
+      if (ytOff) LD.bgm.pause(); // 兩種音樂不要同時播
+      toast(st.bgm ? (st.sound ? '🎵 背景音樂已開啟' : '🎵 背景音樂已開啟（目前音效為靜音）') + (ytOff ? '，YouTube 歌單已暫停' : '') : '🎵 背景音樂已關閉');
+    });
+    // YouTube 歌單開始播：內建音樂關掉
+    document.addEventListener('bgm:play', () => {
+      const st = S().settings;
+      if (!st.bgm) return;
+      st.bgm = false;
+      store.save();
+      applySettings();
+      snd.setMusic(false);
+      toast('🎧 改播 YouTube 歌單，內建音樂已關閉');
     });
     $('#btnVoice').addEventListener('click', () => {
       const st = S().settings;

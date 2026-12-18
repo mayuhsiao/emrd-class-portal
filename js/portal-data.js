@@ -119,6 +119,16 @@ window.PORTAL = {
   },
   {
    "chapter": "課堂",
+   "title": "投資競賽期末報告",
+   "meta": "臺科大 · 2026.12.17",
+   "ox": 34,
+   "oy": 34,
+   "type": "img",
+   "src": "assets/portal/hero/class-09.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
    "title": "課堂講授",
    "meta": "臺科大 · 2026.09.12",
    "ox": 30,
@@ -149,6 +159,16 @@ window.PORTAL = {
   },
   {
    "chapter": "課堂",
+   "title": "技術長講座",
+   "meta": "臺科大 · 2026.11.14",
+   "ox": 50,
+   "oy": 42,
+   "type": "img",
+   "src": "assets/portal/hero/class-08.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
    "title": "專注聽講",
    "meta": "臺科大 · 2026.09.12",
    "ox": 42,
@@ -165,6 +185,16 @@ window.PORTAL = {
    "oy": 42,
    "type": "img",
    "src": "assets/portal/hero/class-07.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "期末報告",
+   "meta": "臺科大 · 2026.12.17",
+   "ox": 40,
+   "oy": 38,
+   "type": "img",
+   "src": "assets/portal/hero/class-10.webp",
    "sec": 5.5
   },
   {
@@ -563,6 +593,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c01.webp",
+   "thumb": "assets/portal/gallery/c01_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
+  },
+  {
    "full": "assets/portal/gallery/g03.webp",
    "thumb": "assets/portal/gallery/g03_t.webp",
    "w": 760,
@@ -579,6 +618,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c02.webp",
+   "thumb": "assets/portal/gallery/c02_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.11.14"
   },
   {
    "full": "assets/portal/gallery/g05.webp",
@@ -599,6 +647,15 @@ window.PORTAL = {
    "date": "2026.10.17"
   },
   {
+   "full": "assets/portal/gallery/c03.webp",
+   "thumb": "assets/portal/gallery/c03_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
+  },
+  {
    "full": "assets/portal/gallery/g07.webp",
    "thumb": "assets/portal/gallery/g07_t.webp",
    "w": 760,
@@ -615,6 +672,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c04.webp",
+   "thumb": "assets/portal/gallery/c04_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "管理一",
+   "date": ""
   },
   {
    "full": "assets/portal/gallery/g09.webp",
@@ -635,6 +701,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c05.webp",
+   "thumb": "assets/portal/gallery/c05_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座：創業之路",
+   "date": "2026.09.19"
+  },
+  {
    "full": "assets/portal/gallery/g11.webp",
    "thumb": "assets/portal/gallery/g11_t.webp",
    "w": 760,
@@ -651,6 +726,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c06.webp",
+   "thumb": "assets/portal/gallery/c06_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g13.webp",
@@ -671,6 +755,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c07.webp",
+   "thumb": "assets/portal/gallery/c07_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "專利課",
+   "date": ""
+  },
+  {
    "full": "assets/portal/gallery/g15.webp",
    "thumb": "assets/portal/gallery/g15_t.webp",
    "w": 760,
@@ -687,6 +780,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c08.webp",
+   "thumb": "assets/portal/gallery/c08_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g17.webp",
@@ -707,6 +809,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c09.webp",
+   "thumb": "assets/portal/gallery/c09_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.11.07"
+  },
+  {
    "full": "assets/portal/gallery/g19.webp",
    "thumb": "assets/portal/gallery/g19_t.webp",
    "w": 760,
@@ -723,6 +834,15 @@ window.PORTAL = {
    "kind": "class",
    "cap": "課堂時光",
    "date": "2026.10.22"
+  },
+  {
+   "full": "assets/portal/gallery/c10.webp",
+   "thumb": "assets/portal/gallery/c10_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g21.webp",
@@ -743,6 +863,15 @@ window.PORTAL = {
    "date": "2026.10.15"
   },
   {
+   "full": "assets/portal/gallery/c11.webp",
+   "thumb": "assets/portal/gallery/c11_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "專利課",
+   "date": ""
+  },
+  {
    "full": "assets/portal/gallery/g23.webp",
    "thumb": "assets/portal/gallery/g23_t.webp",
    "w": 760,
@@ -759,6 +888,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c12.webp",
+   "thumb": "assets/portal/gallery/c12_t.webp",
+   "w": 428,
+   "h": 760,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g25.webp",
@@ -779,6 +917,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c13.webp",
+   "thumb": "assets/portal/gallery/c13_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.09.12"
+  },
+  {
    "full": "assets/portal/gallery/g27.webp",
    "thumb": "assets/portal/gallery/g27_t.webp",
    "w": 760,
@@ -795,6 +942,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c14.webp",
+   "thumb": "assets/portal/gallery/c14_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g29.webp",
@@ -815,6 +971,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c15.webp",
+   "thumb": "assets/portal/gallery/c15_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "管理一",
+   "date": ""
+  },
+  {
    "full": "assets/portal/gallery/g31.webp",
    "thumb": "assets/portal/gallery/g31_t.webp",
    "w": 760,
@@ -831,6 +996,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c16.webp",
+   "thumb": "assets/portal/gallery/c16_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.11.14"
   },
   {
    "full": "assets/portal/gallery/g33.webp",

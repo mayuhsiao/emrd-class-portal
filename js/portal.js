@@ -28,7 +28,49 @@
       toggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
     };
     toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
-    $('#navLinks').addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    $('#navLinks').addEventListener('click', (e) => { if (e.target.closest('a, button')) setOpen(false); });
+  }
+
+  /* ---------- 全螢幕（投影用） ---------- */
+  function initFullscreen() {
+    const btn = $('#navFull');
+    const d = document;
+    const root = d.documentElement;
+    const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!enter || !(d.fullscreenEnabled || d.webkitFullscreenEnabled)) { // iPhone 等不支援的瀏覽器就不顯示
+      btn.hidden = true;
+      return;
+    }
+    const isFull = () => !!(d.fullscreenElement || d.webkitFullscreenElement);
+    const toggle = () => {
+      try {
+        if (!isFull()) {
+          const r = enter.call(root);
+          if (r && r.catch) r.catch(() => {});
+        } else {
+          (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+        }
+      } catch (e) { /* 瀏覽器拒絕時維持原狀，可改按 F11 */ }
+    };
+    const sync = () => {
+      const on = isFull();
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.title = on ? '離開全螢幕（F 或 Esc）' : '全螢幕（F）';
+    };
+    btn.addEventListener('click', () => {
+      toggle();
+      btn.blur();
+    });
+    d.addEventListener('fullscreenchange', sync);
+    d.addEventListener('webkitfullscreenchange', sync);
+    d.addEventListener('keydown', (e) => {
+      if (e.key !== 'f' && e.key !== 'F') return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.isComposing || $('dialog[open]')) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+      toggle();
+    });
+    sync();
   }
 
   /* ---------- 首屏輪播 ---------- */
@@ -609,6 +651,7 @@
 
   function init() {
     initNav();
+    initFullscreen();
     initLinks();
     initHero();
     initEntry();

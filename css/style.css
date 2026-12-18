@@ -843,6 +843,8 @@ body[data-mode="prize"] .cele-ribbon { background: linear-gradient(180deg, #7aa4
   .topbar { grid-template-columns: auto 1fr auto; }
   .logo-ntust { display: none; }
   .tool em { display: none; }
+  .tools { gap: 4px; }
+  .tool { min-width: 40px; padding-inline: 4px; } /* 只剩圖示時按鈕縮窄一點，讓出標題的位置 */
 }
 @media (max-width: 760px) {
   .topbar { grid-template-columns: 1fr; justify-items: center; gap: .6vh; }

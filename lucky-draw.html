@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+TC:wght@500;700;900&family=Orbitron:wght@600;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bgm.css">
 </head>
 <body data-mode="exchange">
   <!-- ===== 背景層 ===== -->
@@ -39,7 +40,8 @@
         </a>
         <button class="tool" id="btnPeople" type="button" title="學員名單：新增 / 刪除 / 修改"><span>👥</span><em>名單</em></button>
         <button class="tool" id="btnSound" type="button" title="音效開關（M）"><span>🔊</span><em>音效</em></button>
-        <button class="tool" id="btnBgm" type="button" title="背景音樂開關（B）"><span>🎵</span><em>音樂</em></button>
+        <button class="tool" id="btnBgm" type="button" title="內建背景音樂開關，不用網路（B）"><span>🎵</span><em>音樂</em></button>
+        <button class="tool off" id="btnYt" type="button" data-bgm-toggle title="YouTube 歌單：迎賓／用餐／交換禮物（需要網路）"><span>🎧</span><em>歌單</em></button>
         <button class="tool" id="btnVoice" type="button" title="開獎時用語音唸出名字"><span>🗣️</span><em>播報</em></button>
         <button class="tool" id="btnPanel" type="button" title="顯示 / 隱藏紀錄面板（P）"><span>📋</span><em>紀錄</em></button>
         <button class="tool" id="btnFull" type="button" title="全螢幕（F）">
@@ -211,6 +213,7 @@
   <script src="js/audio.js"></script>
   <script src="js/fx.js"></script>
   <script src="js/reel.js"></script>
+  <script src="js/bgm.js" data-page="draw" data-pos="1,1"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
