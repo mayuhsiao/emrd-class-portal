@@ -128,7 +128,7 @@ node tools/logo_film/render.mjs
 
 - **只需要上傳**：`index.html`、`lucky-draw.html`、`css/`、`js/`、`assets/`、`photos/`
 - **不要上傳**：`素材/`（約 320 MB 原始檔）、`EMRD相簿/`（課堂照片原檔）、`tools/`、`.claude/`
-- 改了 `css/` 或 `js/` 的檔案後，把 `index.html`、`lucky-draw.html` 裡的 `?v=20261219d` 換成新的值（例如當天日期），瀏覽器才不會拿快取裡的舊檔，配上新的網頁（GitHub Pages 讓瀏覽器快取 10 分鐘）。
+- 改了 `css/` 或 `js/` 的檔案後，把 `index.html`、`lucky-draw.html` 裡的 `?v=20261219e` 換成新的值（例如當天日期），瀏覽器才不會拿快取裡的舊檔，配上新的網頁（GitHub Pages 讓瀏覽器快取 10 分鐘）。
 - `index.html` 和 `lucky-draw.html` 都設定了 `noindex`，要求搜尋引擎不要收錄這兩個頁面；repo 裡的檔案不受這項設定影響。因為網站有同學與小孩的照片，要移除這項設定（兩個頁面的 `robots`）前，請先確認大家同意公開。
 - 這個 repo 是公開的：`js/data.js` 有學員姓名，`photos/` 和 `assets/portal/` 有學員與小孩的照片。有人要求移除照片時，除了刪除檔案，也要清除 git 歷史，並請 GitHub 清除快取。
 

@@ -405,6 +405,7 @@
     const i = sess.track;
     if (currentId() !== TRACKS[i].id) { // 建立播放器時使用者又換了歌
       const at = startOf(i);
+      if (wantPlay) { loadTrack(i, at); sync(); return; } // 不能先 cue 再 play：YouTube 會漏掉 play，停著不播
       player.cueVideoById({ videoId: TRACKS[i].id, startSeconds: at });
       markLoad(TRACKS[i].id, at);
     }
