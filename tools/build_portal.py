@@ -3,7 +3,8 @@
 （輪播開頭的 Logo 牆動畫另由 tools/logo_film/render.mjs 算圖）
 
 用法（在專案根目錄）：python tools/build_portal.py
-新增照片：放進「素材」「EMRD相簿」或「EMRD_NEW_上課過程」資料夾後，把檔名關鍵字加到下方 HERO、GALLERY 或 CLASS_ALBUM。
+只補還沒有的圖（舊圖不重做，比較快）：python tools/build_portal.py hero gallery --new
+新增照片：放進「素材」「EMRD相簿」或「EMRD_NEW_上課過程」資料夾後，把檔名關鍵字加到下方 HERO、GALLERY、RUN_ALBUM 或 CLASS_ALBUM。
 原圖不會被更動；輸出都在 assets/portal 與 assets/video。
 """
 import csv
@@ -47,16 +48,36 @@ def line_note(n):
 
 TALK = '20261114技術長講座'
 REPORT = '20261217期未報告'  # 相簿名稱原本就打成「期未」
+RELAY = '全國 EMBA 校園馬拉松接力賽'  # 素材/路跑：2025 第 13 屆，在高雄大學
+ROAD = '臺科大路跑'  # 素材/路跑：2024.03.16 和 2025.03.15 兩年
 HERO = [
     dict(chapter='企業', film='logo-wall', title='EMRD 同學任職企業', meta='61 家企業 · 114–115 級', sec=14, ox=50, oy=30),
 
+    # 校友會：原本 7 張，加上 素材/路跑 的 16 張（run-NN 就是花絮的 rNN；r01 是原本就有的 alumni-02）。
+    # 兩場接力賽、路跑的照片輪流出現，同一場的彼此隔開。原本 7 張的 seed 固定成插入前的值，重新輸出時那些圖才不會變。
     dict(chapter='校友會', name='alumni-01', key='2026-10-20_0029', scene='outdoor', cx=.50, cy=.60, w=1.00, ox=50, oy=40, title='校友會大合照', meta=f'{FARM} · 2026.10.18', q=74, seed=1),
-    dict(chapter='校友會', name='alumni-02', key='校友會/LINE_NOTE_251201_4', scene='outdoor', sky='grad', cx=.50, cy=.53, w=1.00, ox=50, oy=40, title='全國 EMBA 校園馬拉松接力賽', meta='第 13 屆 · 2025'),
-    dict(chapter='校友會', name='alumni-03', key='校友會/IMG_0527', scene='outdoor', sky='grad', exposure=.14, cx=.53, cy=.69, w=.82, ext=.06, ox=52, oy=40, title='校慶繞場', meta='臺科大 114 年運動大會'),
-    dict(chapter='校友會', name='alumni-04', key='校友會/IMG_3270', scene='shade', cx=.50, cy=.62, w=1.00, ext=.06, ox=52, oy=32, title='校友會烤肉', meta='高階科技研發碩士校友會'),
-    dict(chapter='校友會', name='alumni-05', key='校友會/DSC_8897', scene='indoor', warmth=4.5, exposure=.06, cx=.50, cy=.613, w=.92, ox=52, oy=30, title='校友晚宴', meta='2024.03.23'),
-    dict(chapter='校友會', name='alumni-06', key='校友會/IMG_0096', scene='indoor', cx=.50, cy=.578, w=1.00, ox=54, oy=34, title='EMRD 新生營', meta='高階科技研發碩士學位學程'),
-    dict(chapter='校友會', name='alumni-07', key='校友會/PXL_20230813_065844311', scene='indoor', cx=.475, cy=.76, w=.86, ext=.20, ox=48, oy=36, title='新生營', meta='2023.08.13'),
+    dict(chapter='校友會', name='alumni-02', key='校友會/LINE_NOTE_251201_4', scene='outdoor', sky='grad', cx=.50, cy=.53, w=1.00, ox=50, oy=40, title='全國 EMBA 校園馬拉松接力賽', meta='第 13 屆 · 2025', seed=103),
+    dict(chapter='校友會', name='run-02', key='路跑/合照&個人_086', scene='shade', cx=.50, cy=.52, w=1.00, ox=44, oy=36, title=RELAY, meta='第 13 屆 · 2025', seed=402),
+    dict(chapter='校友會', name='run-03', key='路跑/合照&個人_099', scene='outdoor', sky='grad', cx=.50, cy=.55, w=1.00, ox=50, oy=48, title=RELAY, meta='第 13 屆 · 2025', seed=403),
+    dict(chapter='校友會', name='alumni-03', key='校友會/IMG_0527', scene='outdoor', sky='grad', exposure=.14, cx=.53, cy=.69, w=.82, ext=.06, ox=52, oy=40, title='校慶繞場', meta='臺科大 114 年運動大會', seed=104),
+    dict(chapter='校友會', name='run-04', key='路跑/IMG_7482', scene='outdoor', sky='grad', cx=.50, cy=.545, w=1.00, ox=50, oy=34, title=ROAD, meta='2025.03.15', seed=404),
+    dict(chapter='校友會', name='run-05', key='路跑/LINE_NOTE_251201_2', scene='shade', cx=.50, cy=.50, w=1.00, ox=50, oy=42, title=RELAY, meta='第 13 屆 · 2025', seed=405),
+    dict(chapter='校友會', name='run-06', key='路跑/S__12713990_0', scene='outdoor', sky='grad', cx=.50, cy=.56, w=1.00, ox=48, oy=38, title=ROAD, meta='2024.03.16', seed=406),
+    dict(chapter='校友會', name='alumni-04', key='校友會/IMG_3270', scene='shade', cx=.50, cy=.62, w=1.00, ext=.06, ox=52, oy=32, title='校友會烤肉', meta='高階科技研發碩士校友會', seed=105),
+    dict(chapter='校友會', name='run-07', key='路跑/合照&個人_103', scene='shade', cx=.50, cy=.50, w=1.00, ox=52, oy=36, title=RELAY, meta='第 13 屆 · 2025', seed=407),
+    dict(chapter='校友會', name='run-08', key='路跑/IMG_7489', scene='outdoor', sky='grad', cx=.50, cy=.545, w=1.00, ox=48, oy=36, title=ROAD, meta='2025.03.15', seed=408),
+    dict(chapter='校友會', name='run-09', key='路跑/LINE_NOTE_251201_3', scene='outdoor', sky='grad', cx=.50, cy=.52, w=1.00, ox=48, oy=46, title=RELAY, meta='第 13 屆 · 2025', seed=409),
+    dict(chapter='校友會', name='run-10', key='路跑/IMG_4083', scene='outdoor', sky='grad', cx=.50, cy=.60, w=1.00, ox=50, oy=34, title=ROAD, meta='2024.03.16', seed=410),
+    dict(chapter='校友會', name='alumni-05', key='校友會/DSC_8897', scene='indoor', warmth=4.5, exposure=.06, cx=.50, cy=.613, w=.92, ox=52, oy=30, title='校友晚宴', meta='2024.03.23', seed=106),
+    dict(chapter='校友會', name='run-11', key='路跑/IMG_0076', scene='shade', cx=.48, cy=.50, w=.96, ox=46, oy=32, title=RELAY, meta='第 13 屆 · 2025', seed=411),
+    dict(chapter='校友會', name='run-12', key='路跑/S__78553192_0', scene='outdoor', sky='grad', cx=.50, cy=.53, w=1.00, ox=50, oy=36, title=ROAD, meta='2025.03.15', seed=412),
+    dict(chapter='校友會', name='run-13', key='路跑/合照&個人_037', scene='shade', cx=.50, cy=.58, w=1.00, ox=56, oy=40, title=RELAY, meta='第 13 屆 · 2025', seed=413),
+    dict(chapter='校友會', name='alumni-06', key='校友會/IMG_0096', scene='indoor', cx=.50, cy=.578, w=1.00, ox=54, oy=34, title='EMRD 新生營', meta='高階科技研發碩士學位學程', seed=107),
+    dict(chapter='校友會', name='run-14', key='路跑/LINE_ALBUM_2025315', scene='outdoor', sky='grad', cx=.50, cy=.58, w=1.00, ox=50, oy=34, title=ROAD, meta='2025.03.15', seed=414),
+    dict(chapter='校友會', name='run-15', key='路跑/S__11542590', scene='outdoor', sky='grad', cx=.50, cy=.56, w=1.00, ox=50, oy=32, title=ROAD, meta='2024.03.16', seed=415),
+    dict(chapter='校友會', name='run-16', key='路跑/合照&個人_050', scene='shade', cx=.50, cy=.56, w=1.00, ox=52, oy=40, title=RELAY, meta='第 13 屆 · 2025', seed=416),
+    dict(chapter='校友會', name='run-17', key='路跑/S__80125985', scene='outdoor', sky='grad', cx=.50, cy=.60, w=1.00, ox=66, oy=42, title=ROAD, meta='2025.03.15', seed=417),
+    dict(chapter='校友會', name='alumni-07', key='校友會/PXL_20230813_065844311', scene='indoor', cx=.475, cy=.76, w=.86, ext=.20, ox=48, oy=36, title='新生營', meta='2023.08.13', seed=108),
 
     dict(chapter='臺科大', film='hero-bg', title='臺科大形象動畫', meta='NTUST · EMRD', sec=15, ox=50, oy=50),
 
@@ -155,6 +176,28 @@ GALLERY = [
 ]
 GALLERY_FIRST = 18  # 一開始顯示幾張
 
+# 路跑相簿（素材/路跑 資料夾，17 張全部放）：依序穿插在上面的花絮之間（每三張插一張），會出現在「校友會」分頁。
+# 沒有拍攝日期的照片，年份看背板、服裝和其他照片判斷。
+RUN_ALBUM = [
+    ('LINE_NOTE_251201_4', 'outdoor', RELAY, '2025'),
+    ('合照&個人_086', 'shade', RELAY, '2025'),
+    ('合照&個人_099', 'outdoor', RELAY, '2025'),
+    ('IMG_7482', 'outdoor', ROAD, '2025.03.15'),
+    ('LINE_NOTE_251201_2', 'shade', RELAY, '2025'),
+    ('S__12713990_0', 'outdoor', ROAD, '2024.03.16'),
+    ('合照&個人_103', 'shade', RELAY, '2025'),
+    ('IMG_7489', 'outdoor', ROAD, '2025.03.15'),
+    ('LINE_NOTE_251201_3', 'outdoor', RELAY, '2025'),
+    ('IMG_4083', 'outdoor', ROAD, '2024.03.16'),
+    ('IMG_0076', 'shade', RELAY, '2025'),
+    ('S__78553192_0', 'outdoor', ROAD, '2025.03.15'),
+    ('合照&個人_037', 'shade', RELAY, '2025'),
+    ('LINE_ALBUM_2025315', 'outdoor', ROAD, '2025.03.15'),
+    ('S__11542590', 'outdoor', ROAD, '2024.03.16'),
+    ('合照&個人_050', 'shade', RELAY, '2025'),
+    ('S__80125985', 'outdoor', ROAD, '2025.03.15'),
+]
+
 # 課堂相簿（EMRD相簿 資料夾）：LINE 下載的照片沒有拍攝日期，標題與日期寫在這裡。
 # 全部放進來，依序穿插在上面的花絮之間（每兩張插一張），前面幾張會出現在一開始的畫面。
 # 第 17 張以後是和前面很像的連拍，排在後面、彼此隔開，才不會兩張幾乎一樣的擠在一起。
@@ -236,6 +279,9 @@ def save_webp(arr, path, q):
     Image.fromarray(arr).save(path, 'WEBP', quality=q, method=6)
 
 
+ONLY_NEW = '--new' in sys.argv  # 已經有的圖不重做
+
+
 def hero_image(h, size=(2400, 1350)):
     im = load(find_photo(h['key']))
     if h['key'] in SOFT_AREAS:
@@ -261,11 +307,13 @@ def build_hero():
             data.append(item)
             continue
         name = h['name'] + '.webp'
+        item.update(type='img', src=f'assets/portal/hero/{name}', sec=HERO_SEC)
+        data.append(item)
+        if ONLY_NEW and os.path.exists(os.path.join(out, name)):
+            continue
         arr = grade(np.asarray(hero_image(h)), scene=h['scene'], sky=h.get('sky'), exposure=h.get('exposure', 0.0),
                     warmth=h.get('warmth', 0.0), seed=h.get('seed', 100 + i))
         save_webp(arr, os.path.join(out, name), h.get('q', 80))
-        item.update(type='img', src=f'assets/portal/hero/{name}', sec=HERO_SEC)
-        data.append(item)
         print('hero', name, h['key'], flush=True)
     keep = {h['name'] + '.webp' for h in HERO if 'name' in h}
     for f in os.listdir(out):  # 清掉已不在清單上的舊輪播圖
@@ -274,17 +322,20 @@ def build_hero():
     return data
 
 
-def gallery_shot(key, scene, name, seed):
+def gallery_shot(key, scene, name, seed, soft_sky=False):
     """調色後輸出放大圖（name.webp）與縮圖（name_t.webp）。"""
     out = ensure(os.path.join(OUT, 'gallery'))
     path = find_photo(key)
+    full, thumb = f'{name}.webp', f'{name}_t.webp'
+    if ONLY_NEW and os.path.exists(os.path.join(out, full)) and os.path.exists(os.path.join(out, thumb)):
+        with Image.open(os.path.join(out, thumb)) as t:
+            return path, dict(full=f'assets/portal/gallery/{full}', thumb=f'assets/portal/gallery/{thumb}', w=t.width, h=t.height)
     im = load(path)
     if key in SOFT_AREAS:
         im = soft_focus(im, SOFT_AREAS[key])
     im.thumbnail((2000, 2000), Image.LANCZOS)
-    arr = grade(np.asarray(im), scene=scene, sky='grad' if key in SOFT_SKY else None, seed=seed)
+    arr = grade(np.asarray(im), scene=scene, sky='grad' if soft_sky or key in SOFT_SKY else None, seed=seed)
     graded = Image.fromarray(arr)
-    full, thumb = f'{name}.webp', f'{name}_t.webp'
     graded.save(os.path.join(out, full), 'WEBP', quality=82, method=6)
     small = graded.copy()
     small.thumbnail((760, 760), Image.LANCZOS)
@@ -301,6 +352,18 @@ def build_gallery():
         item.update(kind=kind, cap=('課堂時光' if kind == 'class' else EVENT), date=date)
         data.append(item)
         print('gallery', item['full'], os.path.basename(path), date, flush=True)
+    runs = []
+    for i, (key, scene, cap, date) in enumerate(RUN_ALBUM, 1):
+        path, item = gallery_shot(f'路跑/{key}', scene, f'r{i:02d}', 400 + i, soft_sky=scene == 'outdoor')
+        item.update(kind='event', cap=cap, date=date)
+        runs.append(item)
+        print('run', item['full'], os.path.basename(path), cap, date, flush=True)
+    mixed = []  # 每三張花絮後面插一張路跑
+    for i, item in enumerate(data, 1):
+        mixed.append(item)
+        if i % 3 == 0 and runs:
+            mixed.append(runs.pop(0))
+    data = mixed + runs
     album = []
     for i, (key, cap, date) in enumerate(CLASS_ALBUM, 1):
         path, item = gallery_shot(key, 'indoor', f'c{i:02d}', 300 + i)
@@ -367,7 +430,7 @@ def build_video():
 
 
 def main():
-    only = set(sys.argv[1:])  # 可只重跑部分：hero gallery logos video
+    only = {a for a in sys.argv[1:] if not a.startswith('--')}  # 可只重跑部分：hero gallery logos video
     data_path = os.path.join(ROOT, 'js', 'portal-data.js')
     data = {}
     if os.path.exists(data_path):
@@ -382,7 +445,7 @@ def main():
         data['galleryFirst'] = GALLERY_FIRST
     if not only or 'logos' in only:
         data['logos'] = build_logos()
-    with open(data_path, 'w', encoding='utf-8') as f:
+    with open(data_path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('/* 由 tools/build_portal.py 產生，請勿手動修改 */\nwindow.PORTAL = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
     print('done:', {k: len(v) for k, v in data.items() if isinstance(v, list)})
 

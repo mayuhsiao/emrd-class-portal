@@ -1,6 +1,8 @@
 /* =========================================================
  * 背景音樂浮動視窗（js/bgm.js）：入口頁、抽獎頁共用
- * YouTube 規定播放器至少 200×200px 且要看得到，所以影片區最小 356×200（16:9）
+ * 展開：標題列＋（YouTube 影片 或 音樂檔的進度）＋歌單＋來源
+ * 收合（.is-mini）：只剩一小條，點一下展開
+ * YouTube 規定播放中的影片至少 200×200px 且要看得到：展開時 356×200（16:9），收合時 200×200
  * ========================================================= */
 .bgm {
   --bgm-w: min(356px, calc(100vw - 42px));
@@ -24,19 +26,22 @@
   user-select: none; -webkit-user-select: none;
   transition: opacity .25s ease, transform .25s ease, visibility 0s;
 }
-.bgm.is-big { --bgm-w: min(512px, calc(100vw - 42px)); }
+.bgm.is-big:not(.is-file, .is-mini) { --bgm-w: min(512px, calc(100vw - 42px)); }
 .bgm.is-closed {
   visibility: hidden; opacity: 0; transform: translateY(10px) scale(.97); pointer-events: none;
   transition: opacity .25s ease, transform .25s ease, visibility 0s .25s;
 }
+.bgm.is-pop { animation: bgm-pop .24s cubic-bezier(.2, .8, .3, 1); }
+@keyframes bgm-pop { from { opacity: .35; transform: scale(.93); } }
 .bgm:focus { outline: none; }
 .bgm button { font-family: inherit; }
+.bgm button > * { pointer-events: none; } /* 按下去時圖示剛好重畫，瀏覽器會漏掉那一下：一律算按到按鈕本身 */
 .bgm button:focus-visible, .bgm input:focus-visible, .bgm a:focus-visible { outline: 2px solid var(--bgm-gold-hi); outline-offset: 2px; }
 
 /* ---- 標題列（拖曳這裡移動視窗） ---- */
 .bgm-head { display: flex; align-items: center; gap: 8px; height: 40px; cursor: grab; touch-action: none; }
 .bgm.is-dragging, .bgm.is-dragging .bgm-head { cursor: grabbing; }
-.bgm.is-dragging iframe { pointer-events: none; }
+.bgm.is-dragging iframe, .bgm.is-fresh iframe { pointer-events: none; }
 .bgm-title { font-size: 14px; font-weight: 700; letter-spacing: .12em; color: var(--bgm-gold-hi); white-space: nowrap; }
 .bgm-eq { display: inline-flex; align-items: flex-end; gap: 2px; flex: none; width: 15px; height: 14px; }
 .bgm-eq i { flex: 1; height: 28%; border-radius: 1px; background: var(--bgm-gold); }
@@ -48,6 +53,12 @@
 .bgm-vol { margin-left: auto; display: flex; align-items: center; gap: 6px; color: var(--bgm-muted); }
 .bgm-vol svg { display: block; flex: none; }
 .bgm-vol input { width: 88px; margin: 0; accent-color: var(--bgm-gold); cursor: pointer; }
+.bgm-fold {
+  flex: none; height: 28px; padding: 0 9px; border: 1px solid rgba(255, 211, 107, .45); border-radius: 8px;
+  background: none; color: var(--bgm-gold-hi); font-size: 13px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; cursor: pointer;
+}
+.bgm-fold:hover { background: var(--bgm-gold); color: #241600; }
+.bgm.is-file [data-act="size"] { display: none; }
 .bgm-ico {
   flex: none; width: 30px; height: 30px; display: grid; place-items: center; padding: 0;
   border: 0; border-radius: 8px; background: none; color: var(--bgm-muted); cursor: pointer;
@@ -55,7 +66,29 @@
 .bgm-ico svg { display: block; }
 .bgm-ico:hover { background: rgba(255, 255, 255, .1); color: var(--bgm-text); }
 
+/* ---- 收合：只剩一小條（正在播 YouTube 時，下面留一個小畫面） ---- */
+.bgm-pill { display: none; }
+.bgm.is-mini {
+  width: auto; padding: 0; border-color: rgba(255, 211, 107, .34); border-radius: 999px;
+  background: rgba(8, 16, 44, .82); box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+.bgm.is-mini > * { display: none; }
+.bgm.is-mini > .bgm-pill {
+  display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px 0 10px;
+  border: 0; border-radius: 999px; background: none; color: var(--bgm-gold-hi);
+  font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: .06em; white-space: nowrap; cursor: pointer; touch-action: none;
+}
+.bgm-pill .bgm-eq { width: 13px; height: 12px; }
+.bgm.is-mini > .bgm-pill:hover { background: rgba(255, 211, 107, .16); }
+.bgm.is-mini.is-dragging > .bgm-pill { cursor: grabbing; }
+.bgm.is-mini.has-video { width: 202px; border-radius: 14px; }
+.bgm.is-mini.has-video > .bgm-pill { width: 100%; }
+.bgm.is-mini.has-video > .bgm-body { display: block; }
+.bgm.is-mini.has-video .bgm-screen { width: 200px; height: 200px; border-radius: 0 0 13px 13px; }
+
 /* ---- 影片 ---- */
+.bgm-body { position: relative; }
+.bgm:not(.has-video) .bgm-screen { display: none; }
 .bgm-screen { position: relative; width: var(--bgm-w); height: var(--bgm-h); overflow: hidden; border-radius: 10px; background: #000; }
 .bgm-screen iframe, .bgm-holder { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .bgm-msg {
@@ -74,6 +107,9 @@
 }
 .bgm-btn:hover { background: var(--bgm-gold-hi); }
 .bgm-btn svg { display: block; }
+.bgm-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.bgm-btn.is-line { background: none; color: var(--bgm-gold-hi); box-shadow: inset 0 0 0 1px rgba(255, 211, 107, .6); }
+.bgm-btn.is-line:hover { background: var(--bgm-gold); color: #241600; }
 .bgm-msg.is-resume { inset: auto 0 14px; padding: 0; background: none; pointer-events: none; }
 .bgm-msg.is-resume .bgm-btn { pointer-events: auto; padding: 9px 20px; font-size: 14px; box-shadow: 0 6px 22px rgba(0, 0, 0, .55); }
 .bgm-wait { display: flex; align-items: center; gap: 10px; }
@@ -84,8 +120,30 @@
 }
 @keyframes bgm-spin { to { transform: rotate(360deg); } }
 
+/* ---- 音樂檔：檔名、播放進度 ---- */
+.bgm-file { display: none; }
+.bgm.is-file .bgm-file { display: grid; align-content: center; gap: 4px; min-height: 64px; padding: 9px 12px; border-radius: 10px; background: rgba(255, 255, 255, .05); }
+.bgm-now { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 13px; color: var(--bgm-muted); white-space: nowrap; }
+.bgm-now b { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 14px; color: var(--bgm-text); }
+.bgm-seek { display: flex; align-items: center; gap: 9px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--bgm-muted); }
+.bgm-seek input { flex: 1 1 auto; min-width: 0; margin: 0; accent-color: var(--bgm-gold); cursor: pointer; }
+.bgm.is-file .bgm-body:has(.is-bad:not([hidden])) { min-height: 128px; }
+.bgm.is-file .bgm-msg.is-resume { inset: 0; border-radius: 10px; background: rgba(5, 11, 32, .86); pointer-events: auto; }
+
+/* ---- 音樂來源 ---- */
+.bgm-src { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; margin-top: 8px; font-size: 13px; color: var(--bgm-muted); white-space: nowrap; }
+.bgm-chips { display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: rgba(255, 255, 255, .06); }
+.bgm-chip { height: 24px; padding: 0 11px; border: 0; border-radius: 7px; background: none; color: var(--bgm-muted); font-size: 13px; font-weight: 700; cursor: pointer; }
+.bgm-chip:hover { color: var(--bgm-text); }
+.bgm-chip.is-on { background: rgba(255, 211, 107, .2); color: var(--bgm-gold-hi); }
+.bgm-link { flex: none; padding: 3px 2px; border: 0; background: none; color: var(--bgm-gold); font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; }
+.bgm-link:hover { color: var(--bgm-gold-hi); }
+.bgm-link.is-main { padding: 4px 13px; border-radius: 999px; background: var(--bgm-gold); color: #241600; text-decoration: none; }
+.bgm-link.is-main:hover { background: var(--bgm-gold-hi); color: #241600; }
+.bgm-note { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--bgm-gold-hi); }
+
 /* ---- 播放鍵＋歌單 ---- */
-.bgm-row { display: flex; gap: 5px; margin-top: 9px; }
+.bgm-row { display: flex; gap: 4px; margin-top: 9px; }
 .bgm-play {
   flex: none; width: 42px; height: 42px; display: grid; place-items: center; padding: 0;
   border: 0; border-radius: 50%; color: #241600; cursor: pointer;
@@ -94,12 +152,12 @@
 }
 .bgm-play svg { display: block; }
 .bgm-track {
-  flex: 1 1 auto; min-width: 0; height: 42px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px;
+  flex: 1 1 auto; min-width: 0; height: 42px; display: flex; align-items: center; justify-content: center; gap: 2px; padding: 0 2px;
   border: 1px solid var(--bgm-line); border-radius: 11px; background: rgba(255, 255, 255, .04);
-  color: var(--bgm-muted); font-size: 14px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; cursor: pointer;
+  color: var(--bgm-muted); font-size: 13px; font-weight: 700; letter-spacing: 0; white-space: nowrap; cursor: pointer;
   transition: background-color .2s, color .2s, border-color .2s;
 }
-.bgm-track b { font-weight: 400; font-size: 14px; }
+.bgm-track b { font-weight: 400; font-size: 12px; }
 .bgm-track span { overflow: hidden; text-overflow: ellipsis; }
 .bgm-track:hover { color: var(--bgm-text); border-color: rgba(255, 211, 107, .45); }
 .bgm-track.is-on { color: #241600; border-color: transparent; background: linear-gradient(180deg, var(--bgm-gold-hi), var(--bgm-gold)); }
@@ -123,15 +181,15 @@
   .nav-music { padding: 13px 0; border-bottom: 1px solid var(--line, rgba(160, 190, 255, .16)); }
 }
 @media (max-width: 440px) {
-  .bgm-row { gap: 4px; }
-  .bgm-track { gap: 3px; padding: 0 3px; font-size: 13px; letter-spacing: 0; }
-  .bgm-track b { font-size: 13px; }
+  .bgm-track b { display: none; } /* 5 首放一排：手機只留歌名 */
   .bgm-vol input { width: 72px; }
+  .bgm [data-act="size"] { display: none; } /* 手機上放大、縮小是一樣大的 */
 }
-@media (max-width: 345px) { .bgm-track b { display: none; } } /* 很窄的手機：只留歌名 */
+@media (max-width: 345px) { .bgm-title { display: none; } } /* 很窄的手機 */
 
 @media (prefers-reduced-motion: reduce) {
   .bgm, .bgm.is-closed { transition: none; }
+  .bgm.is-pop { animation: none; }
   .bgm.is-playing .bgm-eq i, .bgm-live .nav-eq i { animation: none; height: 75%; }
   .bgm-spin { animation-duration: 2s; }
 }

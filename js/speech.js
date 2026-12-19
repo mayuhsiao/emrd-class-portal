@@ -3,7 +3,7 @@
  * ---------------------------------------------------------
  * 開啟：導覽列「師長致詞」、S 鍵、網址 index.html#speech（例如從抽獎頁直接連過來）
  * 關閉：左上「回首頁」、S 或 Esc、瀏覽器的「上一頁」
- * 開啟時 YouTube 歌單淡出暫停（關閉時接著播；「出場」例外，會繼續播），輪播與影片暫停；全螢幕維持不變。
+ * 開啟時歌單淡出暫停（關閉時接著播；「出場」「頒獎」例外，會繼續播），輪播與影片暫停；全螢幕維持不變。
  * 背景動畫（canvas）：
  *   晶圓　　：晶粒一顆顆點亮、虹彩光澤旋轉、檢測掃描線，整片慢慢轉
  *   高分子　：3D 球棍模型的高分子鏈（苯環側基、氧原子），在兩側緩緩上升、自轉
@@ -618,16 +618,16 @@
     raf = requestAnimationFrame(frame);
   }
 
-  /* ---------- 背景音樂（js/bgm.js 的 YouTube 歌單） ---------- */
+  /* ---------- 背景音樂（js/bgm.js 的歌單） ---------- */
   const bgm = () => LD.bgm;
-  const canMusic = () => !!bgm() && /^https?:$/.test(location.protocol);
+  const canMusic = () => !!bgm() && bgm().canPlay();
   function syncMusic() {
     const b = bgm();
     const on = !!(b && b.isActive());
     musicBtn.hidden = !canMusic();
     musicBtn.classList.toggle('is-on', on);
     musicBtn.setAttribute('aria-pressed', String(on));
-    musicBtn.title = on ? '暫停背景音樂' : '播放背景音樂（YouTube 歌單）';
+    musicBtn.title = on ? '暫停背景音樂' : '播放背景音樂';
   }
   function pauseMusic() {
     const b = bgm();
@@ -656,6 +656,7 @@
     }
     syncMusic();
   }
+  document.addEventListener('bgm:files', () => { if (isOpen) syncMusic(); }); // 找到音樂檔了：直接開檔案時也能播
   // 背景牆開著時音樂自己開始播（例如從別頁換過來接著播、或被擋後點了一下）：先停，回首頁再播
   document.addEventListener('bgm:play', () => {
     if (!isOpen) return;
@@ -670,7 +671,7 @@
   // 背景牆開著就換頁（例如按了控制列的「交換禮物」）：音樂只是為了致詞才停，下一頁照樣接著播
   window.addEventListener('pagehide', () => {
     const b = bgm();
-    if (isOpen && musicWasOn && b && !b.isActive()) b.play();
+    if (isOpen && musicWasOn && b && !b.isActive()) b.playNext();
   });
   window.addEventListener('pageshow', (e) => { // 按「上一頁」從快取回到開著的背景牆：再停一次
     if (e.persisted && isOpen) pauseMusic();

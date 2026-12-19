@@ -4,6 +4,9 @@
 EMRD相簿/
 EMRD_NEW_上課過程/
 
+# 背景音樂檔：別人的歌，公開的 repo 不能放（只在自己的電腦用，見 README「背景音樂」）
+assets/music/
+
 # Claude Code 本機設定
 .claude/
 

@@ -37,12 +37,62 @@ window.PORTAL = {
   },
   {
    "chapter": "校友會",
+   "title": "全國 EMBA 校園馬拉松接力賽",
+   "meta": "第 13 屆 · 2025",
+   "ox": 44,
+   "oy": 36,
+   "type": "img",
+   "src": "assets/portal/hero/run-02.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "全國 EMBA 校園馬拉松接力賽",
+   "meta": "第 13 屆 · 2025",
+   "ox": 50,
+   "oy": 48,
+   "type": "img",
+   "src": "assets/portal/hero/run-03.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
    "title": "校慶繞場",
    "meta": "臺科大 114 年運動大會",
    "ox": 52,
    "oy": 40,
    "type": "img",
    "src": "assets/portal/hero/alumni-03.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "臺科大路跑",
+   "meta": "2025.03.15",
+   "ox": 50,
+   "oy": 34,
+   "type": "img",
+   "src": "assets/portal/hero/run-04.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "全國 EMBA 校園馬拉松接力賽",
+   "meta": "第 13 屆 · 2025",
+   "ox": 50,
+   "oy": 42,
+   "type": "img",
+   "src": "assets/portal/hero/run-05.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "臺科大路跑",
+   "meta": "2024.03.16",
+   "ox": 48,
+   "oy": 38,
+   "type": "img",
+   "src": "assets/portal/hero/run-06.webp",
    "sec": 5.5
   },
   {
@@ -57,6 +107,46 @@ window.PORTAL = {
   },
   {
    "chapter": "校友會",
+   "title": "全國 EMBA 校園馬拉松接力賽",
+   "meta": "第 13 屆 · 2025",
+   "ox": 52,
+   "oy": 36,
+   "type": "img",
+   "src": "assets/portal/hero/run-07.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "臺科大路跑",
+   "meta": "2025.03.15",
+   "ox": 48,
+   "oy": 36,
+   "type": "img",
+   "src": "assets/portal/hero/run-08.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "全國 EMBA 校園馬拉松接力賽",
+   "meta": "第 13 屆 · 2025",
+   "ox": 48,
+   "oy": 46,
+   "type": "img",
+   "src": "assets/portal/hero/run-09.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "臺科大路跑",
+   "meta": "2024.03.16",
+   "ox": 50,
+   "oy": 34,
+   "type": "img",
+   "src": "assets/portal/hero/run-10.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
    "title": "校友晚宴",
    "meta": "2024.03.23",
    "ox": 52,
@@ -67,12 +157,82 @@ window.PORTAL = {
   },
   {
    "chapter": "校友會",
+   "title": "全國 EMBA 校園馬拉松接力賽",
+   "meta": "第 13 屆 · 2025",
+   "ox": 46,
+   "oy": 32,
+   "type": "img",
+   "src": "assets/portal/hero/run-11.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "臺科大路跑",
+   "meta": "2025.03.15",
+   "ox": 50,
+   "oy": 36,
+   "type": "img",
+   "src": "assets/portal/hero/run-12.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "全國 EMBA 校園馬拉松接力賽",
+   "meta": "第 13 屆 · 2025",
+   "ox": 56,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/run-13.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
    "title": "EMRD 新生營",
    "meta": "高階科技研發碩士學位學程",
    "ox": 54,
    "oy": 34,
    "type": "img",
    "src": "assets/portal/hero/alumni-06.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "臺科大路跑",
+   "meta": "2025.03.15",
+   "ox": 50,
+   "oy": 34,
+   "type": "img",
+   "src": "assets/portal/hero/run-14.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "臺科大路跑",
+   "meta": "2024.03.16",
+   "ox": 50,
+   "oy": 32,
+   "type": "img",
+   "src": "assets/portal/hero/run-15.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "全國 EMBA 校園馬拉松接力賽",
+   "meta": "第 13 屆 · 2025",
+   "ox": 52,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/run-16.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "校友會",
+   "title": "臺科大路跑",
+   "meta": "2025.03.15",
+   "ox": 66,
+   "oy": 42,
+   "type": "img",
+   "src": "assets/portal/hero/run-17.webp",
    "sec": 5.5
   },
   {
@@ -901,13 +1061,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/g04.webp",
-   "thumb": "assets/portal/gallery/g04_t.webp",
+   "full": "assets/portal/gallery/r01.webp",
+   "thumb": "assets/portal/gallery/r01_t.webp",
    "w": 760,
-   "h": 570,
+   "h": 507,
    "kind": "event",
-   "cap": "校友會 · 文山農場",
-   "date": "2026.10.18"
+   "cap": "全國 EMBA 校園馬拉松接力賽",
+   "date": "2025"
   },
   {
    "full": "assets/portal/gallery/c28.webp",
@@ -919,6 +1079,15 @@ window.PORTAL = {
    "date": ""
   },
   {
+   "full": "assets/portal/gallery/g04.webp",
+   "thumb": "assets/portal/gallery/g04_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "event",
+   "cap": "校友會 · 文山農場",
+   "date": "2026.10.18"
+  },
+  {
    "full": "assets/portal/gallery/g05.webp",
    "thumb": "assets/portal/gallery/g05_t.webp",
    "w": 760,
@@ -926,6 +1095,15 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c02.webp",
+   "thumb": "assets/portal/gallery/c02_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.11.14"
   },
   {
    "full": "assets/portal/gallery/g06.webp",
@@ -937,13 +1115,22 @@ window.PORTAL = {
    "date": "2026.10.17"
   },
   {
-   "full": "assets/portal/gallery/c02.webp",
-   "thumb": "assets/portal/gallery/c02_t.webp",
+   "full": "assets/portal/gallery/r02.webp",
+   "thumb": "assets/portal/gallery/r02_t.webp",
    "w": 760,
-   "h": 570,
+   "h": 507,
+   "kind": "event",
+   "cap": "全國 EMBA 校園馬拉松接力賽",
+   "date": "2025"
+  },
+  {
+   "full": "assets/portal/gallery/c03.webp",
+   "thumb": "assets/portal/gallery/c03_t.webp",
+   "w": 760,
+   "h": 428,
    "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.11.14"
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g07.webp",
@@ -964,13 +1151,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c03.webp",
-   "thumb": "assets/portal/gallery/c03_t.webp",
+   "full": "assets/portal/gallery/c04.webp",
+   "thumb": "assets/portal/gallery/c04_t.webp",
    "w": 760,
-   "h": 428,
+   "h": 570,
    "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
+   "cap": "管理一",
+   "date": ""
   },
   {
    "full": "assets/portal/gallery/g09.webp",
@@ -982,6 +1169,24 @@ window.PORTAL = {
    "date": "2026.09.17"
   },
   {
+   "full": "assets/portal/gallery/r03.webp",
+   "thumb": "assets/portal/gallery/r03_t.webp",
+   "w": 760,
+   "h": 507,
+   "kind": "event",
+   "cap": "全國 EMBA 校園馬拉松接力賽",
+   "date": "2025"
+  },
+  {
+   "full": "assets/portal/gallery/c29.webp",
+   "thumb": "assets/portal/gallery/c29_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "課堂合影",
+   "date": ""
+  },
+  {
    "full": "assets/portal/gallery/g10.webp",
    "thumb": "assets/portal/gallery/g10_t.webp",
    "w": 760,
@@ -989,15 +1194,6 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
-  },
-  {
-   "full": "assets/portal/gallery/c04.webp",
-   "thumb": "assets/portal/gallery/c04_t.webp",
-   "w": 760,
-   "h": 570,
-   "kind": "class",
-   "cap": "管理一",
-   "date": ""
   },
   {
    "full": "assets/portal/gallery/g11.webp",
@@ -1009,6 +1205,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c05.webp",
+   "thumb": "assets/portal/gallery/c05_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座：創業之路",
+   "date": "2026.09.19"
+  },
+  {
    "full": "assets/portal/gallery/g12.webp",
    "thumb": "assets/portal/gallery/g12_t.webp",
    "w": 760,
@@ -1018,13 +1223,22 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c29.webp",
-   "thumb": "assets/portal/gallery/c29_t.webp",
+   "full": "assets/portal/gallery/r04.webp",
+   "thumb": "assets/portal/gallery/r04_t.webp",
    "w": 760,
    "h": 570,
+   "kind": "event",
+   "cap": "臺科大路跑",
+   "date": "2025.03.15"
+  },
+  {
+   "full": "assets/portal/gallery/c06.webp",
+   "thumb": "assets/portal/gallery/c06_t.webp",
+   "w": 760,
+   "h": 428,
    "kind": "class",
-   "cap": "課堂合影",
-   "date": ""
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g13.webp",
@@ -1045,13 +1259,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c05.webp",
-   "thumb": "assets/portal/gallery/c05_t.webp",
+   "full": "assets/portal/gallery/c07.webp",
+   "thumb": "assets/portal/gallery/c07_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "技術長講座：創業之路",
-   "date": "2026.09.19"
+   "cap": "專利課",
+   "date": ""
   },
   {
    "full": "assets/portal/gallery/g15.webp",
@@ -1063,6 +1277,24 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/r05.webp",
+   "thumb": "assets/portal/gallery/r05_t.webp",
+   "w": 760,
+   "h": 507,
+   "kind": "event",
+   "cap": "全國 EMBA 校園馬拉松接力賽",
+   "date": "2025"
+  },
+  {
+   "full": "assets/portal/gallery/c08.webp",
+   "thumb": "assets/portal/gallery/c08_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
+  },
+  {
    "full": "assets/portal/gallery/g16.webp",
    "thumb": "assets/portal/gallery/g16_t.webp",
    "w": 760,
@@ -1070,15 +1302,6 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
-  },
-  {
-   "full": "assets/portal/gallery/c06.webp",
-   "thumb": "assets/portal/gallery/c06_t.webp",
-   "w": 760,
-   "h": 428,
-   "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g17.webp",
@@ -1090,6 +1313,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c30.webp",
+   "thumb": "assets/portal/gallery/c30_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "課堂合影",
+   "date": ""
+  },
+  {
    "full": "assets/portal/gallery/g18.webp",
    "thumb": "assets/portal/gallery/g18_t.webp",
    "w": 760,
@@ -1099,13 +1331,22 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c07.webp",
-   "thumb": "assets/portal/gallery/c07_t.webp",
+   "full": "assets/portal/gallery/r06.webp",
+   "thumb": "assets/portal/gallery/r06_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "event",
+   "cap": "臺科大路跑",
+   "date": "2024.03.16"
+  },
+  {
+   "full": "assets/portal/gallery/c09.webp",
+   "thumb": "assets/portal/gallery/c09_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "專利課",
-   "date": ""
+   "cap": "技術長講座",
+   "date": "2026.11.07"
   },
   {
    "full": "assets/portal/gallery/g19.webp",
@@ -1126,8 +1367,8 @@ window.PORTAL = {
    "date": "2026.10.22"
   },
   {
-   "full": "assets/portal/gallery/c08.webp",
-   "thumb": "assets/portal/gallery/c08_t.webp",
+   "full": "assets/portal/gallery/c10.webp",
+   "thumb": "assets/portal/gallery/c10_t.webp",
    "w": 760,
    "h": 428,
    "kind": "class",
@@ -1144,6 +1385,24 @@ window.PORTAL = {
    "date": "2026.09.12"
   },
   {
+   "full": "assets/portal/gallery/r07.webp",
+   "thumb": "assets/portal/gallery/r07_t.webp",
+   "w": 760,
+   "h": 507,
+   "kind": "event",
+   "cap": "全國 EMBA 校園馬拉松接力賽",
+   "date": "2025"
+  },
+  {
+   "full": "assets/portal/gallery/c11.webp",
+   "thumb": "assets/portal/gallery/c11_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "專利課",
+   "date": ""
+  },
+  {
    "full": "assets/portal/gallery/g22.webp",
    "thumb": "assets/portal/gallery/g22_t.webp",
    "w": 760,
@@ -1151,15 +1410,6 @@ window.PORTAL = {
    "kind": "class",
    "cap": "課堂時光",
    "date": "2026.10.15"
-  },
-  {
-   "full": "assets/portal/gallery/c30.webp",
-   "thumb": "assets/portal/gallery/c30_t.webp",
-   "w": 760,
-   "h": 570,
-   "kind": "class",
-   "cap": "課堂合影",
-   "date": ""
   },
   {
    "full": "assets/portal/gallery/g23.webp",
@@ -1171,6 +1421,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c12.webp",
+   "thumb": "assets/portal/gallery/c12_t.webp",
+   "w": 428,
+   "h": 760,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
+  },
+  {
    "full": "assets/portal/gallery/g24.webp",
    "thumb": "assets/portal/gallery/g24_t.webp",
    "w": 760,
@@ -1180,13 +1439,22 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c09.webp",
-   "thumb": "assets/portal/gallery/c09_t.webp",
+   "full": "assets/portal/gallery/r08.webp",
+   "thumb": "assets/portal/gallery/r08_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "event",
+   "cap": "臺科大路跑",
+   "date": "2025.03.15"
+  },
+  {
+   "full": "assets/portal/gallery/c31.webp",
+   "thumb": "assets/portal/gallery/c31_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.11.07"
+   "cap": "課堂合影",
+   "date": ""
   },
   {
    "full": "assets/portal/gallery/g25.webp",
@@ -1207,13 +1475,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c10.webp",
-   "thumb": "assets/portal/gallery/c10_t.webp",
+   "full": "assets/portal/gallery/c13.webp",
+   "thumb": "assets/portal/gallery/c13_t.webp",
    "w": 760,
-   "h": 428,
+   "h": 570,
    "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
+   "cap": "技術長講座",
+   "date": "2026.09.12"
   },
   {
    "full": "assets/portal/gallery/g27.webp",
@@ -1225,6 +1493,24 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/r09.webp",
+   "thumb": "assets/portal/gallery/r09_t.webp",
+   "w": 760,
+   "h": 507,
+   "kind": "event",
+   "cap": "全國 EMBA 校園馬拉松接力賽",
+   "date": "2025"
+  },
+  {
+   "full": "assets/portal/gallery/c14.webp",
+   "thumb": "assets/portal/gallery/c14_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
+  },
+  {
    "full": "assets/portal/gallery/g28.webp",
    "thumb": "assets/portal/gallery/g28_t.webp",
    "w": 760,
@@ -1232,15 +1518,6 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
-  },
-  {
-   "full": "assets/portal/gallery/c11.webp",
-   "thumb": "assets/portal/gallery/c11_t.webp",
-   "w": 760,
-   "h": 570,
-   "kind": "class",
-   "cap": "專利課",
-   "date": ""
   },
   {
    "full": "assets/portal/gallery/g29.webp",
@@ -1252,6 +1529,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c15.webp",
+   "thumb": "assets/portal/gallery/c15_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "管理一",
+   "date": ""
+  },
+  {
    "full": "assets/portal/gallery/g30.webp",
    "thumb": "assets/portal/gallery/g30_t.webp",
    "w": 760,
@@ -1261,13 +1547,22 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c12.webp",
-   "thumb": "assets/portal/gallery/c12_t.webp",
-   "w": 428,
-   "h": 760,
+   "full": "assets/portal/gallery/r10.webp",
+   "thumb": "assets/portal/gallery/r10_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "event",
+   "cap": "臺科大路跑",
+   "date": "2024.03.16"
+  },
+  {
+   "full": "assets/portal/gallery/c16.webp",
+   "thumb": "assets/portal/gallery/c16_t.webp",
+   "w": 760,
+   "h": 570,
    "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
+   "cap": "技術長講座",
+   "date": "2026.11.14"
   },
   {
    "full": "assets/portal/gallery/g31.webp",
@@ -1288,8 +1583,8 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c31.webp",
-   "thumb": "assets/portal/gallery/c31_t.webp",
+   "full": "assets/portal/gallery/c32.webp",
+   "thumb": "assets/portal/gallery/c32_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
@@ -1306,6 +1601,24 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/r11.webp",
+   "thumb": "assets/portal/gallery/r11_t.webp",
+   "w": 760,
+   "h": 429,
+   "kind": "event",
+   "cap": "全國 EMBA 校園馬拉松接力賽",
+   "date": "2025"
+  },
+  {
+   "full": "assets/portal/gallery/c17.webp",
+   "thumb": "assets/portal/gallery/c17_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.11.07"
+  },
+  {
    "full": "assets/portal/gallery/g34.webp",
    "thumb": "assets/portal/gallery/g34_t.webp",
    "w": 760,
@@ -1313,15 +1626,6 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
-  },
-  {
-   "full": "assets/portal/gallery/c13.webp",
-   "thumb": "assets/portal/gallery/c13_t.webp",
-   "w": 760,
-   "h": 570,
-   "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.09.12"
   },
   {
    "full": "assets/portal/gallery/g35.webp",
@@ -1333,6 +1637,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c18.webp",
+   "thumb": "assets/portal/gallery/c18_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
+  },
+  {
    "full": "assets/portal/gallery/g36.webp",
    "thumb": "assets/portal/gallery/g36_t.webp",
    "w": 760,
@@ -1342,13 +1655,22 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c14.webp",
-   "thumb": "assets/portal/gallery/c14_t.webp",
+   "full": "assets/portal/gallery/r12.webp",
+   "thumb": "assets/portal/gallery/r12_t.webp",
    "w": 760,
-   "h": 428,
+   "h": 570,
+   "kind": "event",
+   "cap": "臺科大路跑",
+   "date": "2025.03.15"
+  },
+  {
+   "full": "assets/portal/gallery/c19.webp",
+   "thumb": "assets/portal/gallery/c19_t.webp",
+   "w": 760,
+   "h": 570,
    "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
+   "cap": "技術長講座",
+   "date": "2026.11.14"
   },
   {
    "full": "assets/portal/gallery/g37.webp",
@@ -1369,13 +1691,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c15.webp",
-   "thumb": "assets/portal/gallery/c15_t.webp",
+   "full": "assets/portal/gallery/c20.webp",
+   "thumb": "assets/portal/gallery/c20_t.webp",
    "w": 760,
-   "h": 570,
+   "h": 428,
    "kind": "class",
-   "cap": "管理一",
-   "date": ""
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g39.webp",
@@ -1387,6 +1709,24 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/r13.webp",
+   "thumb": "assets/portal/gallery/r13_t.webp",
+   "w": 760,
+   "h": 507,
+   "kind": "event",
+   "cap": "全國 EMBA 校園馬拉松接力賽",
+   "date": "2025"
+  },
+  {
+   "full": "assets/portal/gallery/c21.webp",
+   "thumb": "assets/portal/gallery/c21_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.09.12"
+  },
+  {
    "full": "assets/portal/gallery/g40.webp",
    "thumb": "assets/portal/gallery/g40_t.webp",
    "w": 760,
@@ -1394,15 +1734,6 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
-  },
-  {
-   "full": "assets/portal/gallery/c16.webp",
-   "thumb": "assets/portal/gallery/c16_t.webp",
-   "w": 760,
-   "h": 570,
-   "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.11.14"
   },
   {
    "full": "assets/portal/gallery/g41.webp",
@@ -1414,6 +1745,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c22.webp",
+   "thumb": "assets/portal/gallery/c22_t.webp",
+   "w": 428,
+   "h": 760,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
+  },
+  {
    "full": "assets/portal/gallery/g42.webp",
    "thumb": "assets/portal/gallery/g42_t.webp",
    "w": 760,
@@ -1423,13 +1763,22 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c32.webp",
-   "thumb": "assets/portal/gallery/c32_t.webp",
+   "full": "assets/portal/gallery/r14.webp",
+   "thumb": "assets/portal/gallery/r14_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "event",
+   "cap": "臺科大路跑",
+   "date": "2025.03.15"
+  },
+  {
+   "full": "assets/portal/gallery/c23.webp",
+   "thumb": "assets/portal/gallery/c23_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "課堂合影",
-   "date": ""
+   "cap": "技術長講座：創業之路",
+   "date": "2026.09.19"
   },
   {
    "full": "assets/portal/gallery/g43.webp",
@@ -1450,13 +1799,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c17.webp",
-   "thumb": "assets/portal/gallery/c17_t.webp",
+   "full": "assets/portal/gallery/c24.webp",
+   "thumb": "assets/portal/gallery/c24_t.webp",
    "w": 760,
-   "h": 570,
+   "h": 428,
    "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.11.07"
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g45.webp",
@@ -1468,6 +1817,24 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/r15.webp",
+   "thumb": "assets/portal/gallery/r15_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "event",
+   "cap": "臺科大路跑",
+   "date": "2024.03.16"
+  },
+  {
+   "full": "assets/portal/gallery/c25.webp",
+   "thumb": "assets/portal/gallery/c25_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.11.07"
+  },
+  {
    "full": "assets/portal/gallery/g46.webp",
    "thumb": "assets/portal/gallery/g46_t.webp",
    "w": 760,
@@ -1475,15 +1842,6 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
-  },
-  {
-   "full": "assets/portal/gallery/c18.webp",
-   "thumb": "assets/portal/gallery/c18_t.webp",
-   "w": 760,
-   "h": 570,
-   "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g47.webp",
@@ -1495,6 +1853,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/c26.webp",
+   "thumb": "assets/portal/gallery/c26_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
+  },
+  {
    "full": "assets/portal/gallery/g48.webp",
    "thumb": "assets/portal/gallery/g48_t.webp",
    "w": 760,
@@ -1504,8 +1871,17 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c19.webp",
-   "thumb": "assets/portal/gallery/c19_t.webp",
+   "full": "assets/portal/gallery/r16.webp",
+   "thumb": "assets/portal/gallery/r16_t.webp",
+   "w": 760,
+   "h": 507,
+   "kind": "event",
+   "cap": "全國 EMBA 校園馬拉松接力賽",
+   "date": "2025"
+  },
+  {
+   "full": "assets/portal/gallery/c27.webp",
+   "thumb": "assets/portal/gallery/c27_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
@@ -1531,15 +1907,6 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c20.webp",
-   "thumb": "assets/portal/gallery/c20_t.webp",
-   "w": 760,
-   "h": 428,
-   "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
-  },
-  {
    "full": "assets/portal/gallery/g51.webp",
    "thumb": "assets/portal/gallery/g51_t.webp",
    "w": 760,
@@ -1549,6 +1916,15 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
+   "full": "assets/portal/gallery/r17.webp",
+   "thumb": "assets/portal/gallery/r17_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "event",
+   "cap": "臺科大路跑",
+   "date": "2025.03.15"
+  },
+  {
    "full": "assets/portal/gallery/g52.webp",
    "thumb": "assets/portal/gallery/g52_t.webp",
    "w": 760,
@@ -1556,15 +1932,6 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
-  },
-  {
-   "full": "assets/portal/gallery/c21.webp",
-   "thumb": "assets/portal/gallery/c21_t.webp",
-   "w": 760,
-   "h": 570,
-   "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.09.12"
   },
   {
    "full": "assets/portal/gallery/g53.webp",
@@ -1583,60 +1950,6 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
-  },
-  {
-   "full": "assets/portal/gallery/c22.webp",
-   "thumb": "assets/portal/gallery/c22_t.webp",
-   "w": 428,
-   "h": 760,
-   "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
-  },
-  {
-   "full": "assets/portal/gallery/c23.webp",
-   "thumb": "assets/portal/gallery/c23_t.webp",
-   "w": 760,
-   "h": 570,
-   "kind": "class",
-   "cap": "技術長講座：創業之路",
-   "date": "2026.09.19"
-  },
-  {
-   "full": "assets/portal/gallery/c24.webp",
-   "thumb": "assets/portal/gallery/c24_t.webp",
-   "w": 760,
-   "h": 428,
-   "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
-  },
-  {
-   "full": "assets/portal/gallery/c25.webp",
-   "thumb": "assets/portal/gallery/c25_t.webp",
-   "w": 760,
-   "h": 570,
-   "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.11.07"
-  },
-  {
-   "full": "assets/portal/gallery/c26.webp",
-   "thumb": "assets/portal/gallery/c26_t.webp",
-   "w": 760,
-   "h": 428,
-   "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
-  },
-  {
-   "full": "assets/portal/gallery/c27.webp",
-   "thumb": "assets/portal/gallery/c27_t.webp",
-   "w": 760,
-   "h": 570,
-   "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.11.14"
   }
  ],
  "galleryFirst": 18

@@ -1282,10 +1282,10 @@
   function primeMusic() {
     if (musicPrimed) return;
     musicPrimed = true;
-    if (S().settings.bgm && !(LD.bgm && LD.bgm.isActive())) snd.setMusic(true); // YouTube 歌單在播就不開內建音樂
+    if (S().settings.bgm && !(LD.bgm && LD.bgm.isActive())) snd.setMusic(true); // 歌單在播就不開內建音樂
   }
 
-  // 抽獎時把音樂調小：內建音樂和 YouTube 歌單（js/bgm.js）一起
+  // 抽獎時把音樂調小：內建音樂和歌單（js/bgm.js）一起
   function duckMusic(v) {
     snd.duck(v);
     if (LD.bgm) LD.bgm.duck(v);
@@ -1398,9 +1398,9 @@
       snd.setMusic(st.bgm);
       const ytOff = st.bgm && LD.bgm && LD.bgm.isActive();
       if (ytOff) LD.bgm.pause(); // 兩種音樂不要同時播
-      toast(st.bgm ? (st.sound ? '🎵 背景音樂已開啟' : '🎵 背景音樂已開啟（目前音效為靜音）') + (ytOff ? '，YouTube 歌單已暫停' : '') : '🎵 背景音樂已關閉');
+      toast(st.bgm ? (st.sound ? '🎵 背景音樂已開啟' : '🎵 背景音樂已開啟（目前音效為靜音）') + (ytOff ? '，歌單已暫停' : '') : '🎵 背景音樂已關閉');
     });
-    // YouTube 歌單開始播：內建音樂關掉
+    // 歌單開始播：內建音樂關掉
     document.addEventListener('bgm:play', () => {
       const st = S().settings;
       if (!st.bgm) return;
@@ -1408,7 +1408,7 @@
       store.save();
       applySettings();
       snd.setMusic(false);
-      toast('🎧 改播 YouTube 歌單，內建音樂已關閉');
+      toast('🎧 改播歌單，內建音樂已關閉');
     });
     $('#btnVoice').addEventListener('click', () => {
       const st = S().settings;
