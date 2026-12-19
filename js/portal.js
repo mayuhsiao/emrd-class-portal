@@ -14,8 +14,9 @@
   const LD = window.LD || {};
   const CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CLASS_SITE = 'https://emrd115.netlify.app/';
-  // 師長致詞背景牆（js/speech.js）蓋住整頁時：輪播與影片暫停，方向鍵不換照片
-  const covered = () => document.documentElement.classList.contains('speech-on');
+  // 師長致詞背景牆（js/speech.js）或終極密碼（js/password.js）蓋住整頁時：輪播與影片暫停，方向鍵不換照片
+  const covered = () => ['speech-on', 'password-on'].some((c) => document.documentElement.classList.contains(c));
+  const onCover = (fn) => ['speech:change', 'password:change'].forEach((ev) => document.addEventListener(ev, fn));
 
   /* ---------- 導覽列 ---------- */
   function initNav() {
@@ -298,7 +299,7 @@
       syncPause();
     }, { threshold: 0.2 }).observe(hero);
     document.addEventListener('visibilitychange', syncPause);
-    document.addEventListener('speech:change', syncPause);
+    onCover(syncPause);
     window.addEventListener('resize', checkClash);
     TALL.addEventListener('change', () => { // 手機轉向：換成另一個方向的影片
       items.forEach((it, i) => {
@@ -502,7 +503,7 @@
       sync();
     }, { threshold: 0.12 }).observe(film);
     document.addEventListener('visibilitychange', sync);
-    document.addEventListener('speech:change', sync);
+    onCover(sync);
 
     let queued = false;
     const update = () => {

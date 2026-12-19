@@ -3,7 +3,7 @@
  * ---------------------------------------------------------
  * 開啟：導覽列「師長致詞」、S 鍵、網址 index.html#speech（例如從抽獎頁直接連過來）
  * 關閉：左上「回首頁」、S 或 Esc、瀏覽器的「上一頁」
- * 開啟時 YouTube 歌單淡出暫停（關閉時接著播），輪播與影片暫停；全螢幕維持不變。
+ * 開啟時 YouTube 歌單淡出暫停（關閉時接著播；「出場」例外，會繼續播），輪播與影片暫停；全螢幕維持不變。
  * 背景動畫（canvas）：
  *   晶圓　　：晶粒一顆顆點亮、虹彩光澤旋轉、檢測掃描線，整片慢慢轉
  *   高分子　：3D 球棍模型的高分子鏈（苯環側基、氧原子），在兩側緩緩上升、自轉
@@ -631,8 +631,9 @@
   }
   function pauseMusic() {
     const b = bgm();
-    musicWasOn = !!(b && b.isActive());
-    musicByUser = false;
+    const on = !!(b && b.isActive());
+    musicByUser = on && b.isShort(); // 出場音樂：老師正要走上台，繼續播；要停就按控制列的「背景音樂」
+    musicWasOn = on && !musicByUser;
     if (musicWasOn) b.pause();
     syncMusic();
   }
@@ -651,7 +652,7 @@
       b.pause();
     } else {
       musicByUser = true;
-      b.play();
+      b.replay();
     }
     syncMusic();
   }

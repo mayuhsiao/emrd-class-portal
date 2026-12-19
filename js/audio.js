@@ -3,6 +3,7 @@
  * 全部用 Web Audio 即時合成：免音檔、離線也能用
  *  - 轉動滴答聲、小鼓滾奏、停輪「喀鏘」、開獎爆擊 + 銅管號角
  *  - 煙火升空 / 爆炸 / 劈啪聲、背景音樂（原創派對節奏）
+ *  - 終極密碼：轉盤、上鎖、心跳、緊張聲、過關、爆炸
  * ========================================================= */
 (function (LD) {
   'use strict';
@@ -406,6 +407,152 @@
     }
   }
 
+  /* ---------- 終極密碼（入口頁 js/password.js） ---------- */
+  /** 密碼轉盤「喀」一聲：每次都一樣，聽不出按了哪個數字 */
+  function dial() {
+    if (!on()) return;
+    var t = ctx.currentTime + 0.004;
+    var n = noise();
+    var bp = filt('bandpass', 2600, 2.4);
+    var g = out(0.14);
+    hit(g, t, 0.55, 0.028, 0.001);
+    n.connect(bp);
+    bp.connect(g);
+    n.start(t, Math.random() * 1.5, 0.05);
+
+    var o = osc('triangle', 300);
+    o.frequency.setValueAtTime(300, t);
+    o.frequency.exponentialRampToValueAtTime(150, t + 0.05);
+    var og = out(0.1);
+    hit(og, t, 0.3, 0.06, 0.002);
+    o.connect(og);
+    o.start(t);
+    o.stop(t + 0.1);
+  }
+  /** 上鎖：門閂滑進去「喀」，再一聲厚重的「砰」 */
+  function lock() {
+    if (!on()) return;
+    var t = ctx.currentTime + 0.005;
+    [0, 0.17].forEach(function (dt, i) {
+      var n = noise();
+      var bp = filt('bandpass', i ? 900 : 2400, 1.6);
+      var g = out(0.35);
+      hit(g, t + dt, i ? 0.75 : 0.5, i ? 0.16 : 0.05, 0.002);
+      n.connect(bp);
+      bp.connect(g);
+      n.start(t + dt, Math.random() * 1.4, 0.25);
+    });
+    [1, 1.52, 2.31, 3.17].forEach(function (m, i) { // 金屬餘音
+      var o = osc('sine', 410 * m);
+      var g = out(0.5);
+      hit(g, t + 0.17, 0.1 / (i + 1), 0.9 / (1 + i * 0.5), 0.002);
+      o.connect(g);
+      o.start(t + 0.17);
+      o.stop(t + 1.3);
+    });
+    timpani(t + 0.17, 52, 0.95);
+  }
+  /** 心跳「咚咚」：level 0～1，越大越重 */
+  function heartbeat(level) {
+    if (!on()) return;
+    var t = ctx.currentTime + 0.005;
+    var v = 0.45 + (level || 0) * 0.5;
+    [0, 0.15].forEach(function (dt, i) {
+      var o = osc('sine', 78);
+      o.frequency.setValueAtTime(i ? 70 : 82, t + dt);
+      o.frequency.exponentialRampToValueAtTime(40, t + dt + 0.11);
+      var g = out(0.06);
+      hit(g, t + dt, i ? v * 0.7 : v, 0.16, 0.006);
+      o.connect(g);
+      o.start(t + dt);
+      o.stop(t + dt + 0.24);
+
+      var n = noise(); // 小喇叭放不出低音，加一點悶悶的敲擊聲才聽得到
+      var lp = filt('lowpass', 260, 0.8);
+      var ng = out(0);
+      hit(ng, t + dt, v * 0.55, 0.06, 0.004);
+      n.connect(lp);
+      lp.connect(ng);
+      n.start(t + dt, Math.random(), 0.1);
+    });
+  }
+  /** 揭曉前一路升高的緊張聲，sec 秒後收掉 */
+  var rise = null;
+  function riser(sec) {
+    if (!on()) return;
+    riserStop();
+    var t = ctx.currentTime + 0.01;
+    var g = out(0.3);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.11, t + sec);
+    var lp = filt('lowpass', 400, 4);
+    lp.frequency.setValueAtTime(300, t);
+    lp.frequency.exponentialRampToValueAtTime(2600, t + sec);
+    lp.connect(g);
+    var src = [-7, 6].map(function (cents) {
+      var o = osc('sawtooth', 110);
+      o.detune.value = cents;
+      o.frequency.setValueAtTime(98, t);
+      o.frequency.exponentialRampToValueAtTime(294, t + sec);
+      o.connect(lp);
+      o.start(t);
+      o.stop(t + sec + 0.2);
+      return o;
+    });
+    rise = { g: g, src: src };
+  }
+  function riserStop() { // 突然收掉：揭曉前要有一瞬間的安靜
+    if (!rise || !ctx) return;
+    var t = ctx.currentTime;
+    rise.g.gain.cancelScheduledValues(t);
+    rise.g.gain.setTargetAtTime(0.0001, t, 0.02);
+    rise.src.forEach(function (o) { try { o.stop(t + 0.15); } catch (e) { /* 已經停了 */ } });
+    rise = null;
+  }
+  /** 安全過關：兩聲清亮的上行音 */
+  function safe() {
+    if (!on()) return;
+    var t = ctx.currentTime + 0.01;
+    bell(t, hz('E5'), 0.26, 0.7);
+    bell(t + 0.11, hz('B5'), 0.3, 1.3);
+    var o = osc('sine', 165);
+    var g = out(0.2);
+    hit(g, t, 0.4, 0.35, 0.006);
+    o.connect(g);
+    o.start(t);
+    o.stop(t + 0.45);
+  }
+  /** 爆炸：低頻下墜、長尾轟鳴，最後碎片落地 */
+  function explode() {
+    if (!on()) return;
+    var t = ctx.currentTime + 0.005;
+    var o = osc('sine', 150);
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(26, t + 1.1);
+    var g = out(0.25);
+    hit(g, t, 1.1, 1.5, 0.004);
+    o.connect(g);
+    o.start(t);
+    o.stop(t + 1.8);
+
+    var n = noise();
+    n.loop = true;
+    var lp = filt('lowpass', 6000, 0.6);
+    lp.frequency.setValueAtTime(6500, t);
+    lp.frequency.exponentialRampToValueAtTime(140, t + 2.2);
+    var ng = out(0.7);
+    hit(ng, t, 1, 2.6, 0.003);
+    n.connect(lp);
+    lp.connect(ng);
+    n.start(t);
+    n.stop(t + 2.8);
+
+    for (var i = 0; i < 26; i++) { // 晶粒碎片叮叮噹噹
+      bell(t + 0.35 + Math.pow(Math.random(), 0.7) * 1.6, rand(2400, 6200), rand(0.012, 0.05), rand(0.1, 0.35));
+    }
+    crackle(46, 1.5);
+  }
+
   /* ---------- 介面小音效 ---------- */
   function blip(up) {
     if (!on()) return;
@@ -632,6 +779,13 @@
     crackle: crackle,
     blip: blip,
     error: error,
+    dial: dial,
+    lock: lock,
+    heartbeat: heartbeat,
+    riser: riser,
+    riserStop: riserStop,
+    safe: safe,
+    explode: explode,
     setMusic: setMusic,
     duck: duck
   };

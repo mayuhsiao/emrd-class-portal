@@ -471,6 +471,25 @@ h2 {
 .a-label { fill: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .22em; }
 .a-code { fill: rgba(232, 198, 122, .82); font-family: var(--mono); font-size: 11px; font-variant-ligatures: none; }
 
+/* 終極密碼：橫跨兩欄的一張，右邊的範圍從兩側往中間縮小 */
+.card-code { grid-column: 1 / -1; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); min-height: clamp(260px, 19vw, 330px); }
+.card-code .card-text { text-wrap: balance; }
+.c-rail { fill: none; stroke: var(--line-2); }
+.c-tick { fill: none; stroke: rgba(127, 176, 255, .62); stroke-width: 2; }
+.c-num { fill: var(--muted); font: 500 24px var(--mono); }
+.c-cut rect { fill: #0a142c; opacity: .86; }
+.c-jaw { fill: none; stroke: var(--gold); stroke-width: 4; filter: drop-shadow(0 0 6px rgba(255, 225, 150, .55)); }
+.c-die rect { fill: var(--gold-hi); stroke: #fff; filter: drop-shadow(0 0 10px rgba(255, 225, 150, .8)); }
+.c-die text { fill: #1b1304; font: 500 38px var(--mono); }
+.c-cut rect { transform: scaleX(0); transform-box: fill-box; animation: cutIn 7s cubic-bezier(.6, 0, .2, 1) infinite; }
+.c-cut-l rect { transform-origin: left; }
+.c-cut-r rect { transform-origin: right; }
+.c-jaw-l { animation: jawL 7s cubic-bezier(.6, 0, .2, 1) infinite; }
+.c-jaw-r { animation: jawR 7s cubic-bezier(.6, 0, .2, 1) infinite; }
+@keyframes cutIn { 0%, 8% { transform: scaleX(0); } 16%, 28% { transform: scaleX(.36); } 38%, 50% { transform: scaleX(.72); } 60%, 86% { transform: scaleX(1); } 96%, 100% { transform: scaleX(0); } }
+@keyframes jawL { 0%, 8% { transform: none; } 16%, 28% { transform: translateX(86px); } 38%, 50% { transform: translateX(173px); } 60%, 86% { transform: translateX(240px); } 96%, 100% { transform: none; } }
+@keyframes jawR { 0%, 8% { transform: none; } 16%, 28% { transform: translateX(-86px); } 38%, 50% { transform: translateX(-173px); } 60%, 86% { transform: translateX(-240px); } 96%, 100% { transform: none; } }
+
 /* ---------- 02 影片 ---------- */
 .film { position: relative; height: 230vh; background: var(--ink); }
 .film-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
@@ -678,13 +697,13 @@ h2 {
   .card-art svg { max-height: 300px; }
   .card-foot { margin-top: 0; }
 }
-@media (min-width: 1181px) and (max-width: 1340px) {
+@media (min-width: 1261px) and (max-width: 1460px) {
   /* 導覽列項目多：縮小間距與字距，臺科大 Logo 才不會被擠小 */
-  .nav-links { gap: 16px; letter-spacing: .05em; }
-  .nav-cta { padding: 7px 14px !important; }
+  .nav-links { gap: 15px; letter-spacing: .04em; }
+  .nav-cta { padding: 7px 13px !important; }
   .nav-cta + .nav-cta { margin-left: -6px; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1260px) {
   /* 再窄就放不下（例如 1024×768 的投影機）：改成右上角的選單按鈕 */
   .nav-toggle { display: block; flex: none; }
   .nav-links {

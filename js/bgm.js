@@ -1,7 +1,8 @@
 /* =========================================================
  * EMRD 背景音樂：YouTube 浮動播放器（入口頁、抽獎頁共用）
  * ---------------------------------------------------------
- * ・歌單三首可切換；每首記得播到哪裡，換頁或重新整理後接著播
+ * ・歌單可切換；每首記得播到哪裡，換頁或重新整理後接著播
+ * ・「出場」是短曲：每次按都從頭播，快播完時直接跳回開頭，一直循環
  * ・視窗可拖曳（拖標題列）、可放大縮小；每一頁的位置分開記
  * ・關閉視窗＝停止音樂（YouTube 規定播放器要看得到，不能藏起來播）
  * ・抽獎頁：抽獎時音樂自動調小；跟內建的「🎵 音樂」只會擇一播放
@@ -18,10 +19,12 @@
   const LD = (window.LD = window.LD || {});
 
   // ===== 歌單：要換歌就改這裡（貼 YouTube 網址即可；網址裡的 &t=662s 代表從 11:02 開始播） =====
+  // short: true ＝ 幾分鐘以內的短曲：每次按都從頭播（播放中再按一次也會從頭），不停循環
   const TRACKS = [
     { icon: '🎄', name: '迎賓', note: '迎賓入場：聖誕純音樂', url: 'https://www.youtube.com/watch?v=3ln83Gu0zwE' },
     { icon: '🍽️', name: '用餐', note: '用餐：聖誕歌曲（有人聲）', url: 'https://www.youtube.com/watch?v=CLrCTiAALAE' },
-    { icon: '🎁', name: '交換禮物', note: '交換禮物＆遊戲：活潑的聖誕舞曲', url: 'https://www.youtube.com/watch?v=vAnIorHJP_s&t=662s' }
+    { icon: '🎁', name: '交換禮物', note: '交換禮物＆遊戲：活潑的聖誕舞曲', url: 'https://www.youtube.com/watch?v=vAnIorHJP_s&t=662s' },
+    { icon: '🎤', name: '出場', note: '出場音樂：有人上台時按，每次都從頭播，會一直循環', url: 'https://www.youtube.com/watch?v=H-mPZuAC95U', short: true }
   ].map((t) => Object.assign(t, parseYouTube(t.url)));
 
   const ONLINE = 'https://mayuhsiao.github.io/emrd-class-portal/';
@@ -38,6 +41,8 @@
   const PAGE = cfg.page || 'page';
   const TOP = Math.max(EDGE, Number(cfg.top) || 0);
   const DEF = (cfg.pos || '1,1').split(',').map((v) => clamp01(Number(v)));
+  let page = PAGE; // 現在用哪一組位置（setPage 可以暫時換一組）
+  let def = DEF;
 
   const ICON = {
     play: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5.2v13.6L19 12z"/></svg>',
@@ -72,6 +77,8 @@
   let gestureArmed = false;
   let lastInside = 0; // 最近一次點進 YouTube 播放器的時間
   let switchUntil = 0; // 換歌中：YouTube 會先送一個「暫停」，這段時間內不當真
+  let jumpAt = 0; // 最近一次跳回開頭的時間（短曲循環）
+  let retryAt = 0; // 最近一次播到一半出錯、自動重新載入的時間
   let loadInfo = null; // 最近一次載入：{ id, offset, t0, blocked, fellBack }，播起來就清掉
   let drag = null;
   let msgKind = '';
@@ -242,7 +249,7 @@
   }
   function place() {
     if (!root) return;
-    const p = pref.pos[PAGE] || { x: DEF[0], y: DEF[1] };
+    const p = pref.pos[page] || { x: def[0], y: def[1] };
     const b = bounds();
     root.style.left = Math.round(EDGE + p.x * b.rx) + 'px';
     root.style.top = Math.round(TOP + p.y * b.ry) + 'px';
@@ -250,10 +257,16 @@
   function moveTo(x, y) {
     const b = bounds();
     const r3 = (v) => Math.round(v * 1000) / 1000;
-    pref.pos[PAGE] = {
+    pref.pos[page] = {
       x: b.rx ? r3(clamp01((x - EDGE) / b.rx)) : 0,
       y: b.ry ? r3(clamp01((y - TOP) / b.ry)) : 0
     };
+    place();
+  }
+  // 同一頁裡蓋滿畫面的遊戲（js/password.js）：開著時換一組位置，不帶參數就換回來；兩組位置分開記
+  function setPage(name, x, y) {
+    page = name || PAGE;
+    def = name ? [x, y] : DEF;
     place();
   }
   function dragStart(e) {
@@ -409,7 +422,7 @@
       if (player.isMuted()) player.unMute();
       player.loadVideoById({ videoId: t.id, startSeconds: at });
     } catch (e) { /* 略過 */ }
-    fadeTo(targetVol(), 1200);
+    fadeTo(targetVol(), t.short ? 150 : 1200); // 出場音樂要一開始就夠大聲
     armCheck();
   }
   function markLoad(id, offset) {
@@ -475,13 +488,46 @@
     disarmGesture();
     if (IS_FILE || (code === 153 && !/^https?:$/.test(location.protocol))) { showMsg('file'); return; }
     if (code === 5 && wantPlay && loadInfo && loadInfo.offset > 0 && !loadInfo.fellBack) { fallbackToStart(); return; }
+    if (code === 5 && wantPlay && !loadInfo && Date.now() - retryAt > 15000) { // 播到一半斷掉：重新載入接著播，不要讓現場安靜下來
+      retryAt = Date.now();
+      if (TRACKS[sess.track].short) sess.at[TRACKS[sess.track].id] = TRACKS[sess.track].start;
+      loadTrack(sess.track, startOf(sess.track));
+      sync();
+      return;
+    }
     showMsg('error', code);
   }
   function loopTrack() { // 一首（其實是一小時以上的合輯）播完：從頭再播
     const t = TRACKS[sess.track];
+    if (t.short && wantPlay && restart()) return;
     sess.at[t.id] = t.start;
     saveSession();
     if (wantPlay) loadTrack(sess.track, startOf(sess.track));
+  }
+  // 短曲：影片已經載入，直接跳回開頭就好。重新載入會停頓，YouTube 也可能又先播廣告
+  function restart() {
+    const t = TRACKS[sess.track];
+    let s = ST.UNSTARTED;
+    try { s = player.getPlayerState(); } catch (e) { /* 略過 */ }
+    if (s === ST.UNSTARTED || s === ST.CUED) return false; // 還沒開始播（或正在播廣告）
+    sess.at[t.id] = t.start;
+    jumpToStart(t);
+    play(150);
+    return true;
+  }
+  function jumpToStart(t) {
+    jumpAt = Date.now();
+    switchUntil = jumpAt + 1500;
+    try { player.seekTo(t.start, true); } catch (e) { /* 略過 */ }
+  }
+  // 短曲循環：快播完時先跳回開頭，不讓它真的播完
+  function loopShort() {
+    const t = TRACKS[sess.track];
+    if (!t.short || !ready || !playing || Date.now() - jumpAt < 2000) return;
+    try {
+      const d = player.getDuration();
+      if (d > 5 && currentId() === t.id && player.getCurrentTime() > d - 0.45) jumpToStart(t);
+    } catch (e) { /* 略過 */ }
   }
   function rememberTime() {
     if (!ready || Date.now() < switchUntil) return; // 換歌中讀到的時間可能是另一首的
@@ -555,7 +601,7 @@
   /* ---------- 播放控制 ---------- */
   function isOpen() { return !!root && !root.classList.contains('is-closed'); }
 
-  function play() {
+  function play(fadeMs) {
     wantPlay = true;
     sess.playing = true;
     saveSession();
@@ -568,7 +614,7 @@
       if (player.isMuted()) player.unMute();
       player.playVideo();
     } catch (e) { /* 略過 */ }
-    fadeTo(targetVol(), 900);
+    fadeTo(targetVol(), fadeMs || 900);
     armCheck();
     sync();
   }
@@ -591,10 +637,12 @@
   function selectTrack(i) {
     if (!TRACKS[i]) return;
     if (i === sess.track && (!ready || currentId() === TRACKS[i].id)) {
+      if (TRACKS[i].short && ready && restart()) return;
       if (!(wantPlay && playing)) play();
       return;
     }
     rememberTime();
+    if (TRACKS[i].short) sess.at[TRACKS[i].id] = TRACKS[i].start;
     sess.track = i;
     wantPlay = true;
     sess.playing = true;
@@ -715,6 +763,7 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) rememberTime(); });
     if (chan) chan.onmessage = (e) => { const d = e.data || {}; if (d.type === 'play' && d.tab !== TAB && wantPlay) pause(); }; // 別的分頁開始播：這邊停
     setInterval(() => { if (playing) rememberTime(); }, 5000);
+    setInterval(loopShort, 100);
   }
 
   function boot() {
@@ -731,10 +780,13 @@
   LD.bgm = {
     open: () => open(true),
     close: close,
-    play: play,
+    play: () => play(),
     pause: () => pause(),
     select: selectTrack,
+    replay: () => selectTrack(sess.track), // 短曲（出場）從頭播，其他的歌接著播
+    isShort: () => !!TRACKS[sess.track].short, // 目前選的是「出場」這種短曲
     duck: duck,
+    setPage: setPage,
     isActive: () => wantPlay, // 正在播，或等使用者點一下就會播
     isPlaying: () => playing && wantPlay,
     tracks: TRACKS,

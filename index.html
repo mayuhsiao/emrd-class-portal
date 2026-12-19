@@ -15,9 +15,10 @@
   <link rel="preload" as="image" href="assets/portal/logo-wall-poster.webp" media="(min-aspect-ratio: 801/1000)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/portal/logo-wall-poster-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
   <!-- ?v=：改了 css/js 就換一個新值，瀏覽器才不會拿快取裡的舊檔配新的網頁 -->
-  <link rel="stylesheet" href="css/portal.css?v=20261219b">
-  <link rel="stylesheet" href="css/bgm.css?v=20261219b">
-  <link rel="stylesheet" href="css/speech.css?v=20261219b">
+  <link rel="stylesheet" href="css/portal.css?v=20261219d">
+  <link rel="stylesheet" href="css/bgm.css?v=20261219d">
+  <link rel="stylesheet" href="css/speech.css?v=20261219d">
+  <link rel="stylesheet" href="css/password.css?v=20261219d">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -38,6 +39,7 @@
       <button class="nav-music off" type="button" data-bgm-toggle aria-pressed="false" title="背景音樂：YouTube 歌單（需要網路）"><span class="nav-eq" aria-hidden="true"><i></i><i></i><i></i></span>背景音樂</button>
       <button class="nav-full" id="navFull" type="button" aria-pressed="false" title="全螢幕（F）">全螢幕</button>
       <button class="nav-cta" type="button" data-speech-open title="師長致詞背景牆（S）">師長致詞</button>
+      <button class="nav-cta" type="button" data-password-open title="終極密碼遊戲（G）">終極密碼</button>
       <a class="nav-cta" href="lucky-draw.html?mode=exchange">交換禮物</a>
       <a class="nav-cta gold" href="lucky-draw.html?mode=prize">幸運抽獎</a>
     </nav>
@@ -92,7 +94,7 @@
       </div>
     </section>
 
-    <!-- ===== 01 年終宴會：抽獎與交換禮物 ===== -->
+    <!-- ===== 01 年終宴會：抽獎、交換禮物、終極密碼 ===== -->
     <section class="entry section" id="entry">
       <div class="wrap">
         <header class="sec-head reveal">
@@ -100,7 +102,7 @@
             <p class="sec-no"><span>01</span>YEAR-END BANQUET</p>
             <h2>年終宴會，從這裡開始</h2>
           </div>
-          <p class="sec-desc">抽獎與交換禮物都已準備好。進入後按空白鍵開始、再按一次開獎，簡報筆也能遠端操作。</p>
+          <p class="sec-desc">抽獎、交換禮物和終極密碼都已準備好。抽獎按空白鍵開始、再按一次開獎，簡報筆也能遠端操作。</p>
         </header>
 
         <div class="duo">
@@ -151,6 +153,32 @@
                 <text class="a-label" x="100" y="28" text-anchor="middle">GIFT A</text>
                 <text class="a-label" x="240" y="326" text-anchor="middle">GIFT B</text>
                 <text class="a-code" x="326" y="30" text-anchor="end">抽獎人 ID !== 禮物 ID</text>
+              </svg>
+            </div>
+          </a>
+
+          <a class="card card-code reveal" href="#password" data-password-open style="--d:180ms">
+            <span class="corner tl"></span><span class="corner br"></span>
+            <div class="card-body">
+              <p class="card-kicker">SECRET NUMBER</p>
+              <h3>終極密碼</h3>
+              <p class="card-text">主持人藏一個數字，大家輪流猜，每猜一次範圍就縮小。輸入密碼時，螢幕不會顯示數字。</p>
+              <div class="card-foot">
+                <span class="chip" id="passwordStatus">1 到 100 · 還沒出題</span>
+                <span class="go">開始猜<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+              </div>
+            </div>
+            <div class="card-art">
+              <svg class="code" viewBox="0 0 740 200" role="img" aria-label="數字範圍從兩邊往中間縮小">
+                <path class="c-rail" d="M70 100H670"/>
+                <path class="c-tick" d="M70 88v24M82 94v12M94 94v12M106 94v12M118 94v12M130 88v24M142 94v12M154 94v12M166 94v12M178 94v12M190 88v24M202 94v12M214 94v12M226 94v12M238 94v12M250 88v24M262 94v12M274 94v12M286 94v12M298 94v12M310 88v24M322 94v12M334 94v12M346 94v12M358 94v12M370 88v24M382 94v12M394 94v12M406 94v12M418 94v12M430 88v24M442 94v12M454 94v12M466 94v12M478 94v12M490 88v24M502 94v12M514 94v12M526 94v12M538 94v12M550 88v24M562 94v12M574 94v12M586 94v12M598 94v12M610 88v24M622 94v12M634 94v12M646 94v12M658 94v12M670 88v24"/>
+                <g class="c-cut c-cut-l"><rect x="62" y="80" width="240" height="40"/></g>
+                <g class="c-cut c-cut-r"><rect x="438" y="80" width="240" height="40"/></g>
+                <path class="c-jaw c-jaw-l" d="M76 64H60v72h16"/>
+                <path class="c-jaw c-jaw-r" d="M664 64h16v72h-16"/>
+                <text class="c-num" x="60" y="176" text-anchor="start">1</text>
+                <text class="c-num" x="680" y="176" text-anchor="end">100</text>
+                <g class="c-die"><rect x="342" y="66" width="56" height="68" rx="3"/><text x="370" y="102" text-anchor="middle" dominant-baseline="central">?</text></g>
               </svg>
             </div>
           </a>
@@ -245,6 +273,7 @@
       <nav class="foot-nav" aria-label="頁尾連結">
         <a href="lucky-draw.html?mode=prize">幸運抽獎</a>
         <a href="lucky-draw.html?mode=exchange">交換禮物</a>
+        <a href="#password" data-password-open>終極密碼</a>
         <a href="https://emrd115.netlify.app/" target="_blank" rel="noopener">班級網站</a>
         <a href="#top">回到頂端</a>
       </nav>
@@ -283,16 +312,99 @@
       <div class="speech-tools">
         <button class="speech-btn" type="button" data-speech="music" aria-pressed="false" hidden>背景音樂</button>
         <button class="speech-btn" type="button" data-speech="full" aria-pressed="false" title="全螢幕（F）">全螢幕</button>
+        <a class="speech-btn" href="#password">終極密碼</a>
         <a class="speech-btn" href="lucky-draw.html?mode=exchange">交換禮物</a>
         <a class="speech-btn gold" href="lucky-draw.html?mode=prize">幸運抽獎</a>
       </div>
     </div>
   </section>
 
-  <script src="js/data.js?v=20261219b"></script>
-  <script src="js/portal-data.js?v=20261219b"></script>
-  <script src="js/portal.js?v=20261219b"></script>
-  <script src="js/bgm.js?v=20261219b" data-page="portal" data-pos="1,0" data-top="88"></script>
-  <script src="js/speech.js?v=20261219b"></script>
+  <!-- ===== 終極密碼（js/password.js）：首頁卡片、導覽列「終極密碼」、G 鍵或網址 #password 開啟 ===== -->
+  <section class="pw" id="passwordGame" data-phase="set" data-mode="boom" hidden tabindex="-1" aria-label="終極密碼">
+    <div class="pw-glow" data-pw="glow" aria-hidden="true"><i></i></div>
+    <div class="pw-stage">
+      <!-- 左右兩欄：設定密碼時是遊戲名稱和主持人面板，開始猜之後換成範圍的最小、最大值 -->
+      <div class="pw-side pw-l">
+        <div class="pw-intro">
+          <p class="pw-party">EMRD 2026 聖誕派對</p>
+          <h2 class="pw-title"><span>終極</span><span>密碼</span></h2>
+          <p class="pw-rule" data-pw="rule"></p>
+        </div>
+        <p class="pw-end"><small>最小</small><b data-pw="lo">1</b></p>
+      </div>
+      <div class="pw-side pw-r">
+        <div class="pw-host">
+          <h3>主持人設定密碼</h3>
+          <ol class="pw-steps" data-pw="steps"><li>輸入密碼</li><li>再輸入一次</li></ol>
+          <p class="pw-ask" data-pw="ask" role="status"></p>
+          <p class="pw-note">螢幕不會顯示數字，也看不出輸入了幾個數字。記得用手遮一下鍵盤。</p>
+          <div class="pw-opts">
+            <div><span id="pwOptN">數字範圍</span><div class="pw-seg" role="group" aria-labelledby="pwOptN"><button type="button" data-pw-n="50">1–50</button><button type="button" data-pw-n="100">1–100</button><button type="button" data-pw-n="200">1–200</button></div></div>
+            <div><span id="pwOptM">猜中的人</span><div class="pw-seg" role="group" aria-labelledby="pwOptM"><button type="button" data-pw-mode="boom">受罰</button><button type="button" data-pw-mode="prize">得獎</button></div></div>
+            <button class="pw-btn" type="button" data-pw-act="random" title="電腦隨機選一個數字，主持人也不知道答案">由電腦出題，主持人也能猜</button>
+          </div>
+        </div>
+        <p class="pw-end"><small>最大</small><b data-pw="hi">100</b></p>
+      </div>
+      <div class="pw-core" data-pw="core" aria-hidden="true">
+        <svg class="pw-dial" data-pw="dial" viewBox="-100 -100 200 200"></svg>
+        <div class="pw-wafer" data-pw="wafer">
+          <canvas class="pw-sheen" data-pw="sheen" width="460" height="460"></canvas>
+          <canvas class="pw-grid" data-pw="grid"></canvas>
+          <div class="pw-dies" data-pw="dies"></div>
+        </div>
+        <div class="pw-scrim"></div>
+        <div class="pw-cross" data-pw="cross"><i></i><i></i><b></b></div>
+        <div class="pw-scan" data-pw="scan"><i></i></div>
+        <div class="pw-lock">
+          <svg class="pw-padlock" viewBox="0 0 120 130"><path class="shackle" d="M34 62V38a26 26 0 0 1 52 0v24"/><rect class="body" x="18" y="58" width="84" height="64" rx="11"/><path class="hole" d="M60 78a8 8 0 0 1 4 14.9V105h-8V92.9A8 8 0 0 1 60 78z"/></svg>
+          <div class="pw-slots" data-pw="slots"><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="pw-locked">密碼已鎖定</p>
+        </div>
+        <div class="pw-guess"><b data-pw="num"></b><strong data-pw="word"></strong><span data-pw="dir"></span></div>
+      </div>
+      <div class="pw-foot">
+        <p class="pw-status"><span data-pw="turn"></span><span data-pw="left"></span></p>
+        <div class="pw-row">
+          <p class="pw-hint" data-pw="hint"></p>
+          <div class="pw-acts">
+            <button class="pw-btn gold" type="button" data-pw-act="go">揭曉</button>
+            <button class="pw-btn" type="button" data-pw-act="undo" title="輸入錯了：收回剛才猜的數字（Z）">收回上一個</button>
+          </div>
+        </div>
+      </div>
+      <div class="pw-pad" data-pw="pad" role="group" aria-label="數字鍵"></div>
+    </div>
+    <canvas class="pw-fx" data-pw="fx" aria-hidden="true"></canvas>
+    <div class="pw-result" data-pw="result" hidden>
+      <div class="pw-rays" aria-hidden="true"></div>
+      <p class="pw-shout" data-pw="shout"></p>
+      <p class="pw-answer"><span>密碼就是</span><b data-pw="answer"></b></p>
+      <p class="pw-count" data-pw="count"></p>
+      <div class="pw-again">
+        <button class="pw-btn gold" type="button" data-pw-act="again">再來一局</button>
+        <button class="pw-btn" type="button" data-pw-act="close">回首頁</button>
+      </div>
+    </div>
+    <div class="pw-flash" data-pw="flash" aria-hidden="true"></div>
+    <div class="pw-bar">
+      <button class="pw-btn" type="button" data-pw-act="close" title="回首頁（G 或 Esc），遊戲進度會留著">← 回首頁</button>
+      <div class="pw-tools">
+        <button class="pw-btn" type="button" data-pw-act="reset" title="放棄這一局，重新設定密碼">重新出題</button>
+        <button class="pw-btn" type="button" data-pw-act="sound" aria-pressed="true" title="遊戲音效開關（M）">音效</button>
+        <button class="pw-btn off" type="button" data-bgm-toggle aria-pressed="false" title="背景音樂：YouTube 歌單（需要網路）">背景音樂</button>
+        <button class="pw-btn" type="button" data-pw-act="full" aria-pressed="false" title="全螢幕（F）">全螢幕</button>
+      </div>
+    </div>
+    <p class="pw-live" data-pw="live" aria-live="polite"></p>
+  </section>
+
+  <script src="js/data.js?v=20261219d"></script>
+  <script src="js/portal-data.js?v=20261219d"></script>
+  <script src="js/portal.js?v=20261219d"></script>
+  <script src="js/bgm.js?v=20261219d" data-page="portal" data-pos="1,0" data-top="88"></script>
+  <script src="js/speech.js?v=20261219d"></script>
+  <script src="js/audio.js?v=20261219d"></script>
+  <script src="js/password.js?v=20261219d"></script>
 </body>
 </html>

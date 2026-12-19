@@ -85,7 +85,7 @@
 @keyframes bgm-spin { to { transform: rotate(360deg); } }
 
 /* ---- 播放鍵＋歌單 ---- */
-.bgm-row { display: flex; gap: 6px; margin-top: 9px; }
+.bgm-row { display: flex; gap: 5px; margin-top: 9px; }
 .bgm-play {
   flex: none; width: 42px; height: 42px; display: grid; place-items: center; padding: 0;
   border: 0; border-radius: 50%; color: #241600; cursor: pointer;
@@ -94,12 +94,12 @@
 }
 .bgm-play svg { display: block; }
 .bgm-track {
-  flex: 1 1 0; min-width: 0; height: 42px; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 6px;
+  flex: 1 1 auto; min-width: 0; height: 42px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px;
   border: 1px solid var(--bgm-line); border-radius: 11px; background: rgba(255, 255, 255, .04);
   color: var(--bgm-muted); font-size: 14px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; cursor: pointer;
   transition: background-color .2s, color .2s, border-color .2s;
 }
-.bgm-track b { font-weight: 400; font-size: 15px; }
+.bgm-track b { font-weight: 400; font-size: 14px; }
 .bgm-track span { overflow: hidden; text-overflow: ellipsis; }
 .bgm-track:hover { color: var(--bgm-text); border-color: rgba(255, 211, 107, .45); }
 .bgm-track.is-on { color: #241600; border-color: transparent; background: linear-gradient(180deg, var(--bgm-gold-hi), var(--bgm-gold)); }
@@ -119,15 +119,16 @@
 .nav-eq i:nth-child(2) { height: 100%; }
 .nav-eq i:nth-child(3) { height: 70%; }
 .bgm-live .nav-eq i { animation: bgm-eq .8s ease-in-out infinite alternate; }
-@media (max-width: 1180px) { /* 和 portal.css 的選單按鈕同一個寬度 */
+@media (max-width: 1260px) { /* 和 portal.css 的選單按鈕同一個寬度 */
   .nav-music { padding: 13px 0; border-bottom: 1px solid var(--line, rgba(160, 190, 255, .16)); }
 }
 @media (max-width: 440px) {
-  .bgm-row { gap: 5px; }
+  .bgm-row { gap: 4px; }
   .bgm-track { gap: 3px; padding: 0 3px; font-size: 13px; letter-spacing: 0; }
   .bgm-track b { font-size: 13px; }
   .bgm-vol input { width: 72px; }
 }
+@media (max-width: 345px) { .bgm-track b { display: none; } } /* 很窄的手機：只留歌名 */
 
 @media (prefers-reduced-motion: reduce) {
   .bgm, .bgm.is-closed { transition: none; }

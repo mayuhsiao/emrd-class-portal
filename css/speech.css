@@ -126,3 +126,7 @@ html.speech-on body > :not(.speech) { visibility: hidden; } /* 底下的頁面�
   .speech-lede { font-size: clamp(13px, 3.8vw, 18px); letter-spacing: .06em; }
   .speech-lede b { display: block; margin: .3em 0 0; }
 }
+@media (max-width: 430px) { /* 手機：五顆按鈕排成一行 */
+  .speech-tools { gap: 5px; }
+  .speech-btn { padding: 6px 5px; font-size: 13px; letter-spacing: 0; }
+}
