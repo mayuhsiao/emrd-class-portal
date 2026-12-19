@@ -17,7 +17,9 @@
   let units = []; // 舞台上的每一組
   let reels = [];
   let stageSig = '';
+  let stageKind = ''; // 舞台上是哪一種：swap 兩人互換 | ring 最後 3 人輪流換 | 空字串 單向或抽禮物
   let pending = null; // 本輪結果
+  let landing = 0; // 開獎中：還有幾個滾筒沒停好
   let hiddenRound = null; // 開獎動畫結束前，紀錄面板先不劇透本輪
   let spinStartedAt = 0;
   let revealReadyAt = 0;
@@ -92,6 +94,8 @@
   /** 一次抽幾人：交換禮物與抽禮物分開記 */
   const COUNTS = { exchange: [1, 2, 5], prize: [1, 2] };
   const countOf = (mode) => (mode === 'exchange' ? S().exchange.count : S().count);
+  /** 交換禮物是不是雙向（兩人互換） */
+  const isSwap = () => S().exchange.drawerMode === 'swap';
 
   /** 下一輪要怎麼抽（或為什麼不能抽） */
   function plan() {
@@ -108,16 +112,25 @@
     if (s.participants.length < 2) return { kind: 'too-few' };
     if (!G.length) return { kind: 'no-gift' };
     if (!G.some((g) => D.some((d) => L.canTake(d, g)))) return { kind: 'stuck' };
+    if (isSwap()) {
+      const sp = L.swapPlan(D, G);
+      if (sp.groups) {
+        const k = Math.min(s.exchange.count, sp.groups); // 最後一輪不足時，只抽剩下的組
+        return { kind: 'exchange', swap: true, n: k, fixed: [], D, G, free: sp.free, last: k === sp.groups && !sp.ring && !sp.rest };
+      }
+      if (sp.ring) return { kind: 'exchange', ring: true, n: 3, fixed: [], D, G, last: true }; // 單數：最後 3 人輪流換
+      // 單向抽到一半才改成雙向：禮物已經被抽走的人湊不成對，用單向抽完
+    }
     const n = Math.min(s.exchange.count, D.length); // 最後一輪不足時，只抽剩下的人
     const fixed = s.exchange.drawerMode === 'chain' ? chainNext().slice(0, n) : [];
-    return { kind: 'exchange', n, fixed, D, G, feasible: L.isFeasible(D, G) };
+    return { kind: 'exchange', n, fixed, D, G, last: n === D.length };
   }
   function signature(p) {
     if (p.kind === 'prize') return 'prize|' + p.n;
     if (p.kind === 'exchange') {
       const parts = [];
       for (let i = 0; i < p.n; i++) parts.push(p.fixed[i] != null ? 'F' + p.fixed[i] : 'R');
-      return 'ex|' + p.n + '|' + parts.join(',');
+      return 'ex|' + (p.swap ? 'swap|' : p.ring ? 'ring|' : '') + p.n + '|' + parts.join(',');
     }
     return p.kind + '|' + S().mode + '|' + Date.now();
   }
@@ -138,6 +151,7 @@
     reels = [];
     units = [];
     stageSig = signature(p);
+    stageKind = p.swap ? 'swap' : p.ring ? 'ring' : '';
     if (p.kind === 'prize') {
       const row = el('div', 'reel-row cols-' + p.n);
       for (let i = 0; i < p.n; i++) {
@@ -148,7 +162,7 @@
       }
       stage.appendChild(row);
     } else if (p.kind === 'exchange') {
-      const rows = el('div', 'pair-rows rows-' + p.n);
+      const rows = el('div', 'pair-rows rows-' + p.n + (p.swap ? ' is-swap' : ''));
       const ratio = p.n > 2 ? 1.24 : p.n > 1 ? 2.3 : 2.7; // 一次抽越多組，每列越矮、名字佔得越滿
       for (let j = 0; j < p.n; j++) {
         const fixedId = p.fixed[j] != null ? p.fixed[j] : null;
@@ -157,12 +171,13 @@
         if (fixedId != null) {
           row.appendChild(lockedCard(fixedId, p.n > 2));
         } else {
-          u.drawerReel = new LD.Reel({ kind: 'drawer', caption: p.n > 2 && j ? '' : '抽獎人', index: j * 2, faceRatio: ratio });
+          // 雙向：兩個人都拿禮物出來換，所以兩邊都有 🎁
+          u.drawerReel = new LD.Reel({ kind: 'drawer', caption: p.n > 2 && j ? '' : '抽獎人', index: j * 2, faceRatio: ratio, badge: !!p.swap });
           row.appendChild(u.drawerReel.el);
           reels.push(u.drawerReel);
         }
-        row.appendChild(connector(j, p.n));
-        u.giftReel = new LD.Reel({ kind: 'gift', caption: p.n > 2 && j ? '' : '抽中誰的禮物', index: j * 2 + 1, faceRatio: ratio });
+        row.appendChild(connector(j, p.n, p.swap));
+        u.giftReel = new LD.Reel({ kind: 'gift', caption: p.n > 2 && j ? '' : p.swap ? '跟誰互換' : '抽中誰的禮物', index: j * 2 + 1, faceRatio: ratio });
         row.appendChild(u.giftReel.el);
         reels.push(u.giftReel);
         units.push(u);
@@ -181,6 +196,9 @@
   function refreshItems(p) {
     if (p.kind === 'prize') {
       const items = p.pool.map(itemOf);
+      reels.forEach((r) => r.setItems(items));
+    } else if (p.swap) {
+      const items = p.free.map(itemOf); // 兩邊都是還沒換的人
       reels.forEach((r) => r.setItems(items));
     } else if (p.kind === 'exchange') {
       const fixed = p.fixed.filter((id) => id != null);
@@ -207,9 +225,13 @@
        </div>`);
   }
 
-  function connector(j, n) {
+  /** 箭頭：單向一排往右；雙向上下兩排、方向相反 */
+  const CHEV = '<div class="chev"><b></b><b></b><b></b></div>';
+  const CHEV_SWAP = `<div class="chev-swap">${CHEV}${CHEV.replace('"chev"', '"chev back"')}</div>`;
+
+  function connector(j, n, swap) {
     return el('div', 'connector',
-      `<div class="gift">🎁</div><div class="lbl">抽中</div><div class="chev"><b></b><b></b><b></b></div>` +
+      `<div class="gift">🎁</div><div class="lbl">${swap ? '互換' : '抽中'}</div>${swap ? CHEV_SWAP : CHEV}` +
       (n > 1 ? `<div class="pairno">${n > 2 ? j + 1 : `第 ${j + 1} 組`}</div>` : ''));
   }
 
@@ -220,8 +242,9 @@
     if (p.kind === 'finished') {
       if (s.mode === 'exchange') {
         const a = L.auditExchange(s.exchange.records);
+        const sw = L.auditSwap(s.exchange.records);
         title = '交換禮物全部完成！';
-        desc = `共 ${s.exchange.records.length} 人完成交換 · ` +
+        desc = `共 ${s.exchange.records.length} 人完成交換${sw.groups ? `（${sw.groups} 組互換）` : ''} · ` +
           (a.ok ? '✅ 沒有人抽到自己的禮物，也沒有重複' : '⚠️ 紀錄有異常，請到「名單查核」確認');
       } else {
         title = '候選池已全部抽完！';
@@ -292,9 +315,11 @@
       winners.forEach((id, i) => order.push({ reel: reels[i], item: itemOf(id) }));
     } else if (p.kind === 'exchange') {
       const fixed = units.map((u) => u.fixedId).filter((id) => id != null);
-      const res = L.drawExchange(p.D, p.G, units.length, fixed);
+      const res = p.swap ? L.drawSwap(p.free, units.length)
+        : p.ring ? L.drawRing(p.D)
+        : L.drawExchange(p.D, p.G, units.length, fixed);
       if (!res.ok || res.pairs.length !== units.length) { abortRound(res.reason); return; }
-      round = { mode: 'exchange', no: maxRound(s.exchange.records) + 1, pairs: res.pairs };
+      round = { mode: 'exchange', swap: !!p.swap, ring: !!p.ring, no: maxRound(s.exchange.records) + 1, pairs: res.pairs };
       res.pairs.forEach((pr, j) => {
         const u = units[j];
         if (u.drawerReel) order.push({ reel: u.drawerReel, item: itemOf(pr.drawer) });
@@ -309,6 +334,7 @@
     pending = round;
     hiddenRound = { mode: round.mode, no: round.no };
     phase = 'stopping';
+    landing = order.length;
     snd.rollTo(0.95);
     if (units.length > 2 && round.mode === 'exchange') {
       // 多組：抽獎人先快速揭曉，再一份一份開禮物
@@ -335,7 +361,8 @@
     const c = reel.center();
     const many = reels.length > 4; // 一次很多組：每一次的火花小一點，畫面才不會太滿
     fx.burstAt(c.x, c.y, { power: last ? 1.35 : many ? 0.75 : 1, count: last ? 70 : many ? 22 : 42 });
-    if (last) finishRound();
+    landing -= 1;
+    if (!landing) finishRound(); // 全部停好才開獎：電腦卡頓時，排在最後的滾筒不一定最後停
   }
 
   function finishRound() {
@@ -379,9 +406,17 @@
     if (round.mode === 'prize') {
       round.winners.forEach((id) => s.prize.records.push({ round: round.no, id, name: nameOf(id), prize: round.prize, time }));
     } else {
-      round.pairs.forEach((p) => s.exchange.records.push({
-        round: round.no, drawerId: p.drawer, drawerName: nameOf(p.drawer), giftId: p.gift, giftName: nameOf(p.gift), time
-      }));
+      // 一個人一筆（誰拿到誰的禮物）；互換時兩個人各一筆，並標記 swap
+      const add = (d, g) => {
+        const r = { round: round.no, drawerId: d, drawerName: nameOf(d), giftId: g, giftName: nameOf(g), time };
+        if (round.swap) r.swap = true;
+        if (round.ring) r.ring = true;
+        s.exchange.records.push(r);
+      };
+      round.pairs.forEach((p) => {
+        add(p.drawer, p.gift);
+        if (round.swap) add(p.gift, p.drawer);
+      });
     }
     store.saveNow();
   }
@@ -403,16 +438,27 @@
     const ex = round.mode === 'exchange';
     const n = ex ? round.pairs.length : round.winners.length;
     $('#celeTitle').textContent = ex ? '🎁 交換成功' : round.prize ? `🏆 ${round.prize}` : '🎉 恭喜中獎';
-    $('#celeSub').textContent = ex ? `第 ${round.no} 輪${n > 1 ? ` · ${n} 組` : ''} · 抽到誰的禮物就帶走！` : `第 ${round.no} 輪 · 恭喜幸運得主`;
+    $('#celeSub').textContent = !ex ? `第 ${round.no} 輪 · 恭喜幸運得主`
+      : round.swap ? `第 ${round.no} 輪${n > 1 ? ` · ${n} 組` : ''} · 兩個人互換禮物！`
+      : round.ring ? `第 ${round.no} 輪 · 最後 ${n} 人輪流換 · 抽到誰的禮物就帶走！`
+      : `第 ${round.no} 輪${n > 1 ? ` · ${n} 組` : ''} · 抽到誰的禮物就帶走！`;
     const list = $('#celeList');
     list.className = 'cele-list n' + n + (n > 2 ? ' many' : '');
     list.style.setProperty('--n', n);
     $('#celeCard').classList.toggle('wide', n > 2);
-    list.innerHTML = ex
+    const swapSide = (id, other) => `<div class="side"><small>No.${pad(id)}</small><div class="who-row">${ava(id, 'cele-ava')}<div class="cele-name">${charSpans(nameOf(id))}</div></div><em>拿 ${esc(nameOf(other))} 的禮物</em></div>`;
+    list.innerHTML = ex && round.swap
+      ? round.pairs.map((p, i) => `
+        <div class="cele-pair is-swap" style="--d:${(i * (n > 2 ? 0.22 : 0.35)).toFixed(2)}s">
+          ${swapSide(p.drawer, p.gift)}
+          <div class="arrow"><span>互換</span>${CHEV_SWAP}</div>
+          ${swapSide(p.gift, p.drawer)}
+        </div>`).join('')
+      : ex
       ? round.pairs.map((p, i) => `
         <div class="cele-pair" style="--d:${(i * (n > 2 ? 0.22 : 0.35)).toFixed(2)}s">
           <div class="side"><small>抽獎人 · No.${pad(p.drawer)}</small><div class="who-row">${ava(p.drawer, 'cele-ava')}<div class="cele-name">${charSpans(nameOf(p.drawer))}</div></div></div>
-          <div class="arrow"><span>抽中</span><div class="chev"><b></b><b></b><b></b></div></div>
+          <div class="arrow"><span>抽中</span>${CHEV}</div>
           <div class="side"><small>🎁 No.${pad(p.gift)}</small><div class="who-row">${ava(p.gift, 'cele-ava')}<div class="cele-name">${charSpans(nameOf(p.gift))}</div></div><em>的禮物</em></div>
         </div>`).join('')
       : round.winners.map((id, i) => `
@@ -424,6 +470,8 @@
     let next;
     if (p.kind === 'finished') next = ex ? '🎊 全部交換完成！沒有人抽到自己的禮物' : '🎊 候選池已全部抽完！';
     else if (ex && p.fixed && p.fixed.length) next = `🔗 下一位抽獎人：${p.fixed.map((id) => `<b>${esc(nameOf(id))}</b>`).join('、')}　請準備上台！`;
+    else if (ex && p.swap) next = `還有 <b>${p.D.length}</b> 人尚未交換` + (p.last ? `，下一輪是最後一輪（<b>${p.n}</b> 組）` : '');
+    else if (ex && p.ring) next = '下一輪是最後一輪：剩下 <b>3</b> 人輪流換';
     else if (ex && p.D) next = `還有 <b>${p.D.length}</b> 人尚未抽禮物` + (p.n > 1 && p.n === p.D.length ? `，下一輪是最後一輪（<b>${p.n}</b> 人）` : '');
     else if (p.pool) next = `候選池還有 <b>${p.pool.length}</b> 人`;
     else next = '';
@@ -485,7 +533,7 @@
     if (!S().settings.voice) return;
     const text = round.mode === 'prize'
       ? `恭喜 ${round.winners.map((id) => nameOf(id)).join('、')}${round.prize ? '，獲得' + round.prize : '，中獎'}！`
-      : round.pairs.map((p) => `${nameOf(p.drawer)}，抽中 ${nameOf(p.gift)} 的禮物`).join('。') + '！';
+      : round.pairs.map((p) => round.swap ? `${nameOf(p.drawer)} 和 ${nameOf(p.gift)} 互換禮物` : `${nameOf(p.drawer)}，抽中 ${nameOf(p.gift)} 的禮物`).join('。') + '！';
     setTimeout(() => { if (!isMany(round) || phase === 'revealed') speak(text); }, 2100);
   }
 
@@ -516,6 +564,15 @@
     let html;
     if (phase === 'stopping') {
       html = '🥁 開獎中……';
+    } else if (s.mode === 'exchange' && isSwap()) {
+      const D = drawersLeft(), G = giftsLeft(), c = s.exchange.count;
+      const sp = L.swapPlan(D, G);
+      const rounds = Math.ceil(sp.groups / c) + (sp.ring ? 1 : Math.ceil(sp.rest / c));
+      const tail = sp.ring ? '最後 <b>3</b> 人輪流換' : sp.rest ? `最後 <b>${sp.rest}</b> 人單向抽` : sp.groups % c ? `最後一輪 <b>${sp.groups % c}</b> 組` : '';
+      html = `⇄ 雙向互換 · 尚未交換 <b>${D.length}</b> 人`;
+      if (rounds > 1) html += ` · 還有 <b>${rounds}</b> 輪` + (tail ? `（${tail}）` : '');
+      else if (sp.ring) html += ' · 最後 <b>3</b> 人輪流換';
+      if (D.length !== G.length) html += ' · <span class="warn">⚠️ 人數與禮物數不一致，請查核名單</span>';
     } else if (s.mode === 'exchange') {
       const D = drawersLeft().length, G = giftsLeft().length;
       html = `尚未抽獎 <b>${D}</b> 人 · 剩餘禮物 <b>${G}</b> 份`;
@@ -538,8 +595,9 @@
     if (s.mode === 'exchange') {
       // 轉動與開獎時以舞台上的組數為準（這時紀錄可能已經存檔）
       const n = phase === 'idle' ? (p.kind === 'exchange' ? p.n : 0) : units.length;
-      if (n > 1) extra = ` · <b>${n}</b> 人`;
-      if (phase === 'idle' && p.kind === 'exchange' && n === p.D.length && maxRound(s.exchange.records)) extra = ` · 最後一輪 <b>${n}</b> 人`;
+      const unit = stageKind === 'swap' ? '組' : '人';
+      if (n > 1) extra = stageKind === 'ring' ? ` · 最後 <b>${n}</b> 人輪流換` : ` · <b>${n}</b> ${unit}`;
+      if (phase === 'idle' && p.last && stageKind !== 'ring' && maxRound(s.exchange.records)) extra = ` · 最後一輪 <b>${n}</b> ${unit}`;
     }
     $('#stageRibbon').innerHTML = done ? `${label} · 全部完成` : `${label} · 第 <b>${phase === 'revealed' && pending ? pending.no : maxRound(visibleRecords(s.mode)) + 1}</b> 輪${extra}`;
   }
@@ -548,7 +606,14 @@
     const s = S();
     document.body.dataset.mode = s.mode;
     $$('.mode-seg button').forEach((b) => b.classList.toggle('on', b.dataset.mode === s.mode));
-    $$('.count-seg button').forEach((b) => b.classList.toggle('on', Number(b.dataset.count) === countOf(s.mode)));
+    const unit = s.mode === 'exchange' && isSwap() ? '組' : '人';
+    $$('.count-seg button').forEach((b) => {
+      const n = Number(b.dataset.count);
+      b.classList.toggle('on', n === countOf(s.mode));
+      b.textContent = `抽 ${n} ${unit}`;
+      b.title = unit === '組' ? `一次抽 ${n} 組，${n * 2} 個人互換；最後一輪抽剩下的人` : n > 2 ? `一次抽 ${n} 人，最後一輪抽剩下的人` : '';
+    });
+    $('#hotCount').textContent = `抽幾${unit}`;
     $$('.drawer-seg button').forEach((b) => b.classList.toggle('on', b.dataset.drawer === s.exchange.drawerMode));
     const pz = $('#prizeName');
     if (document.activeElement !== pz) pz.value = s.prize.prizeName;
@@ -577,8 +642,8 @@
     let a, b, aL, bL;
     if (mode === 'exchange') {
       const drawn = new Set(recs.map((r) => r.drawerId));
-      a = recs.length; aL = '已抽';
-      b = s.participants.filter((p) => !drawn.has(p.id)).length; bL = '未抽';
+      a = recs.length; aL = isSwap() ? '已交換' : '已抽';
+      b = s.participants.filter((p) => !drawn.has(p.id)).length; bL = isSwap() ? '未交換' : '未抽';
     } else {
       const won = new Set(recs.map((r) => r.id));
       a = recs.length; aL = '已中獎';
@@ -604,6 +669,20 @@
     }
   }
 
+  /** 交換禮物的紀錄 → 畫面上的列：互換的兩筆合成一列，其他一筆一列 */
+  function exLines(recs) {
+    const used = new Set();
+    const out = [];
+    recs.forEach((r) => {
+      if (used.has(r)) return;
+      const mate = r.swap && recs.find((x) => x !== r && x.swap && x.round === r.round && x.drawerId === r.giftId && x.giftId === r.drawerId);
+      if (mate) used.add(mate);
+      out.push({ r, swap: !!mate });
+    });
+    return out;
+  }
+  const whoLine = (id, name) => `<span class="who">${ava(id, 'xs', name)}<em class="no">${pad(id)}</em><span class="nmx">${esc(nameOf(id, name))}</span></span>`;
+
   function renderRecords(mode, recs, newRound) {
     const groups = new Map();
     recs.forEach((r) => {
@@ -619,13 +698,16 @@
     list.innerHTML = order.map((R) => {
       const rows = groups.get(R);
       const head = `<div class="rec-head"><span class="rd">R${R}</span><span>${fmtTime(rows[0].time)}</span>` +
-        (mode === 'prize' && rows[0].prize ? `<span class="pz">🏆 ${esc(rows[0].prize)}</span>` : '') + '</div>';
-      const lines = rows.map((r) => mode === 'exchange'
-        ? `<div class="rec-line"><span class="who">${ava(r.drawerId, 'xs', r.drawerName)}<em class="no">${pad(r.drawerId)}</em><span class="nmx">${esc(nameOf(r.drawerId, r.drawerName))}</span></span><i class="arrow">➜</i><span class="gift">${ava(r.giftId, 'xs', r.giftName)}<span class="nmx">🎁 ${esc(nameOf(r.giftId, r.giftName))}</span></span></div>`
-        : `<div class="rec-line${r.void ? ' void' : ''}"><span class="who">${ava(r.id, 'xs', r.name)}<em class="no">${pad(r.id)}</em><span class="nmx">${esc(nameOf(r.id, r.name))}</span></span>` +
+        (mode === 'prize' && rows[0].prize ? `<span class="pz">🏆 ${esc(rows[0].prize)}</span>` : '') +
+        (mode === 'exchange' && rows[0].ring ? `<span class="pz">${rows.length} 人輪流換</span>` : '') + '</div>';
+      const lines = mode === 'exchange'
+        ? exLines(rows).map(({ r, swap }) => `<div class="rec-line${swap ? ' swap' : ''}">${whoLine(r.drawerId, r.drawerName)}` + (swap
+          ? `<i class="arrow">⇄</i>${whoLine(r.giftId, r.giftName)}</div>`
+          : `<i class="arrow">➜</i><span class="gift">${ava(r.giftId, 'xs', r.giftName)}<span class="nmx">🎁 ${esc(nameOf(r.giftId, r.giftName))}</span></span></div>`)).join('')
+        : rows.map((r) => `<div class="rec-line${r.void ? ' void' : ''}">${whoLine(r.id, r.name)}` +
           (r.void ? '<span class="tag">未到</span>' : '') +
           `<button type="button" class="mini" data-void="${r.round}:${r.id}" title="得主不在現場：標記作廢（不放回候選池），可再抽一位補上">${r.void ? '復原' : '未到'}</button></div>`
-      ).join('');
+        ).join('');
       return `<li class="rec${R === newRound ? ' new' : ''}">${head}${lines}</li>`;
     }).join('');
     if (newRound) $('.panel-body').scrollTop = 0;
@@ -647,16 +729,21 @@
       const notDrawn = s.participants.filter((p) => !drawn.has(p.id));
       const notTaken = s.participants.filter((p) => !taken.has(p.id));
       const allDone = !notDrawn.length && !notTaken.length;
+      const sw = L.auditSwap(recs);
+      const sameLeft = notDrawn.length === notTaken.length && notDrawn.every((p) => !taken.has(p.id)); // 沒抽的人，禮物也都還在
       box.innerHTML = `
-        <div class="audit ${a.ok && notDrawn.length === notTaken.length ? '' : 'bad'}">
+        <div class="audit ${a.ok && sw.ok && notDrawn.length === notTaken.length ? '' : 'bad'}">
           <div>${a.selfDraw.length ? '❌' : '✅'} 沒有人抽到自己的禮物</div>
           <div>${a.dupDrawer.length ? '❌' : '✅'} 每人只抽一次（無重複抽獎人）</div>
           <div>${a.dupGift.length ? '❌' : '✅'} 每份禮物只被抽走一次</div>
+          ${!sw.ok ? `<div>❌ 有 ${sw.broken.length} 筆互換沒有成對</div>` : sw.groups ? `<div>✅ 兩人互換 ${sw.groups} 組，每組都成對</div>` : ''}
           <div>${notDrawn.length === notTaken.length ? '✅' : '⚠️'} 未抽 ${notDrawn.length} 人 ＝ 剩餘禮物 ${notTaken.length} 份</div>
           <div>${allDone ? '🎊 全部完成' : `📊 進度 ${recs.length} / ${s.participants.length}`}</div>
         </div>
-        <h4>尚未抽獎（${notDrawn.length}）</h4><div class="chips">${chips(notDrawn)}</div>
-        <h4>禮物尚未被抽走（${notTaken.length}）</h4><div class="chips">${chips(notTaken, '🎁 ')}</div>`;
+        ${isSwap() && sameLeft
+    ? `<h4>尚未交換（${notDrawn.length}）</h4><div class="chips">${chips(notDrawn)}</div>`
+    : `<h4>尚未抽獎（${notDrawn.length}）</h4><div class="chips">${chips(notDrawn)}</div>
+        <h4>禮物尚未被抽走（${notTaken.length}）</h4><div class="chips">${chips(notTaken, '🎁 ')}</div>`}`;
     } else {
       const recs = visibleRecords('prize');
       const a = L.auditPrize(recs);
@@ -697,7 +784,7 @@
     snd.blip(n > 1);
     syncControls();
     prepareStage();
-    toast(n > 2 ? `一次抽 ${n} 人，最後一輪抽剩下的人` : `一次抽 ${n} 人`);
+    toast(s.mode === 'exchange' && isSwap() ? `一次抽 ${n} 組，${n * 2} 個人互換` : n > 2 ? `一次抽 ${n} 人，最後一輪抽剩下的人` : `一次抽 ${n} 人`);
   }
   function setDrawerMode(m) {
     if (!idleOnly() || S().exchange.drawerMode === m) return;
@@ -706,7 +793,10 @@
     snd.blip(true);
     syncControls();
     prepareStage();
-    toast(m === 'chain' ? '🔗 接力：禮物被抽走的人，下一輪接著上台抽' : '🎲 隨機：每輪由轉盤抽出抽獎人');
+    renderPanel();
+    toast(m === 'swap' ? '⇄ 雙向：A 抽到 B，兩個人就互換禮物'
+      : m === 'chain' ? '🔗 接力（單向）：禮物被抽走的人，下一輪接著上台抽'
+      : '➜ 單向：A 拿 B 的禮物，B 再去抽別人的');
   }
 
   /* ---------- 撤銷 / 重置 / 未到 ---------- */
@@ -718,9 +808,11 @@
     const R = maxRound(recs);
     if (!R) { toast('目前沒有紀錄可以撤銷'); return; }
     const rows = recs.filter((r) => r.round === R);
-    const desc = rows.map((r) => mode === 'exchange'
-      ? `${nameOf(r.drawerId, r.drawerName)} ➜ ${nameOf(r.giftId, r.giftName)} 的禮物`
-      : nameOf(r.id, r.name)).join('\n');
+    const desc = (mode === 'exchange'
+      ? exLines(rows).map(({ r, swap }) => swap
+        ? `${nameOf(r.drawerId, r.drawerName)} ⇄ ${nameOf(r.giftId, r.giftName)}`
+        : `${nameOf(r.drawerId, r.drawerName)} ➜ ${nameOf(r.giftId, r.giftName)} 的禮物`)
+      : rows.map((r) => nameOf(r.id, r.name))).join('\n');
     const ok = await confirmDlg({ title: `撤銷第 ${R} 輪？`, message: `${desc}\n\n撤銷後，這些人會回到候選池。`, ok: '撤銷', danger: true });
     if (!ok) return;
     s[mode].records = recs.filter((r) => r.round !== R);
@@ -783,8 +875,8 @@
     const recs = visibleRecords(mode).slice().sort((x, y) => x.round - y.round || x.time - y.time);
     if (!recs.length) { toast('目前沒有紀錄可以匯出'); return; }
     const rows = mode === 'exchange'
-      ? [['輪次', '時間', '抽獎人編號', '抽獎人', '禮物編號', '抽到誰的禮物']].concat(recs.map((r) =>
-        [r.round, fmtDateTime(r.time), r.drawerId, nameOf(r.drawerId, r.drawerName), r.giftId, nameOf(r.giftId, r.giftName)]))
+      ? [['輪次', '時間', '抽獎人編號', '抽獎人', '禮物編號', '抽到誰的禮物', '方式']].concat(recs.map((r) =>
+        [r.round, fmtDateTime(r.time), r.drawerId, nameOf(r.drawerId, r.drawerName), r.giftId, nameOf(r.giftId, r.giftName), r.swap ? '兩人互換' : r.ring ? '輪流換' : '單向']))
       : [['輪次', '時間', '獎項', '編號', '姓名', '備註']].concat(recs.map((r) =>
         [r.round, fmtDateTime(r.time), r.prize || '', r.id, nameOf(r.id, r.name), r.void ? '未到（作廢）' : '']));
     const csv = '﻿' + rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
@@ -802,11 +894,12 @@
     const s = S();
     const mode = s.mode;
     const recs = visibleRecords(mode).slice().sort((x, y) => x.round - y.round || x.time - y.time);
-    $('#summaryTitle').textContent = mode === 'exchange' ? `📜 交換禮物總表（${recs.length} / ${s.participants.length}）` : `📜 抽禮物得獎總表（${recs.length} 人）`;
+    $('#summaryTitle').textContent = mode === 'exchange' ? `📜 交換禮物總表（${recs.length} / ${s.participants.length} 人）` : `📜 抽禮物得獎總表（${recs.length} 人）`;
     $('#summaryBody').innerHTML = recs.length
-      ? '<ol class="sum-grid">' + recs.map((r) => mode === 'exchange'
-        ? `<li><span class="rd">R${r.round}</span>${ava(r.drawerId, 'sum', r.drawerName)}<b>${esc(nameOf(r.drawerId, r.drawerName))}</b><i>➜</i>${ava(r.giftId, 'sum', r.giftName)}<span class="gift">🎁 ${esc(nameOf(r.giftId, r.giftName))}</span></li>`
-        : `<li class="${r.void ? 'void' : ''}"><span class="rd">R${r.round}</span>${r.prize ? `<em>${esc(r.prize)}</em>` : ''}${ava(r.id, 'sum', r.name)}<b>${esc(nameOf(r.id, r.name))}</b>${r.void ? '<small>未到</small>' : ''}</li>`
+      ? '<ol class="sum-grid">' + (mode === 'exchange'
+        ? exLines(recs).map(({ r, swap }) => `<li><span class="rd">R${r.round}</span>${ava(r.drawerId, 'sum', r.drawerName)}<b>${esc(nameOf(r.drawerId, r.drawerName))}</b><i>${swap ? '⇄' : '➜'}</i>${ava(r.giftId, 'sum', r.giftName)}` +
+          (swap ? `<b>${esc(nameOf(r.giftId, r.giftName))}</b></li>` : `<span class="gift">🎁 ${esc(nameOf(r.giftId, r.giftName))}</span></li>`))
+        : recs.map((r) => `<li class="${r.void ? 'void' : ''}"><span class="rd">R${r.round}</span>${r.prize ? `<em>${esc(r.prize)}</em>` : ''}${ava(r.id, 'sum', r.name)}<b>${esc(nameOf(r.id, r.name))}</b>${r.void ? '<small>未到</small>' : ''}</li>`)
       ).join('') + '</ol>'
       : '<p class="sum-empty">尚無紀錄</p>';
     showModal($('#summaryModal'));

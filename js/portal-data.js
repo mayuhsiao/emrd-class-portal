@@ -119,6 +119,16 @@ window.PORTAL = {
   },
   {
    "chapter": "課堂",
+   "title": "課堂合影",
+   "meta": "臺科大",
+   "ox": 50,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/album-28.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
    "title": "投資競賽期末報告",
    "meta": "臺科大 · 2026.12.17",
    "ox": 34,
@@ -175,6 +185,16 @@ window.PORTAL = {
    "oy": 40,
    "type": "img",
    "src": "assets/portal/hero/album-04.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "課堂合影",
+   "meta": "臺科大",
+   "ox": 50,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/album-29.webp",
    "sec": 5.5
   },
   {
@@ -239,6 +259,16 @@ window.PORTAL = {
   },
   {
    "chapter": "課堂",
+   "title": "課堂合影",
+   "meta": "臺科大",
+   "ox": 50,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/album-30.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
    "title": "期末報告",
    "meta": "臺科大 · 2026.12.17",
    "ox": 30,
@@ -299,6 +329,16 @@ window.PORTAL = {
   },
   {
    "chapter": "課堂",
+   "title": "課堂合影",
+   "meta": "臺科大",
+   "ox": 50,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/album-31.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
    "title": "期末報告",
    "meta": "臺科大 · 2026.12.17",
    "ox": 40,
@@ -355,6 +395,16 @@ window.PORTAL = {
    "oy": 32,
    "type": "img",
    "src": "assets/portal/hero/album-11.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "課堂合影",
+   "meta": "臺科大",
+   "ox": 50,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/album-32.webp",
    "sec": 5.5
   },
   {
@@ -860,13 +910,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c02.webp",
-   "thumb": "assets/portal/gallery/c02_t.webp",
+   "full": "assets/portal/gallery/c28.webp",
+   "thumb": "assets/portal/gallery/c28_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.11.14"
+   "cap": "課堂合影",
+   "date": ""
   },
   {
    "full": "assets/portal/gallery/g05.webp",
@@ -887,13 +937,13 @@ window.PORTAL = {
    "date": "2026.10.17"
   },
   {
-   "full": "assets/portal/gallery/c03.webp",
-   "thumb": "assets/portal/gallery/c03_t.webp",
+   "full": "assets/portal/gallery/c02.webp",
+   "thumb": "assets/portal/gallery/c02_t.webp",
    "w": 760,
-   "h": 428,
+   "h": 570,
    "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
+   "cap": "技術長講座",
+   "date": "2026.11.14"
   },
   {
    "full": "assets/portal/gallery/g07.webp",
@@ -914,13 +964,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c04.webp",
-   "thumb": "assets/portal/gallery/c04_t.webp",
+   "full": "assets/portal/gallery/c03.webp",
+   "thumb": "assets/portal/gallery/c03_t.webp",
    "w": 760,
-   "h": 570,
+   "h": 428,
    "kind": "class",
-   "cap": "管理一",
-   "date": ""
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g09.webp",
@@ -941,13 +991,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c05.webp",
-   "thumb": "assets/portal/gallery/c05_t.webp",
+   "full": "assets/portal/gallery/c04.webp",
+   "thumb": "assets/portal/gallery/c04_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "技術長講座：創業之路",
-   "date": "2026.09.19"
+   "cap": "管理一",
+   "date": ""
   },
   {
    "full": "assets/portal/gallery/g11.webp",
@@ -968,13 +1018,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c06.webp",
-   "thumb": "assets/portal/gallery/c06_t.webp",
+   "full": "assets/portal/gallery/c29.webp",
+   "thumb": "assets/portal/gallery/c29_t.webp",
    "w": 760,
-   "h": 428,
+   "h": 570,
    "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
+   "cap": "課堂合影",
+   "date": ""
   },
   {
    "full": "assets/portal/gallery/g13.webp",
@@ -995,13 +1045,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c07.webp",
-   "thumb": "assets/portal/gallery/c07_t.webp",
+   "full": "assets/portal/gallery/c05.webp",
+   "thumb": "assets/portal/gallery/c05_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "專利課",
-   "date": ""
+   "cap": "技術長講座：創業之路",
+   "date": "2026.09.19"
   },
   {
    "full": "assets/portal/gallery/g15.webp",
@@ -1022,8 +1072,8 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c08.webp",
-   "thumb": "assets/portal/gallery/c08_t.webp",
+   "full": "assets/portal/gallery/c06.webp",
+   "thumb": "assets/portal/gallery/c06_t.webp",
    "w": 760,
    "h": 428,
    "kind": "class",
@@ -1049,13 +1099,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c09.webp",
-   "thumb": "assets/portal/gallery/c09_t.webp",
+   "full": "assets/portal/gallery/c07.webp",
+   "thumb": "assets/portal/gallery/c07_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.11.07"
+   "cap": "專利課",
+   "date": ""
   },
   {
    "full": "assets/portal/gallery/g19.webp",
@@ -1076,8 +1126,8 @@ window.PORTAL = {
    "date": "2026.10.22"
   },
   {
-   "full": "assets/portal/gallery/c10.webp",
-   "thumb": "assets/portal/gallery/c10_t.webp",
+   "full": "assets/portal/gallery/c08.webp",
+   "thumb": "assets/portal/gallery/c08_t.webp",
    "w": 760,
    "h": 428,
    "kind": "class",
@@ -1103,12 +1153,12 @@ window.PORTAL = {
    "date": "2026.10.15"
   },
   {
-   "full": "assets/portal/gallery/c11.webp",
-   "thumb": "assets/portal/gallery/c11_t.webp",
+   "full": "assets/portal/gallery/c30.webp",
+   "thumb": "assets/portal/gallery/c30_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "專利課",
+   "cap": "課堂合影",
    "date": ""
   },
   {
@@ -1130,13 +1180,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c12.webp",
-   "thumb": "assets/portal/gallery/c12_t.webp",
-   "w": 428,
-   "h": 760,
+   "full": "assets/portal/gallery/c09.webp",
+   "thumb": "assets/portal/gallery/c09_t.webp",
+   "w": 760,
+   "h": 570,
    "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
+   "cap": "技術長講座",
+   "date": "2026.11.07"
   },
   {
    "full": "assets/portal/gallery/g25.webp",
@@ -1157,13 +1207,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c13.webp",
-   "thumb": "assets/portal/gallery/c13_t.webp",
+   "full": "assets/portal/gallery/c10.webp",
+   "thumb": "assets/portal/gallery/c10_t.webp",
    "w": 760,
-   "h": 570,
+   "h": 428,
    "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.09.12"
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g27.webp",
@@ -1184,13 +1234,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c14.webp",
-   "thumb": "assets/portal/gallery/c14_t.webp",
+   "full": "assets/portal/gallery/c11.webp",
+   "thumb": "assets/portal/gallery/c11_t.webp",
    "w": 760,
-   "h": 428,
+   "h": 570,
    "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
+   "cap": "專利課",
+   "date": ""
   },
   {
    "full": "assets/portal/gallery/g29.webp",
@@ -1211,13 +1261,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c15.webp",
-   "thumb": "assets/portal/gallery/c15_t.webp",
-   "w": 760,
-   "h": 570,
+   "full": "assets/portal/gallery/c12.webp",
+   "thumb": "assets/portal/gallery/c12_t.webp",
+   "w": 428,
+   "h": 760,
    "kind": "class",
-   "cap": "管理一",
-   "date": ""
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g31.webp",
@@ -1238,13 +1288,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c16.webp",
-   "thumb": "assets/portal/gallery/c16_t.webp",
+   "full": "assets/portal/gallery/c31.webp",
+   "thumb": "assets/portal/gallery/c31_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.11.14"
+   "cap": "課堂合影",
+   "date": ""
   },
   {
    "full": "assets/portal/gallery/g33.webp",
@@ -1265,13 +1315,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c17.webp",
-   "thumb": "assets/portal/gallery/c17_t.webp",
+   "full": "assets/portal/gallery/c13.webp",
+   "thumb": "assets/portal/gallery/c13_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
    "cap": "技術長講座",
-   "date": "2026.11.07"
+   "date": "2026.09.12"
   },
   {
    "full": "assets/portal/gallery/g35.webp",
@@ -1292,10 +1342,10 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c18.webp",
-   "thumb": "assets/portal/gallery/c18_t.webp",
+   "full": "assets/portal/gallery/c14.webp",
+   "thumb": "assets/portal/gallery/c14_t.webp",
    "w": 760,
-   "h": 570,
+   "h": 428,
    "kind": "class",
    "cap": "期末報告",
    "date": "2026.12.17"
@@ -1319,13 +1369,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c19.webp",
-   "thumb": "assets/portal/gallery/c19_t.webp",
+   "full": "assets/portal/gallery/c15.webp",
+   "thumb": "assets/portal/gallery/c15_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.11.14"
+   "cap": "管理一",
+   "date": ""
   },
   {
    "full": "assets/portal/gallery/g39.webp",
@@ -1346,13 +1396,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c20.webp",
-   "thumb": "assets/portal/gallery/c20_t.webp",
+   "full": "assets/portal/gallery/c16.webp",
+   "thumb": "assets/portal/gallery/c16_t.webp",
    "w": 760,
-   "h": 428,
+   "h": 570,
    "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
+   "cap": "技術長講座",
+   "date": "2026.11.14"
   },
   {
    "full": "assets/portal/gallery/g41.webp",
@@ -1373,13 +1423,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c21.webp",
-   "thumb": "assets/portal/gallery/c21_t.webp",
+   "full": "assets/portal/gallery/c32.webp",
+   "thumb": "assets/portal/gallery/c32_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.09.12"
+   "cap": "課堂合影",
+   "date": ""
   },
   {
    "full": "assets/portal/gallery/g43.webp",
@@ -1400,13 +1450,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c22.webp",
-   "thumb": "assets/portal/gallery/c22_t.webp",
-   "w": 428,
-   "h": 760,
+   "full": "assets/portal/gallery/c17.webp",
+   "thumb": "assets/portal/gallery/c17_t.webp",
+   "w": 760,
+   "h": 570,
    "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
+   "cap": "技術長講座",
+   "date": "2026.11.07"
   },
   {
    "full": "assets/portal/gallery/g45.webp",
@@ -1427,13 +1477,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c23.webp",
-   "thumb": "assets/portal/gallery/c23_t.webp",
+   "full": "assets/portal/gallery/c18.webp",
+   "thumb": "assets/portal/gallery/c18_t.webp",
    "w": 760,
    "h": 570,
    "kind": "class",
-   "cap": "技術長講座：創業之路",
-   "date": "2026.09.19"
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g47.webp",
@@ -1454,13 +1504,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c24.webp",
-   "thumb": "assets/portal/gallery/c24_t.webp",
+   "full": "assets/portal/gallery/c19.webp",
+   "thumb": "assets/portal/gallery/c19_t.webp",
    "w": 760,
-   "h": 428,
+   "h": 570,
    "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
+   "cap": "技術長講座",
+   "date": "2026.11.14"
   },
   {
    "full": "assets/portal/gallery/g49.webp",
@@ -1481,13 +1531,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c25.webp",
-   "thumb": "assets/portal/gallery/c25_t.webp",
+   "full": "assets/portal/gallery/c20.webp",
+   "thumb": "assets/portal/gallery/c20_t.webp",
    "w": 760,
-   "h": 570,
+   "h": 428,
    "kind": "class",
-   "cap": "技術長講座",
-   "date": "2026.11.07"
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/g51.webp",
@@ -1508,13 +1558,13 @@ window.PORTAL = {
    "date": "2026.10.18"
   },
   {
-   "full": "assets/portal/gallery/c26.webp",
-   "thumb": "assets/portal/gallery/c26_t.webp",
+   "full": "assets/portal/gallery/c21.webp",
+   "thumb": "assets/portal/gallery/c21_t.webp",
    "w": 760,
-   "h": 428,
+   "h": 570,
    "kind": "class",
-   "cap": "期末報告",
-   "date": "2026.12.17"
+   "cap": "技術長講座",
+   "date": "2026.09.12"
   },
   {
    "full": "assets/portal/gallery/g53.webp",
@@ -1533,6 +1583,51 @@ window.PORTAL = {
    "kind": "event",
    "cap": "校友會 · 文山農場",
    "date": "2026.10.18"
+  },
+  {
+   "full": "assets/portal/gallery/c22.webp",
+   "thumb": "assets/portal/gallery/c22_t.webp",
+   "w": 428,
+   "h": 760,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
+  },
+  {
+   "full": "assets/portal/gallery/c23.webp",
+   "thumb": "assets/portal/gallery/c23_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座：創業之路",
+   "date": "2026.09.19"
+  },
+  {
+   "full": "assets/portal/gallery/c24.webp",
+   "thumb": "assets/portal/gallery/c24_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
+  },
+  {
+   "full": "assets/portal/gallery/c25.webp",
+   "thumb": "assets/portal/gallery/c25_t.webp",
+   "w": 760,
+   "h": 570,
+   "kind": "class",
+   "cap": "技術長講座",
+   "date": "2026.11.07"
+  },
+  {
+   "full": "assets/portal/gallery/c26.webp",
+   "thumb": "assets/portal/gallery/c26_t.webp",
+   "w": 760,
+   "h": 428,
+   "kind": "class",
+   "cap": "期末報告",
+   "date": "2026.12.17"
   },
   {
    "full": "assets/portal/gallery/c27.webp",

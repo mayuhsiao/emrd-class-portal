@@ -341,7 +341,7 @@ h2 {
 .chap.is-done .chap-name { color: rgba(255, 255, 255, .78); }
 .chap.is-on .chap-name { color: var(--gold-hi); }
 .chap-ticks { display: flex; gap: clamp(2px, .3vw, 5px); min-width: 0; }
-/* 照片很多的章節（課堂 34 張）：寬度最多算 14 張（portal.js），短線間距縮小，其他章節的名稱才不會被擠掉 */
+/* 照片很多的章節（課堂）：寬度最多算 14 張（portal.js），短線間距縮小，其他章節的名稱才不會被擠掉 */
 .chap.is-dense .chap-ticks { gap: clamp(1px, .12vw, 2px); }
 .tick { flex: 1 1 0; min-width: 0; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; }
 .tick i { position: relative; display: block; width: 100%; height: 2px; overflow: hidden; background: rgba(255, 255, 255, .26); transition: height .2s; }
@@ -766,7 +766,7 @@ h2 {
   .chap-name { font-size: .7rem; letter-spacing: .04em; }
   .chap-name::after { content: ''; position: absolute; inset: 0; } /* 手機的短線太細，整塊都可以點章節 */
   .chap-ticks { gap: 2px; pointer-events: none; }
-  .chap.is-dense .chap-ticks { gap: 0; } /* 34 張的章節在手機上連成一條進度線 */
+  .chap.is-dense .chap-ticks { gap: 0; } /* 照片很多的章節在手機上連成一條進度線 */
   .tick { height: 14px; }
   .hud-corner { display: none; }
   .sec-head { flex-direction: column; align-items: flex-start; }

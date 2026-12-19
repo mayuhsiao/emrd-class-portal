@@ -22,13 +22,14 @@
   function mod(a, n) { return ((a % n) + n) % n; }
 
   /**
-   * @param {{kind:'drawer'|'gift'|'prize', caption?:string, index?:number, faceRatio?:number}} opts
+   * @param {{kind:'drawer'|'gift'|'prize', caption?:string, index?:number, faceRatio?:number, badge?:boolean}} opts
    */
   function Reel(opts) {
     this.kind = opts.kind || 'prize';
     this.caption = opts.caption || '';
     this.index = opts.index || 0;
     this.faceRatio = opts.faceRatio || 2.7;
+    this.badge = opts.badge != null ? !!opts.badge : this.kind === 'gift'; // 照片左上角的 🎁
     this.items = [];
     this.seq = [];
     this.over = new Map(); // 指定某一格顯示誰（中獎格、保留畫面上的格子）
@@ -72,10 +73,10 @@
     }
   };
 
-  /** 一格的內容：照片（右下角編號、禮物轉盤左上角加 🎁）＋ 姓名 */
+  /** 一格的內容：照片（右下角編號、代表禮物時左上角加 🎁）＋ 姓名 */
   Reel.prototype.html = function (it) {
     if (!it) return '';
-    var badges = '<span class="no">' + pad(it.id) + '</span>' + (this.kind === 'gift' ? '<span class="gico">🎁</span>' : '');
+    var badges = '<span class="no">' + pad(it.id) + '</span>' + (this.badge ? '<span class="gico">🎁</span>' : '');
     return '<span class="nm">' + LD.photos.avatar(it, '', badges) + '<span class="tx">' + esc(it.name) + '</span></span>';
   };
 

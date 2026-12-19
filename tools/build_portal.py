@@ -3,7 +3,7 @@
 （輪播開頭的 Logo 牆動畫另由 tools/logo_film/render.mjs 算圖）
 
 用法（在專案根目錄）：python tools/build_portal.py
-新增照片：放進「素材」或「EMRD相簿」資料夾後，把檔名關鍵字加到下方 HERO、GALLERY 或 CLASS_ALBUM。
+新增照片：放進「素材」「EMRD相簿」或「EMRD_NEW_上課過程」資料夾後，把檔名關鍵字加到下方 HERO、GALLERY 或 CLASS_ALBUM。
 原圖不會被更動；輸出都在 assets/portal 與 assets/video。
 """
 import csv
@@ -23,6 +23,7 @@ from photo_grade import load, grade, crop_frac, extend_bottom, soft_focus  # noq
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '素材')
 ALBUM = os.path.join(ROOT, 'EMRD相簿')  # 從班上 LINE 相簿存下來的課堂照片
+ALBUM_NEW = os.path.join(ROOT, 'EMRD_NEW_上課過程')  # 2026-12-19 加入的課堂合照
 OUT = os.path.join(ROOT, 'assets', 'portal')
 EVENT = '校友會 · 文山農場'
 
@@ -37,6 +38,11 @@ NTUST = '臺科大'
 def line_album(name, n):
     """EMRD相簿 裡 LINE 相簿下載的照片：LINE_ALBUM_<相簿名稱>_261218_<編號>.jpg"""
     return f'EMRD相簿/LINE_ALBUM_{name}_261218_{n}'
+
+
+def line_note(n):
+    """EMRD_NEW_上課過程 裡的照片：LINE_NOTE_261219_<編號>.jpg（6 和 4 是同一個檔案，所以只用 1 到 5）"""
+    return f'EMRD_NEW_上課過程/LINE_NOTE_261219_{n}'
 
 
 TALK = '20261114技術長講座'
@@ -54,34 +60,39 @@ HERO = [
 
     dict(chapter='臺科大', film='hero-bg', title='臺科大形象動畫', meta='NTUST · EMRD', sec=15, ox=50, oy=50),
 
-    # 課堂：原本的課堂照片加上 EMRD相簿全部 27 張（album-NN 就是花絮的 cNN）。合影、上課、期末報告輪流出現，
+    # 課堂：原本的課堂照片，加上 EMRD相簿 27 張和 EMRD_NEW_上課過程 5 張（album-NN 就是花絮的 cNN）。合影、上課、期末報告輪流出現，
     # 同一場的相似照片彼此隔開。原本 10 張的 seed 固定成插入前的值，重新輸出時那些圖才不會變。
     dict(chapter='課堂', name='class-01', key='上課畫面/IMG_3582', scene='indoor', cx=.50, cy=.634, w=.97, ox=52, oy=40, title='課堂合影', meta=f'{NTUST} · 2026.10.17', seed=110),
     dict(chapter='課堂', name='class-02', key='上課畫面/彭文彥老師', scene='indoor', cx=.50, cy=.472, w=1.00, ox=30, oy=34, title='彭文彥老師', meta=f'{NTUST} · 2026.11.19', seed=111),
+    dict(chapter='課堂', name='album-28', key=line_note(3), scene='indoor', cx=.50, cy=.545, w=1.00, ox=50, oy=40, title='課堂合影', meta=NTUST, seed=328),
     dict(chapter='課堂', name='class-09', key=line_album(REPORT, 13), scene='indoor', cx=.50, cy=.50, w=1.00, ox=34, oy=34, title='投資競賽期末報告', meta=f'{NTUST} · 2026.12.17', seed=112),
     dict(chapter='課堂', name='album-05', key=line_album('20260919-技術長講座(創業之路)', 1), scene='indoor', cx=.50, cy=.60, w=.94, ox=50, oy=44, title='技術長講座：創業之路', meta=f'{NTUST} · 2026.09.19', seed=305),
     dict(chapter='課堂', name='class-03', key='上課畫面/IMG_3083', scene='indoor', cx=.50, cy=.535, w=1.00, ox=30, oy=38, title='課堂講授', meta=f'{NTUST} · 2026.09.12', seed=113),
     dict(chapter='課堂', name='album-10', key=line_album(REPORT, 11), scene='indoor', cx=.50, cy=.50, w=1.00, ox=22, oy=42, title='期末報告', meta=f'{NTUST} · 2026.12.17', seed=310),
     dict(chapter='課堂', name='class-08', key=line_album(TALK, 3), scene='indoor', cx=.50, cy=.645, w=.94, ox=50, oy=42, title='技術長講座', meta=f'{NTUST} · 2026.11.14', seed=116),
     dict(chapter='課堂', name='album-04', key=line_album('管理一上課照片', 2), scene='indoor', cx=.50, cy=.58, w=1.00, ox=42, oy=40, title='管理一課堂', meta=NTUST, seed=304),
+    dict(chapter='課堂', name='album-29', key=line_note(5), scene='indoor', cx=.50, cy=.615, w=.88, ox=50, oy=40, title='課堂合影', meta=NTUST, seed=329),
     dict(chapter='課堂', name='album-06', key=line_album(REPORT, 16), scene='indoor', cx=.50, cy=.50, w=1.00, ox=22, oy=44, title='期末報告', meta=f'{NTUST} · 2026.12.17', seed=306),
     dict(chapter='課堂', name='album-13', key=line_album('20260912 技術長講座', 2), scene='indoor', cx=.50, cy=.58, w=.94, ox=50, oy=42, title='技術長講座', meta=f'{NTUST} · 2026.09.12', seed=313),
     dict(chapter='課堂', name='class-05', key='上課畫面/IMG_3589', scene='indoor', cx=.50, cy=.625, w=1.00, ox=72, oy=42, title='財務管理課堂', meta=f'{NTUST} · 2026.10.17', seed=115),
     dict(chapter='課堂', name='album-20', key=line_album(REPORT, 20), scene='indoor', cx=.50, cy=.50, w=1.00, ox=35, oy=35, title='期末報告', meta=f'{NTUST} · 2026.12.17', seed=320),
     dict(chapter='課堂', name='album-09', key=line_album('20261107技術長講座', 2), scene='indoor', cx=.50, cy=.65, w=.94, ox=50, oy=46, title='技術長講座', meta=f'{NTUST} · 2026.11.07', seed=309),
     dict(chapter='課堂', name='album-07', key=line_album('專利課上課照片', 1), scene='indoor', cx=.50, cy=.50, w=1.00, ox=34, oy=30, title='專利課', meta=NTUST, seed=307),
+    dict(chapter='課堂', name='album-30', key=line_note(2), scene='indoor', cx=.47, cy=.59, w=.94, ox=50, oy=40, title='課堂合影', meta=NTUST, seed=330),
     dict(chapter='課堂', name='album-08', key=line_album(REPORT, 10), scene='indoor', cx=.50, cy=.50, w=1.00, ox=30, oy=40, title='期末報告', meta=f'{NTUST} · 2026.12.17', seed=308),
     dict(chapter='課堂', name='class-04', key='上課畫面/IMG_3080', scene='indoor', cx=.535, cy=.629, w=.93, ox=54, oy=40, title='課堂合影', meta=f'{NTUST} · 2026.09.12', seed=114),
     dict(chapter='課堂', name='class-06', key='上課畫面/IMG_3082', scene='indoor', cx=.50, cy=.585, w=1.00, ox=42, oy=38, title='專注聽講', meta=f'{NTUST} · 2026.09.12', seed=117),
     dict(chapter='課堂', name='album-22', key=line_album(REPORT, 12), scene='indoor', cx=.50, cy=.50, w=1.00, ox=45, oy=40, title='期末報告', meta=f'{NTUST} · 2026.12.17', seed=322),
     dict(chapter='課堂', name='album-19', key=line_album(TALK, 1), scene='indoor', cx=.50, cy=.63, w=.94, ox=50, oy=44, title='技術長講座', meta=f'{NTUST} · 2026.11.14', seed=319),
     dict(chapter='課堂', name='album-15', key=line_album('管理一上課照片', 1), scene='indoor', cx=.50, cy=.50, w=1.00, ox=32, oy=40, title='管理一課堂', meta=NTUST, seed=315),
+    dict(chapter='課堂', name='album-31', key=line_note(4), scene='indoor', cx=.503, cy=.63, w=.88, ox=50, oy=40, title='課堂合影', meta=NTUST, seed=331),
     dict(chapter='課堂', name='class-10', key=line_album(REPORT, 21), scene='indoor', cx=.50, cy=.50, w=1.00, ox=40, oy=38, title='期末報告', meta=f'{NTUST} · 2026.12.17', seed=119),
     dict(chapter='課堂', name='album-23', key=line_album('20260919-技術長講座(創業之路)', 2), scene='indoor', cx=.50, cy=.60, w=.94, ox=50, oy=42, title='技術長講座：創業之路', meta=f'{NTUST} · 2026.09.19', seed=323),
     dict(chapter='課堂', name='class-07', key='IMG_3131', scene='indoor', cx=.52, cy=.56, w=.98, ox=60, oy=42, title='課堂時光', meta=f'{NTUST} · 2026.09.17', seed=10),
     dict(chapter='課堂', name='album-18', key=line_album(REPORT, 6), scene='indoor', cx=.50, cy=.60, w=1.00, ox=32, oy=45, title='期末報告', meta=f'{NTUST} · 2026.12.17', seed=318),
     dict(chapter='課堂', name='album-17', key=line_album('20261107技術長講座', 1), scene='indoor', cx=.50, cy=.64, w=.94, ox=50, oy=45, title='技術長講座', meta=f'{NTUST} · 2026.11.07', seed=317),
     dict(chapter='課堂', name='album-11', key=line_album('專利課上課照片', 2), scene='indoor', cx=.50, cy=.45, w=1.00, ox=45, oy=32, title='專利課', meta=NTUST, seed=311),
+    dict(chapter='課堂', name='album-32', key=line_note(1), scene='indoor', cx=.48, cy=.55, w=.94, ox=50, oy=40, title='課堂合影', meta=NTUST, seed=332),
     dict(chapter='課堂', name='album-14', key=line_album(REPORT, 2), scene='indoor', cx=.50, cy=.50, w=1.00, ox=35, oy=35, title='期末報告', meta=f'{NTUST} · 2026.12.17', seed=314),
     dict(chapter='課堂', name='album-21', key=line_album('20260912 技術長講座', 1), scene='indoor', cx=.50, cy=.60, w=.94, ox=50, oy=42, title='技術長講座', meta=f'{NTUST} · 2026.09.12', seed=321),
     dict(chapter='課堂', name='album-16', key=line_album(TALK, 4), scene='indoor', cx=.50, cy=.50, w=1.00, ox=60, oy=45, title='技術長講座', meta=f'{NTUST} · 2026.11.14', seed=316),
@@ -145,7 +156,7 @@ GALLERY = [
 GALLERY_FIRST = 18  # 一開始顯示幾張
 
 # 課堂相簿（EMRD相簿 資料夾）：LINE 下載的照片沒有拍攝日期，標題與日期寫在這裡。
-# 27 張全部放進來，依序穿插在上面的花絮之間（每兩張插一張），前面幾張會出現在一開始的畫面。
+# 全部放進來，依序穿插在上面的花絮之間（每兩張插一張），前面幾張會出現在一開始的畫面。
 # 第 17 張以後是和前面很像的連拍，排在後面、彼此隔開，才不會兩張幾乎一樣的擠在一起。
 SPEAK = '技術長講座'
 CLASS_ALBUM = [
@@ -176,7 +187,15 @@ CLASS_ALBUM = [
     (line_album('20261107技術長講座', 3), SPEAK, '2026.11.07'),
     (line_album(REPORT, 17), '期末報告', '2026.12.17'),
     (line_album(TALK, 2), SPEAK, '2026.11.14'),
+    # EMRD_NEW_上課過程（2026-12-19 加入）：都是合照，沒有拍攝日期。檔名編號接在後面，顯示順序看 ALBUM_SLOT
+    (line_note(3), '課堂合影', ''),
+    (line_note(5), '課堂合影', ''),
+    (line_note(2), '課堂合影', ''),
+    (line_note(4), '課堂合影', ''),
+    (line_note(1), '課堂合影', ''),
 ]
+# 後來才加的照片要提前出現的位置：{第幾張: 排在相簿的第幾個}。編號不變，舊圖就不用重新輸出。
+ALBUM_SLOT = {28: 2, 29: 6, 30: 11, 31: 16, 32: 21}
 
 LOGO_FILE = {'CL Technology': 'cltech', 'JMEM TEK': 'jmem', 'Print2Finishing': 'print2', 'WT Microelectronics': 'wt'}
 
@@ -187,7 +206,7 @@ def walk_files(root):
             yield os.path.join(d, f)
 
 
-PHOTOS = [p for root in (SRC, ALBUM) for p in walk_files(root)
+PHOTOS = [p for root in (SRC, ALBUM, ALBUM_NEW) for p in walk_files(root)
           if p.lower().endswith(('.jpg', '.jpeg', '.heic', '.png')) and 'LOGO' not in p.upper()]
 
 
@@ -288,6 +307,10 @@ def build_gallery():
         item.update(kind='class', cap=cap, date=date)
         album.append(item)
         print('album', item['full'], os.path.basename(path), cap, date, flush=True)
+    late = [(slot, album[n - 1]) for n, slot in sorted(ALBUM_SLOT.items(), key=lambda x: x[1])]
+    album = [item for i, item in enumerate(album, 1) if i not in ALBUM_SLOT]
+    for slot, item in late:
+        album.insert(slot - 1, item)
     merged = []  # 每兩張花絮後面插一張課堂相簿
     for i, item in enumerate(data, 1):
         merged.append(item)

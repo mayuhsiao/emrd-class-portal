@@ -442,6 +442,12 @@ body.is-revealed .marquee i { animation: blinkAll .5s steps(2, jump-none) infini
 @keyframes chev { 0%, 100% { opacity: .15; } 40% { opacity: 1; } }
 body.is-spinning .connector .chev b { animation-duration: .45s; }
 .connector .pairno { font-family: var(--f-num); font-size: 11px; letter-spacing: .25em; color: var(--muted); }
+/* 雙向互換：上排往右、下排往左，一直看得到方向 */
+.chev-swap { display: flex; flex-direction: column; align-items: center; gap: .5em; }
+.chev-swap .chev.back { scale: -1 1; }
+:is(.connector, .arrow) .chev-swap .chev b { animation-name: chevSwap; opacity: .4; }
+@keyframes chevSwap { 0%, 100% { opacity: .4; } 40% { opacity: 1; } }
+.pair-rows.is-swap .pair-row > .reel-gift { flex-grow: 1; } /* 兩邊一樣寬 */
 
 /* 一次抽 3 組以上（交換禮物抽 5 人，最後一輪抽餘數）：每組一列、名字放大佔滿 */
 .pair-rows:is(.rows-3, .rows-4, .rows-5) { gap: clamp(7px, 1.15vh, 16px); padding-top: 1.6vh; }
@@ -461,6 +467,9 @@ body.is-spinning .connector .chev b { animation-duration: .45s; }
   font-size: clamp(11px, 1.5vh, 18px); letter-spacing: 0; color: #2a1600; background: var(--gold);
   box-shadow: 0 0 12px rgba(255, 200, 80, .45);
 }
+/* 雙向：兩邊的照片都有 🎁，中間就只放大一點的雙向箭頭 */
+.pair-rows.is-swap:is(.rows-3, .rows-4, .rows-5) .connector .gift { display: none; }
+.pair-rows.is-swap:is(.rows-3, .rows-4, .rows-5) .connector .chev b { width: clamp(11px, 1vw, 19px); height: clamp(11px, 1vw, 19px); }
 .reel-locked.compact .reel-cap { display: none; }
 .reel-locked.compact .locked-body { display: flex; align-items: center; justify-content: center; gap: .8em; }
 .reel-locked.compact .locked-name { font-size: min(52cqh, 11cqw); }
@@ -682,7 +691,7 @@ body[data-mode="prize"] .cele-ribbon { background: linear-gradient(180deg, #7aa4
 .who-row { display: flex; flex-direction: column; align-items: center; }
 .cele-pair .cele-ava { --s: clamp(80px, 14vh, 165px); margin: .4vh 0 1.2vh; }
 .cele-list.n2 .who-row { flex-direction: row; gap: 1.1vw; }
-.cele-list.n2 .cele-pair .cele-ava { --s: clamp(54px, 8.6vh, 112px); margin: 0; }
+.cele-list.n2 .cele-pair .cele-ava { --s: clamp(54px, min(8.6vh, 8.6vw), 112px); margin: 0; }
 .cele-name { font-weight: 900; line-height: 1.08; white-space: nowrap; letter-spacing: .04em; }
 .cele-name i {
   display: inline-block; font-style: normal;
@@ -697,8 +706,9 @@ body[data-mode="prize"] .cele-ribbon { background: linear-gradient(180deg, #7aa4
 .cele-pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2vw; width: 100%; }
 .cele-pair .side { display: flex; flex-direction: column; align-items: center; min-width: 0; }
 .cele-pair small { display: block; font-size: clamp(13px, 1.8vh, 21px); color: #b9c6ea; letter-spacing: .25em; margin-bottom: .3em; white-space: nowrap; }
-.cele-pair .cele-name { font-size: clamp(46px, 9.5vh, 128px); }
-.cele-list.n2 .cele-pair .cele-name { font-size: clamp(38px, 7.2vh, 96px); }
+/* 大小同時看高度和寬度：直式螢幕上，名字才不會蓋到中間的箭頭 */
+.cele-pair .cele-name { font-size: clamp(30px, min(9.5vh, 8.6vw), 128px); }
+.cele-list.n2 .cele-pair .cele-name { font-size: clamp(28px, min(7.2vh, 7.2vw), 96px); }
 .cele-pair em { display: block; font-style: normal; color: #ffd9de; font-size: clamp(15px, 2.4vh, 30px); font-weight: 700; margin-top: .15em; letter-spacing: .2em; }
 .cele-pair .arrow { display: flex; flex-direction: column; align-items: center; gap: .4em; color: var(--gold); font-weight: 900; font-size: clamp(16px, 2.6vh, 32px); letter-spacing: .2em; }
 .cele-pair .arrow .chev { display: flex; }
@@ -726,6 +736,10 @@ body[data-mode="prize"] .cele-ribbon { background: linear-gradient(180deg, #7aa4
 .cele-list.many .cele-pair em { margin: 0; font-size: clamp(12px, min(calc(var(--row) * .2), 2.2vh), 24px); letter-spacing: .06em; white-space: nowrap; }
 .cele-list.many .arrow { flex-direction: row; gap: .5em; font-size: clamp(12px, min(calc(var(--row) * .22), 2.3vh), 26px); letter-spacing: .08em; white-space: nowrap; }
 .cele-list.many .arrow .chev b { border-width: 4px 4px 0 0; width: .78em; height: .78em; }
+/* 雙向一次多組：左右對稱，省掉「拿誰的禮物」，名字和照片放大 */
+.cele-list.many .is-swap em { display: none; }
+.cele-list.many .is-swap .cele-ava { --s: clamp(36px, min(calc(var(--row) * .72), 10vh), 112px); }
+.cele-list.many .is-swap .cele-name { font-size: clamp(26px, min(calc(var(--row) * .57), 8vh, 4.4vw), 88px); }
 .cele-next { margin-top: 2.4vh; font-size: clamp(14px, 2.2vh, 26px); color: #ffe9a8; letter-spacing: .08em; }
 .cele-next b { color: #fff; font-size: 1.15em; }
 .cele-actions { margin-top: 1.8vh; }
@@ -809,7 +823,7 @@ body[data-mode="prize"] .cele-ribbon { background: linear-gradient(180deg, #7aa4
 .people-list .del.armed { background: #e0283a; color: #fff; padding: 0 8px; }
 .people-list .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 20px; }
 
-.sum-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+.sum-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(330px, 37vh, 420px)), 1fr)); gap: 10px; }
 .sum-grid li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); font-size: clamp(16px, 2.2vh, 24px); font-weight: 700; min-width: 0; }
 .sum-grid li > * { white-space: nowrap; }
 .sum-grid .rd { font-family: var(--f-num); font-size: 12px; color: #2a1600; background: var(--gold); border-radius: 6px; padding: 2px 6px; flex: none; }
@@ -855,15 +869,25 @@ body[data-mode="prize"] .cele-ribbon { background: linear-gradient(180deg, #7aa4
   .pair-row { flex-direction: column; }
   .connector { width: auto; flex-direction: row; padding: 0; }
   .connector .chev { transform: rotate(90deg); }
-  .cele-pair { grid-template-columns: 1fr; }
-  .cele-pair .arrow .chev { transform: rotate(90deg); }
+  /* 舞台上下排：雙向的兩排箭頭並排，一排往下、一排往上 */
+  .pair-rows.is-swap:is(.rows-1, .rows-2) .chev-swap { flex-direction: row; gap: .8em; }
+  .pair-rows.is-swap:is(.rows-1, .rows-2) .chev { flex-direction: column; padding: 0; transform: none; }
+  .pair-rows.is-swap:is(.rows-1, .rows-2) .chev b { width: 10px; height: 10px; margin: -2px 0 0; transform: rotate(135deg); }
+  .pair-rows.is-swap:is(.rows-1, .rows-2) .chev.back { scale: 1 -1; }
+  /* 開獎畫面左右並排，一個畫面就看得到兩個人 */
+  .cele-sub { letter-spacing: .06em; }
+  .cele-pair { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .cele-pair small { font-size: 12px; letter-spacing: .04em; }
+  .cele-pair .arrow { font-size: clamp(13px, 4vw, 22px); letter-spacing: .08em; }
+  .cele-list:not(.many) .cele-pair .cele-name { font-size: clamp(26px, 9.6vw, 60px); }
+  .cele-list:not(.many) .cele-pair .arrow .chev b { width: .7em; height: .7em; border-width: 4px 4px 0 0; }
+  .cele-list:not(.many) .cele-pair em { font-size: clamp(12px, 3.6vw, 20px); letter-spacing: .04em; white-space: nowrap; }
+  .cele-list.n2 .who-row { flex-direction: column; }
   .pair-rows:is(.rows-3, .rows-4, .rows-5) .pair-row { flex-direction: row; }
   .pair-rows:is(.rows-3, .rows-4, .rows-5) .connector { width: auto; }
   .pair-rows:is(.rows-3, .rows-4, .rows-5) .connector .gift,
   .pair-rows:is(.rows-3, .rows-4, .rows-5) .connector .chev b:nth-child(n + 2) { display: none; }
   .pair-rows:is(.rows-3, .rows-4, .rows-5) .connector .chev { transform: none; }
-  .cele-list.many .cele-pair { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-  .cele-list.many .arrow .chev { transform: none; }
   .cele-list.many .arrow span, .cele-list.many .cele-pair em { display: none; }
 }
 @media (max-height: 720px) {

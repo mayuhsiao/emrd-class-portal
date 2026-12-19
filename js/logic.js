@@ -2,6 +2,7 @@
  * EMRD Lucky Draw — 抽獎核心邏輯（純函式，不碰畫面）
  *  - 使用 crypto.getRandomValues 產生公平亂數
  *  - 交換禮物：抽獎人 ID !== 禮物 ID，且保證最後不會卡在「只剩自己的禮物」
+ *  - 雙向（預設）：兩人一組互換；單數時最後 3 人輪流換，不會有人落單
  * ========================================================= */
 (function (LD) {
   'use strict';
@@ -140,6 +141,51 @@
       .filter(function (id) { return drawersLeft.indexOf(id) >= 0; });
   }
 
+  /* ---------- 雙向：A 抽到 B，B 就拿 A 的禮物 ---------- */
+
+  /**
+   * 剩下的人怎麼分組。
+   *  free   還沒換、自己的禮物也還在的人，兩兩一組互換
+   *  groups 還能排幾組互換
+   *  ring   人數是單數：最後留 3 個人輪流換（A 拿 B 的、B 拿 C 的、C 拿 A 的）
+   *  rest   互換完還剩幾人要用單向抽。只有單向抽到一半才改成雙向時會出現：
+   *         這些人的禮物已經被抽走，自己卻還沒抽
+   */
+  function swapPlan(drawersLeft, giftsLeft) {
+    var free = drawersLeft.filter(function (id) { return giftsLeft.indexOf(id) >= 0; });
+    var clean = free.length === drawersLeft.length && free.length === giftsLeft.length;
+    var odd = free.length % 2 === 1;
+    var ring = clean && odd && free.length >= 3;
+    var groups = ring ? (free.length - 3) / 2 : Math.floor(free.length / 2);
+    return { free: free, groups: groups, ring: ring, rest: ring ? 0 : drawersLeft.length - groups * 2 };
+  }
+
+  /** 雙向互換：從還沒換的人裡隨機湊出 n 組 */
+  function drawSwap(freeIds, n) {
+    var k = Math.min(n, Math.floor(freeIds.length / 2));
+    if (k <= 0) return { ok: false, reason: 'empty' };
+    var picked = sample(freeIds, k * 2);
+    var pairs = [];
+    for (var i = 0; i < k; i++) pairs.push({ drawer: picked[i * 2], gift: picked[i * 2 + 1] });
+    return { ok: true, pairs: pairs };
+  }
+
+  /** 輪流換：順序隨機，每個人拿下一位的禮物，最後一位拿第一位的 */
+  function drawRing(ids) {
+    if (ids.length < 2) return { ok: false, reason: 'infeasible' };
+    var a = shuffle(ids);
+    return { ok: true, pairs: a.map(function (id, i) { return { drawer: id, gift: a[(i + 1) % a.length] }; }) };
+  }
+
+  /** 查核：標記為互換的紀錄是否成對（A 拿 B 的，B 也拿 A 的） */
+  function auditSwap(records) {
+    var got = new Map();
+    records.forEach(function (r) { got.set(r.drawerId, r.giftId); });
+    var swaps = records.filter(function (r) { return r.swap; });
+    var broken = swaps.filter(function (r) { return got.get(r.giftId) !== r.drawerId; });
+    return { groups: (swaps.length - broken.length) / 2, broken: broken, ok: !broken.length };
+  }
+
   /** 抽禮物：從候選池抽出 k 位（不重複） */
   function drawWinners(pool, count) {
     return sample(pool, count);
@@ -182,6 +228,10 @@
     pickRoundDrawers: pickRoundDrawers,
     drawExchange: drawExchange,
     chainCandidates: chainCandidates,
+    swapPlan: swapPlan,
+    drawSwap: drawSwap,
+    drawRing: drawRing,
+    auditSwap: auditSwap,
     drawWinners: drawWinners,
     auditExchange: auditExchange,
     auditPrize: auditPrize

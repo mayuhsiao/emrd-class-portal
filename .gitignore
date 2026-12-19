@@ -2,6 +2,7 @@
 素材/
 # 班上 LINE 相簿的原始照片（網站用的是 tools/build_portal.py 調色、柔焦後的輸出）
 EMRD相簿/
+EMRD_NEW_上課過程/
 
 # Claude Code 本機設定
 .claude/

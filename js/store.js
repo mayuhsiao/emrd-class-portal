@@ -10,14 +10,15 @@
 
   function defaultState() {
     return {
-      version: 1,
+      version: 2, // 2：交換禮物預設改成雙向互換（2026-12-19）
       rosterVersion: (LD.ROSTER_ADDITIONS || []).length, // 已補上幾批後來加入的人
       title: LD.DEFAULT_TITLE,
       participants: defaultParticipants(),
       nextId: LD.DEFAULT_NAMES.length + 1,
       mode: 'exchange', // exchange 交換禮物 | prize 抽禮物
       count: 1, // 抽禮物：一次抽 1 或 2 人
-      exchange: { drawerMode: 'random', count: 5, records: [] }, // random 隨機抽獎人 | chain 接力；count 一次抽幾人（1、2、5）
+      // swap 雙向互換 | random 單向 | chain 單向接力；count 一次抽幾組（雙向）或幾人（單向）：1、2、5
+      exchange: { drawerMode: 'swap', count: 5, records: [] },
       prize: { prizeName: '', records: [] },
       settings: { sound: true, bgm: false, voice: false, panel: true }
     };
@@ -54,7 +55,7 @@
     var d = defaultState();
     if (!raw || typeof raw !== 'object') return d;
     var s = {
-      version: 1,
+      version: d.version,
       rosterVersion: d.rosterVersion,
       title: typeof raw.title === 'string' && raw.title.trim() && (LD.OLD_DEFAULT_TITLES || []).indexOf(raw.title) < 0
         ? raw.title
@@ -68,7 +69,10 @@
       mode: raw.mode === 'prize' ? 'prize' : 'exchange',
       count: raw.count === 2 ? 2 : 1,
       exchange: {
-        drawerMode: raw.exchange && raw.exchange.drawerMode === 'chain' ? 'chain' : 'random',
+        // 舊版存的是單向（random / chain）：第一次開啟改成雙向，之後照使用者的選擇
+        drawerMode: raw.version >= 2 && raw.exchange && ['random', 'chain'].indexOf(raw.exchange.drawerMode) >= 0
+          ? raw.exchange.drawerMode
+          : d.exchange.drawerMode,
         count: raw.exchange && (raw.exchange.count === 1 || raw.exchange.count === 2) ? raw.exchange.count : d.exchange.count,
         records: raw.exchange && Array.isArray(raw.exchange.records) ? raw.exchange.records : []
       },
