@@ -329,17 +329,20 @@ h2 {
 .hero-txt b { font-weight: 500; letter-spacing: .08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hero-txt small { font-size: .75rem; letter-spacing: .08em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hero-ticks { display: flex; gap: clamp(8px, 1vw, 18px); min-width: 0; }
-.chap { flex: var(--w, 1) 1 0; min-width: 0; display: grid; align-content: center; }
+/* 章節至少放得下自己的名稱，單張的「臺科大」在窄螢幕才不會變成「臺…」或和「課堂」黏在一起。
+   名稱不能 overflow: hidden，否則 Chromium 算 min-content 時會把它當成 0 寬 */
+.chap { flex: var(--w, 1) 1 0; min-width: min-content; display: grid; align-content: center; }
 .chap-name {
-  justify-self: start; max-width: 100%; padding: 2px 0; border: 0; background: none; cursor: pointer;
+  justify-self: start; padding: 2px .5em 2px 0; border: 0; background: none; cursor: pointer;
   font-size: .74rem; line-height: 1.3; letter-spacing: .1em; color: rgba(255, 255, 255, .58); white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis;
   transition: color .3s;
 }
 .chap-name:hover { color: #fff; }
 .chap.is-done .chap-name { color: rgba(255, 255, 255, .78); }
 .chap.is-on .chap-name { color: var(--gold-hi); }
 .chap-ticks { display: flex; gap: clamp(2px, .3vw, 5px); min-width: 0; }
+/* 照片很多的章節（課堂 34 張）：寬度最多算 14 張（portal.js），短線間距縮小，其他章節的名稱才不會被擠掉 */
+.chap.is-dense .chap-ticks { gap: clamp(1px, .12vw, 2px); }
 .tick { flex: 1 1 0; min-width: 0; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; }
 .tick i { position: relative; display: block; width: 100%; height: 2px; overflow: hidden; background: rgba(255, 255, 255, .26); transition: height .2s; }
 .tick:hover i { height: 4px; }
@@ -744,6 +747,7 @@ h2 {
   .chap-name { font-size: .7rem; letter-spacing: .04em; }
   .chap-name::after { content: ''; position: absolute; inset: 0; } /* 手機的短線太細，整塊都可以點章節 */
   .chap-ticks { gap: 2px; pointer-events: none; }
+  .chap.is-dense .chap-ticks { gap: 0; } /* 34 張的章節在手機上連成一條進度線 */
   .tick { height: 14px; }
   .hud-corner { display: none; }
   .sec-head { flex-direction: column; align-items: flex-start; }

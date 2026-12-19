@@ -124,7 +124,7 @@
       else chapters.push({ name: it.chapter, idx: [i] });
     });
     ticksEl.innerHTML = chapters.map((c) => `
-      <div class="chap" style="--w:${c.idx.length > 1 ? c.idx.length : 2.2}">
+      <div class="chap${c.idx.length > 16 ? ' is-dense' : ''}" style="--w:${c.idx.length > 1 ? Math.min(c.idx.length, 14) : 2.2}">
         <button type="button" class="chap-name" data-i="${c.idx[0]}">${esc(c.name)}</button>
         <div class="chap-ticks">${c.idx.map((i) =>
           `<button type="button" class="tick${isFilm(items[i]) ? ' is-film' : ''}" data-i="${i}" aria-label="第 ${i + 1} 張：${esc(items[i].title)}"><i></i></button>`).join('')}</div>

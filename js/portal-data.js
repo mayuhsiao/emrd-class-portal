@@ -129,6 +129,16 @@ window.PORTAL = {
   },
   {
    "chapter": "課堂",
+   "title": "技術長講座：創業之路",
+   "meta": "臺科大 · 2026.09.19",
+   "ox": 50,
+   "oy": 44,
+   "type": "img",
+   "src": "assets/portal/hero/album-05.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
    "title": "課堂講授",
    "meta": "臺科大 · 2026.09.12",
    "ox": 30,
@@ -139,22 +149,12 @@ window.PORTAL = {
   },
   {
    "chapter": "課堂",
-   "title": "課堂合影",
-   "meta": "臺科大 · 2026.09.12",
-   "ox": 54,
-   "oy": 40,
-   "type": "img",
-   "src": "assets/portal/hero/class-04.webp",
-   "sec": 5.5
-  },
-  {
-   "chapter": "課堂",
-   "title": "財務管理課堂",
-   "meta": "臺科大 · 2026.10.17",
-   "ox": 72,
+   "title": "期末報告",
+   "meta": "臺科大 · 2026.12.17",
+   "ox": 22,
    "oy": 42,
    "type": "img",
-   "src": "assets/portal/hero/class-05.webp",
+   "src": "assets/portal/hero/album-10.webp",
    "sec": 5.5
   },
   {
@@ -169,12 +169,152 @@ window.PORTAL = {
   },
   {
    "chapter": "課堂",
+   "title": "管理一課堂",
+   "meta": "臺科大",
+   "ox": 42,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/album-04.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "期末報告",
+   "meta": "臺科大 · 2026.12.17",
+   "ox": 22,
+   "oy": 44,
+   "type": "img",
+   "src": "assets/portal/hero/album-06.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "技術長講座",
+   "meta": "臺科大 · 2026.09.12",
+   "ox": 50,
+   "oy": 42,
+   "type": "img",
+   "src": "assets/portal/hero/album-13.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "財務管理課堂",
+   "meta": "臺科大 · 2026.10.17",
+   "ox": 72,
+   "oy": 42,
+   "type": "img",
+   "src": "assets/portal/hero/class-05.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "期末報告",
+   "meta": "臺科大 · 2026.12.17",
+   "ox": 35,
+   "oy": 35,
+   "type": "img",
+   "src": "assets/portal/hero/album-20.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "技術長講座",
+   "meta": "臺科大 · 2026.11.07",
+   "ox": 50,
+   "oy": 46,
+   "type": "img",
+   "src": "assets/portal/hero/album-09.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "專利課",
+   "meta": "臺科大",
+   "ox": 34,
+   "oy": 30,
+   "type": "img",
+   "src": "assets/portal/hero/album-07.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "期末報告",
+   "meta": "臺科大 · 2026.12.17",
+   "ox": 30,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/album-08.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "課堂合影",
+   "meta": "臺科大 · 2026.09.12",
+   "ox": 54,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/class-04.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
    "title": "專注聽講",
    "meta": "臺科大 · 2026.09.12",
    "ox": 42,
    "oy": 38,
    "type": "img",
    "src": "assets/portal/hero/class-06.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "期末報告",
+   "meta": "臺科大 · 2026.12.17",
+   "ox": 45,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/album-22.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "技術長講座",
+   "meta": "臺科大 · 2026.11.14",
+   "ox": 50,
+   "oy": 44,
+   "type": "img",
+   "src": "assets/portal/hero/album-19.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "管理一課堂",
+   "meta": "臺科大",
+   "ox": 32,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/album-15.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "期末報告",
+   "meta": "臺科大 · 2026.12.17",
+   "ox": 40,
+   "oy": 38,
+   "type": "img",
+   "src": "assets/portal/hero/class-10.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "技術長講座：創業之路",
+   "meta": "臺科大 · 2026.09.19",
+   "ox": 50,
+   "oy": 42,
+   "type": "img",
+   "src": "assets/portal/hero/album-23.webp",
    "sec": 5.5
   },
   {
@@ -191,10 +331,110 @@ window.PORTAL = {
    "chapter": "課堂",
    "title": "期末報告",
    "meta": "臺科大 · 2026.12.17",
-   "ox": 40,
-   "oy": 38,
+   "ox": 32,
+   "oy": 45,
    "type": "img",
-   "src": "assets/portal/hero/class-10.webp",
+   "src": "assets/portal/hero/album-18.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "技術長講座",
+   "meta": "臺科大 · 2026.11.07",
+   "ox": 50,
+   "oy": 45,
+   "type": "img",
+   "src": "assets/portal/hero/album-17.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "專利課",
+   "meta": "臺科大",
+   "ox": 45,
+   "oy": 32,
+   "type": "img",
+   "src": "assets/portal/hero/album-11.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "期末報告",
+   "meta": "臺科大 · 2026.12.17",
+   "ox": 35,
+   "oy": 35,
+   "type": "img",
+   "src": "assets/portal/hero/album-14.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "技術長講座",
+   "meta": "臺科大 · 2026.09.12",
+   "ox": 50,
+   "oy": 42,
+   "type": "img",
+   "src": "assets/portal/hero/album-21.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "技術長講座",
+   "meta": "臺科大 · 2026.11.14",
+   "ox": 60,
+   "oy": 45,
+   "type": "img",
+   "src": "assets/portal/hero/album-16.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "期末報告",
+   "meta": "臺科大 · 2026.12.17",
+   "ox": 45,
+   "oy": 35,
+   "type": "img",
+   "src": "assets/portal/hero/album-12.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "技術長講座",
+   "meta": "臺科大 · 2026.11.14",
+   "ox": 50,
+   "oy": 42,
+   "type": "img",
+   "src": "assets/portal/hero/album-27.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "期末報告",
+   "meta": "臺科大 · 2026.12.17",
+   "ox": 38,
+   "oy": 40,
+   "type": "img",
+   "src": "assets/portal/hero/album-24.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "技術長講座",
+   "meta": "臺科大 · 2026.11.07",
+   "ox": 50,
+   "oy": 46,
+   "type": "img",
+   "src": "assets/portal/hero/album-25.webp",
+   "sec": 5.5
+  },
+  {
+   "chapter": "課堂",
+   "title": "期末報告",
+   "meta": "臺科大 · 2026.12.17",
+   "ox": 38,
+   "oy": 35,
+   "type": "img",
+   "src": "assets/portal/hero/album-26.webp",
    "sec": 5.5
   },
   {
